@@ -4099,6 +4099,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       root.querySelectorAll('input[type="text"]').forEach(input => {
           const span = document.createElement('span');
           span.className = 'lc-print-value';
+          span.id = input.id;
           span.textContent = input.value || '';
           span.style.cssText = input.getAttribute('style') || '';
           const isBlock = (input.style.display === 'block');
