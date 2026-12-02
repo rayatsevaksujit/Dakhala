@@ -2711,8 +2711,8 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                 <div class="lc-certificate-title" style="text-align: center; font-weight: bold; font-size: 14px; margin: 3px 0; text-decoration: underline;">शाळा सोडल्याचे प्रमाणपत्र</div>
                 
                 <div class="lc-meta-labels" style="display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; margin-bottom: 2px;">
-                    <div><strong class="lc-label">स्टुडंट आय डी (PEN) :</strong> <input type="text" id="editStudentId" readonly style="width:130px; padding:1px; font-weight:bold;"></div>
-                    <div><strong class="lc-label">आधार क्रमांक :</strong> <input type="text" id="editAadhaar" readonly style="width:130px; padding:1px; font-weight:bold;"></div>
+                    <div><strong class="lc-label">स्टुडंट आय डी (PEN) :</strong> <input type="text" id="editStudentId" readonly style="width:160px; min-width:160px; padding:1px; font-weight:bold;"></div>
+                    <div><strong class="lc-label">आधार क्रमांक :</strong> <input type="text" id="editAadhaar" readonly style="width:160px; min-width:160px; padding:1px; font-weight:bold;"></div>
                 </div>
 
                 <table class="lc-table">
@@ -4104,14 +4104,21 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           span.style.cssText = input.getAttribute('style') || '';
           const isBlock = (input.style.display === 'block');
           const isDobWords = input.id === 'outDobWords';
+          const isPenOrAadhaar = input.id === 'editStudentId' || input.id === 'editAadhaar';
           span.style.display = isBlock ? 'block' : 'inline-block';
-          span.style.width = isDobWords ? 'calc(100% - 140px)' : (isBlock ? '100%' : 'auto');
+          span.style.width = isDobWords ? 'calc(100% - 140px)' : (isPenOrAadhaar ? '160px' : (isBlock ? '100%' : 'auto'));
+          span.style.minWidth = isPenOrAadhaar ? '160px' : '';
           span.style.maxWidth = isDobWords ? 'calc(100% - 140px)' : '100%';
           span.style.boxSizing = 'border-box';
           span.style.paddingLeft = isBlock ? '0' : '4px';
           span.style.lineHeight = isDobWords ? '1.8' : '1.35';
           span.style.overflow = 'visible';
-          span.style.whiteSpace = 'normal';
+          span.style.whiteSpace = isPenOrAadhaar ? 'nowrap' : 'normal';
+          if (isPenOrAadhaar) {
+              span.style.fontSize = '10px';
+              span.style.flexShrink = '0';
+              span.style.verticalAlign = 'middle';
+          }
           if (isDobWords) {
               span.style.fontSize = '8px';
               span.style.overflowWrap = 'break-word';
