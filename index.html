@@ -5688,20 +5688,22 @@ function validateDakhalaPrintFields(){
 
 <style id="marathi-dob-print-only-fix">
 @media print {
-  #lcCard #outDobWords,
-  .bulk-lc-copy #outDobWords {
+  /* Individual Marathi leaving-certificate print: keep the complete date inside its own table cell. */
+  #lcCard #outDobWords {
     display: inline-block !important;
     width: calc(100% - 140px) !important;
     max-width: calc(100% - 140px) !important;
     height: auto !important;
-    min-height: 7mm !important;
-    padding: 1mm 1px 0 1px !important;
+    min-height: 9mm !important;
+    padding: 1mm 1px !important;
     box-sizing: border-box !important;
     font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Nirmala UI', 'Mangal', sans-serif !important;
     font-size: 9px !important;
-    line-height: 2 !important;
-    letter-spacing: -0.15px !important;
-    white-space: nowrap !important;
+    line-height: 1.8 !important;
+    letter-spacing: normal !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
     overflow: visible !important;
     vertical-align: middle !important;
   }
