@@ -5684,3 +5684,25 @@ function validateDakhalaPrintFields(){
 </script>
 </body>
 </html>
+
+<style id="marathi-dob-print-only-fix">
+@media print {
+  #lcCard #outDobWords,
+  .bulk-lc-copy #outDobWords {
+    display: inline-block !important;
+    width: calc(100% - 140px) !important;
+    max-width: calc(100% - 140px) !important;
+    height: auto !important;
+    min-height: 7mm !important;
+    padding: 1mm 1px 0 1px !important;
+    box-sizing: border-box !important;
+    font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Nirmala UI', 'Mangal', sans-serif !important;
+    font-size: 9px !important;
+    line-height: 2 !important;
+    letter-spacing: -0.15px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    vertical-align: middle !important;
+  }
+}
+</style>
