@@ -4103,14 +4103,20 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           span.textContent = input.value || '';
           span.style.cssText = input.getAttribute('style') || '';
           const isBlock = (input.style.display === 'block');
+          const isDobWords = input.id === 'outDobWords';
           span.style.display = isBlock ? 'block' : 'inline-block';
-          span.style.width = isBlock ? '100%' : 'auto';
-          span.style.maxWidth = '100%';
+          span.style.width = isDobWords ? 'calc(100% - 140px)' : (isBlock ? '100%' : 'auto');
+          span.style.maxWidth = isDobWords ? 'calc(100% - 140px)' : '100%';
           span.style.boxSizing = 'border-box';
           span.style.paddingLeft = isBlock ? '0' : '4px';
-          span.style.lineHeight = '1.35';
+          span.style.lineHeight = isDobWords ? '1.8' : '1.35';
           span.style.overflow = 'visible';
           span.style.whiteSpace = 'normal';
+          if (isDobWords) {
+              span.style.fontSize = '8px';
+              span.style.overflowWrap = 'break-word';
+              span.style.verticalAlign = 'middle';
+          }
           input.parentNode.replaceChild(span, input);
           restore.push(() => { if (span.parentNode) span.parentNode.replaceChild(input, span); });
       });
