@@ -678,13 +678,9 @@ input:focus,select:focus{
 .dk-login-help div div{margin-top:6px;line-height:1.4}
 .dk-login-support{display:inline-block;margin-top:13px;color:#155eef !important;font-size:11px;text-decoration:none;font-weight:700}
 @media(max-width:430px){#loginScreen{margin:22px auto !important;padding:24px 18px 18px !important}}
-/* Dynamic 3D password character boxes */
-.dk-password-box-wrap{position:relative;min-height:48px;margin-top:2px;padding:6px 42px 6px 8px;display:flex;align-items:center;justify-content:center;border:1px solid #cbd5e1;border-radius:12px;background:linear-gradient(145deg,#f8fafc,#e9eef5);box-shadow:inset 3px 3px 7px rgba(15,23,42,.08),inset -3px -3px 7px rgba(255,255,255,.95);cursor:text;overflow:hidden}
-.dk-password-boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;width:100%;min-height:34px;max-height:78px;overflow-y:auto;pointer-events:none}
-.dk-password-boxes span{width:27px;height:32px;flex:0 0 27px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(145deg,#fff,#e7edf5);border:1px solid #d5deea;box-shadow:3px 3px 6px rgba(15,23,42,.12),-2px -2px 5px rgba(255,255,255,.9);color:#173b72;font-size:15px;font-weight:800}
-.dk-password-real-input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;z-index:2;padding:0!important;cursor:text!important}
-.dk-password-toggle{position:absolute;right:6px;top:7px;width:32px;height:32px;padding:0;border-radius:8px;background:#dce7f5;color:#173b72;z-index:3;font-size:16px}
-.dk-password-box-wrap:focus-within{border-color:#3984d6;box-shadow:0 0 0 3px rgba(57,132,214,.12),inset 2px 2px 5px rgba(15,23,42,.08)}
+/* Simple password toggle field */
+.dk-password-field{position:relative;width:100%}
+.dk-password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:32px;padding:0;border-radius:8px;background:rgba(99,123,240,.22);color:#e6efff;z-index:3;font-size:16px}
 
 </style>
 
@@ -1618,6 +1614,52 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 }
 </style>
 
+<style id="dakhala-simple-login-fix">
+/* Simple, consistent login fields and readable ASCII/English credentials */
+#loginScreen .dk-password-field {
+    position: relative;
+    width: 100%;
+}
+#loginScreen #loginUser,
+#loginScreen #loginPass {
+    font-family: Arial, 'Noto Sans Devanagari', 'Nirmala UI', sans-serif !important;
+    font-variant-numeric: lining-nums tabular-nums !important;
+}
+#loginScreen #loginPass {
+    padding-right: 48px !important;
+}
+#loginScreen .dk-password-toggle {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid rgba(99, 123, 240, 0.45);
+    border-radius: 8px;
+    background: rgba(99, 123, 240, 0.22);
+    color: #e6efff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif !important;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 3;
+}
+#loginScreen .dk-password-toggle:hover {
+    background: rgba(33, 197, 239, 0.28);
+    color: #ffffff;
+}
+#loginScreen .dk-password-toggle:focus-visible {
+    outline: 2px solid #21c5ef;
+    outline-offset: 2px;
+}
+</style>
+
 </head>
 <body>
 
@@ -1638,12 +1680,11 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 
     <div class="form-group">
         <label for="loginPass">Password</label>
-        <div class="dk-password-box-wrap">
-            <div id="loginPasswordBoxes" class="dk-password-boxes" aria-hidden="true"></div>
-            <input type="password" id="loginPass" class="dk-password-real-input" placeholder="Password टाका" inputmode="latin" autocomplete="current-password"
-                   oninput="forceEnglishCredential(this);renderPasswordBoxes()"
+        <div class="dk-password-field">
+            <input type="password" id="loginPass" placeholder="Password टाका" inputmode="latin" autocomplete="current-password"
+                   oninput="forceEnglishCredential(this)"
                    onkeydown="if(event.key==='Enter'){event.preventDefault();handleLogin();}">
-            <button type="button" class="dk-password-toggle" id="loginPasswordToggle" onclick="toggleLoginPassword(event)" aria-label="पासवर्ड दाखवा">◉</button>
+            <button type="button" class="dk-password-toggle" id="loginPasswordToggle" onclick="toggleLoginPassword(event)" aria-label="पासवर्ड दाखवा" aria-pressed="false" title="पासवर्ड दाखवा">◉</button>
         </div>
         <div class="dk-login-hint">Password फक्त English मध्ये</div>
     </div>
@@ -2956,28 +2997,20 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
   function getActiveUser() { return sessionStorage.getItem('activeUser'); }
   function getActiveRole() { return sessionStorage.getItem('activeRole'); }
 
-  // Render one raised 3D box for every password character; authentication still uses loginPass.
-  window.renderPasswordBoxes = function() {
-      const input=document.getElementById('loginPass');
-      const boxes=document.getElementById('loginPasswordBoxes');
-      if(!input||!boxes)return;
-      const value=String(input.value||'');
-      boxes.innerHTML='';
-      for(const character of value){
-          const box=document.createElement('span');
-          box.textContent=input.type==='text'?character:'•';
-          boxes.appendChild(box);
-      }
-  };
+  // Kept as a no-op for backward compatibility; loginPass now renders natively.
+  window.renderPasswordBoxes = function() {};
   window.toggleLoginPassword = function(event) {
       if(event){event.preventDefault();event.stopPropagation();}
       const input=document.getElementById('loginPass');
       const button=document.getElementById('loginPasswordToggle');
       if(!input||!button)return;
-      input.type=input.type==='password'?'text':'password';
-      button.textContent=input.type==='password'?'◉':'◎';
-      button.setAttribute('aria-label',input.type==='password'?'पासवर्ड दाखवा':'पासवर्ड लपवा');
-      renderPasswordBoxes();
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.textContent = show ? '◎' : '◉';
+      const label = show ? 'पासवर्ड लपवा' : 'पासवर्ड दाखवा';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-pressed', show ? 'true' : 'false');
+      button.title = label;
       input.focus();
   };
 
@@ -3298,7 +3331,9 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       document.getElementById('mainAppContainer').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'block';
       const password=document.getElementById('loginPass');
-      if(password){password.value='';password.type='password';renderPasswordBoxes();}
+      const toggleBtn=document.getElementById('loginPasswordToggle');
+      if(password){password.value='';password.type='password';}
+      if(toggleBtn){toggleBtn.textContent='◉';toggleBtn.setAttribute('aria-label','पासवर्ड दाखवा');toggleBtn.setAttribute('aria-pressed','false');toggleBtn.title='पासवर्ड दाखवा';}
   }
 
   async function openTab(tabName) {
