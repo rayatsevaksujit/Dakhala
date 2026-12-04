@@ -2741,10 +2741,8 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                         <td colspan="2"><strong style="display:inline-block; width:50px; white-space:nowrap;">राज्य :</strong> <input type="text" id="outState" readonly style="width:150px; display:inline-block; font-weight:bold;"> &nbsp;|&nbsp; <strong style="white-space:nowrap;">देश :</strong> <input type="text" id="outCountry" readonly style="width:100px; display:inline-block; font-weight:bold;"></td>
                     </tr>
                     <tr>
-                        <td colspan="2" style="white-space:nowrap;"><strong style="display:inline-block; width:190px; font-size:12px; white-space:nowrap; vertical-align:middle;">जन्मदिनांक (DD-MM-YYYY) :</strong> <input type="text" id="outDobNum" readonly style="display:inline-block; width:110px; font-size:12px; font-weight:bold; vertical-align:middle; padding-left:3px;"></td>
-                    </tr>
-                    <tr>
-                        <td colspan="2" class="dob-words-cell" style="white-space:normal;"><strong style="display:block; width:auto; white-space:nowrap; margin-bottom:1mm;">जन्मदिनांक (अक्षरी) :</strong> <input type="text" id="outDobWords" readonly style="color:#000; font-weight:bold; display:block; width:100%; vertical-align:top; white-space:normal;"></td>
+                        <td style="white-space:nowrap;"><strong style="display:inline-block; font-size:12px; white-space:nowrap; vertical-align:middle;">जन्मदिनांक (DD-MM-YYYY) :</strong> <input type="text" id="outDobNum" readonly style="display:inline-block; width:90px; font-size:12px; font-weight:bold; vertical-align:middle; padding-left:3px;"></td>
+                        <td class="dob-words-cell" style="white-space:normal;"><strong style="display:inline-block; width:135px; white-space:nowrap; vertical-align:middle;">जन्मदिनांक (अक्षरी) :</strong> <input type="text" id="outDobWords" readonly style="color:#000; font-weight:bold; display:inline-block; width:calc(100% - 140px); vertical-align:middle; white-space:normal;"></td>
                     </tr>
                     <tr>
                         <td colspan="2"><strong style="display:inline-block; width:120px; white-space:nowrap;">यापूर्वीची शाळा :</strong> <input type="text" id="outPrevSchool" readonly style="display:inline-block; width:calc(100% - 125px); font-weight:bold;"></td>
@@ -4107,10 +4105,10 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           const isBlock = (input.style.display === 'block');
           const isDobWords = input.id === 'outDobWords';
           const isPenOrAadhaar = input.id === 'editStudentId' || input.id === 'editAadhaar';
-          span.style.display = (isBlock || isDobWords) ? 'block' : 'inline-block';
-          span.style.width = isDobWords ? '100%' : (isPenOrAadhaar ? '160px' : (isBlock ? '100%' : 'auto'));
+          span.style.display = isDobWords ? 'inline-block' : (isBlock ? 'block' : 'inline-block');
+          span.style.width = isDobWords ? 'calc(100% - 140px)' : (isPenOrAadhaar ? '160px' : (isBlock ? '100%' : 'auto'));
           span.style.minWidth = isPenOrAadhaar ? '160px' : '';
-          span.style.maxWidth = '100%';
+          span.style.maxWidth = isDobWords ? 'calc(100% - 140px)' : '100%';
           span.style.boxSizing = 'border-box';
           span.style.paddingLeft = isBlock ? '0' : '4px';
           span.style.lineHeight = isDobWords ? '1.8' : '1.35';
@@ -5705,11 +5703,11 @@ function validateDakhalaPrintFields(){
 @media print {
   /* Individual Marathi leaving-certificate print: keep the complete date inside its own table cell. */
   #lcCard .lc-table .lc-print-value#outDobWords {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
+    display: inline-block !important;
+    width: calc(100% - 140px) !important;
+    max-width: calc(100% - 140px) !important;
     height: auto !important;
-    min-height: 9mm !important;
+    min-height: 0 !important;
     padding: 1mm 1px !important;
     box-sizing: border-box !important;
     font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Nirmala UI', 'Mangal', sans-serif !important;
