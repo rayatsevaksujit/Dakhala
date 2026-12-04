@@ -1987,6 +1987,8 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
     #lcCard .lc-date-row input, #lcCard .lc-date-row .lc-print-value,
     .bulk-lc-copy .lc-date-row input, .bulk-lc-copy .lc-date-row .lc-print-value {
         font-size: 14.5px !important;
+        border: none !important;
+        border-bottom: none !important;
     }
     #lcCard .lc-bottom-note, .bulk-lc-copy .lc-bottom-note {
         font-size: 11.5px !important;
@@ -3118,7 +3120,8 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                         <td colspan="2"><strong style="display:inline-block; width:195px; white-space:nowrap;">जन्मस्थळ (गाव/तालुका/जिल्हा) :</strong> <input type="text" id="outBirthPlace" readonly style="display:inline-block; width:calc(100% - 200px); font-weight:bold;"></td>
                     </tr>
                     <tr>
-                        <td colspan="2"><strong style="display:inline-block; width:50px; white-space:nowrap;">राज्य :</strong> <input type="text" id="outState" readonly style="width:150px; display:inline-block; font-weight:bold;"> &nbsp;|&nbsp; <strong style="white-space:nowrap;">देश :</strong> <input type="text" id="outCountry" readonly style="width:100px; display:inline-block; font-weight:bold;"></td>
+                        <td><strong style="display:inline-block; width:50px; white-space:nowrap;">राज्य :</strong> <input type="text" id="outState" readonly style="display:inline-block; width:calc(100% - 55px); font-weight:bold;"></td>
+                        <td><strong style="display:inline-block; width:50px; white-space:nowrap;">देश :</strong> <input type="text" id="outCountry" readonly style="display:inline-block; width:calc(100% - 55px); font-weight:bold;"></td>
                     </tr>
                     <tr>
                         <td style="white-space:nowrap;"><strong style="display:inline-block; font-size:12px; white-space:nowrap; vertical-align:middle;">जन्मदिनांक (DD-MM-YYYY) :</strong> <input type="text" id="outDobNum" readonly style="display:inline-block; width:90px; font-size:12px; font-weight:bold; vertical-align:middle; padding-left:3px;"></td>
@@ -3128,7 +3131,7 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                         <td colspan="2"><strong style="display:inline-block; width:120px; white-space:nowrap;">यापूर्वीची शाळा :</strong> <input type="text" id="outPrevSchool" readonly style="display:inline-block; width:calc(100% - 125px); font-weight:bold;"></td>
                     </tr>
                     <tr>
-                        <td style="white-space:nowrap;"><strong style="display:inline-block; font-size:11.5px; white-space:nowrap; vertical-align:middle;">या शाळेत प्रवेश घेतल्याचा दिनांक (DD-MM-YYYY) :</strong> <input type="text" id="outAdmissionDate" readonly style="display:inline-block; width:90px; font-size:11.5px; font-weight:bold; vertical-align:middle; padding-left:3px;"></td>
+                        <td style="white-space:nowrap;"><strong style="display:inline-block; font-size:11.5px; white-space:nowrap; vertical-align:middle;">या शाळेत प्रवेश घेतल्याचा दिनांक :</strong> <input type="text" id="outAdmissionDate" readonly style="display:inline-block; width:90px; font-size:11.5px; font-weight:bold; vertical-align:middle; padding-left:3px;"></td>
                         <td><strong style="display:inline-block; width:85px; white-space:nowrap; vertical-align:middle;">प्रवेश इयत्ता :</strong> <input type="text" id="outAdmClass" readonly style="display:inline-block; width:calc(100% - 90px); font-weight:bold; vertical-align:middle;"></td>
                     </tr>
                     <tr>
@@ -3161,7 +3164,7 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                 </div>
 
                 <div class="lc-date-row" style="margin-top: 5px; display: flex; justify-content: space-between; font-size: 11px; font-weight: bold;">
-                    <div>तारीख : <input type="text" id="currentDate" class="editable-field required-print-date" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="formatEntryDateInput(this)" style="width:105px;font-weight:bold;border-bottom:1px solid #000;"></div>
+                    <div>तारीख : <input type="text" id="currentDate" class="editable-field required-print-date" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="formatEntryDateInput(this)" style="width:105px;font-weight:bold;"></div>
                 </div>
                 <div class="lc-bottom-note" style="margin-top: 4px; font-size: 9px; font-weight: bold; text-align: center; border-top: 1px dashed #000; padding-top: 2px;">
                     (टिप- शाळा सोडल्याचे दाखल्यामध्ये अनाधिकृतरित्या बदल केल्यास संबंधितावर कायदेशीर कारवाई करण्यात येईल.)
