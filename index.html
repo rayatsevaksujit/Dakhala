@@ -356,6 +356,7 @@
 }
 .bona-body{margin-top:2mm;text-align:left;font-weight:600;}
 .bona-line{margin:1.2mm 0;}
+.bona-justify{text-align:justify!important;text-justify:inter-word!important;}
 .bona-field{font-weight:800;color:#000!important;}
 .bona-fixed{color:#0756a0!important;font-weight:700;}
 .bona-serial{position:relative;text-align:right;margin:0 18mm 1mm 0;font-size:12px;}
@@ -489,6 +490,10 @@
     #bonaCard .bona-body {
         margin-top: 2mm !important;
         text-align: left !important;
+    }
+    #bonaCard .bona-justify {
+        text-align: justify !important;
+        text-justify: inter-word !important;
     }
 
     #bonaCard .bona-footer { margin-top: 9mm !important; }
@@ -3132,7 +3137,7 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                         <td colspan="2"><strong style="display:inline-block; width:120px; white-space:nowrap;">यापूर्वीची शाळा :</strong> <input type="text" id="outPrevSchool" readonly style="display:inline-block; width:calc(100% - 125px); font-weight:bold;"></td>
                     </tr>
                     <tr>
-                        <td style="white-space:nowrap;"><strong style="display:inline-block; font-size:11.5px; white-space:nowrap; vertical-align:middle;">या शाळेत प्रवेश घेतल्याचा दिनांक :</strong> <input type="text" id="outAdmissionDate" readonly style="display:inline-block; width:90px; font-size:11.5px; font-weight:bold; vertical-align:middle; padding-left:3px;"></td>
+                        <td style="white-space:nowrap;"><strong style="display:inline-block; font-size:11.5px; white-space:nowrap; vertical-align:middle;">प्रवेश दिनांक :</strong> <input type="text" id="outAdmissionDate" readonly style="display:inline-block; width:90px; font-size:11.5px; font-weight:bold; vertical-align:middle; padding-left:3px;"></td>
                         <td><strong style="display:inline-block; width:85px; white-space:nowrap; vertical-align:middle;">प्रवेश इयत्ता :</strong> <input type="text" id="outAdmClass" readonly style="display:inline-block; width:calc(100% - 90px); font-weight:bold; vertical-align:middle;"></td>
                     </tr>
                     <tr>
@@ -5723,8 +5728,7 @@ function validateDakhalaPrintFields(){
         </div>
         <div class="bona-body">
           <div class="bona-serial"><span class="bona-fixed">अ.क्र. :</span> <span class="bona-field">${serialNo}</span></div>
-          <div class="bona-line"><span class="bona-fixed">दाखला देण्यात येतो की,</span> <span class="bona-field">${escBona(r[4])}</span> <span class="bona-fixed">${isFemale ? "ही या शाळेची" : "हा या शाळेचा"} ${studentWord} आहे.</span></div>
-          <div class="bona-line"><span class="bona-fixed">${isFemale ? "ती" : "तो"} सन</span> <span class="bona-field">${academic}</span> <span class="bona-fixed">या शैक्षणिक वर्षात इयत्ता</span> <span class="bona-field">${escBona(r[18])}</span> <span class="bona-fixed">मध्ये ${studyingWord}. शाळेच्या जनरल रजिस्टरमधील रजिस्टर नंबर</span> <span class="bona-field">${escBona(r[0])}</span> <span class="bona-fixed">नुसार ${genderPronoun} माहिती खालीलप्रमाणे आहे.</span></div>
+          <div class="bona-line bona-justify"><span class="bona-fixed">दाखला देण्यात येतो की,</span> <span class="bona-field">${escBona(r[4])}</span> <span class="bona-fixed">${isFemale ? "ही या शाळेची" : "हा या शाळेचा"} ${studentWord} आहे. ${isFemale ? "ती" : "तो"} सन</span> <span class="bona-field">${academic}</span> <span class="bona-fixed">या शैक्षणिक वर्षात इयत्ता</span> <span class="bona-field">${escBona(r[18])}</span> <span class="bona-fixed">मध्ये ${studyingWord}. शाळेच्या जनरल रजिस्टरमधील रजिस्टर नंबर</span> <span class="bona-field">${escBona(r[0])}</span> <span class="bona-fixed">नुसार ${genderPronoun} माहिती खालीलप्रमाणे आहे.</span></div>
           <div class="bona-line"><span class="bona-fixed">आईचे नाव :</span> <span class="bona-field">${escBona(r[5])}</span>
             <span style="display:inline-block;margin-left:22mm;"><span class="bona-fixed">धर्म :</span> <span class="bona-field">${escBona(r[8])}</span></span>
             <span style="display:inline-block;margin-left:12mm;"><span class="bona-fixed">जात :</span> <span class="bona-field">${escBona(r[9])}</span></span>
@@ -5869,6 +5873,10 @@ function validateDakhalaPrintFields(){
 
         .bona-line {
             margin: 1.2mm 0 !important;
+        }
+        .bona-justify {
+            text-align: justify !important;
+            text-justify: inter-word !important;
         }
 
         .bona-field {
