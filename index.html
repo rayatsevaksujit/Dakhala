@@ -1720,6 +1720,283 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 }
 </style>
 
+<style id="dakhala-proportional-body-print-fix">
+/* Proportional A4 scaling for LC information below #pSchool, preserving fixed 58%/42% columns and tuned school header. */
+#lcCard .lc-contact-row, .bulk-lc-copy .lc-contact-row {
+    font-size: 14px !important;
+    line-height: 1.38 !important;
+    flex-wrap: wrap !important;
+    gap: 4px 10px;
+}
+#lcCard #pAddress, .bulk-lc-copy #pAddress {
+    font-size: 14.5px !important;
+    line-height: 1.36 !important;
+}
+#lcCard .lc-reg-row, .bulk-lc-copy .lc-reg-row {
+    font-size: 14.5px !important;
+    line-height: 1.38 !important;
+    flex-wrap: wrap !important;
+    gap: 4px 10px;
+}
+#lcCard .lc-reg-row input, #lcCard .lc-reg-row .lc-print-value,
+.bulk-lc-copy .lc-reg-row input, .bulk-lc-copy .lc-reg-row .lc-print-value {
+    font-size: 14.5px !important;
+}
+#lcCard #pRecognition, #lcCard #pIndexNums,
+.bulk-lc-copy #pRecognition, .bulk-lc-copy #pIndexNums {
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+}
+#lcCard .lc-certificate-title, .bulk-lc-copy .lc-certificate-title {
+    font-size: 21.5px !important;
+    line-height: 1.32 !important;
+}
+#lcCard .lc-meta-labels, .bulk-lc-copy .lc-meta-labels {
+    font-size: 15px !important;
+    line-height: 1.38 !important;
+    flex-wrap: wrap !important;
+    gap: 4px 10px;
+}
+#lcCard .lc-meta-labels input, #lcCard .lc-meta-labels .lc-print-value,
+.bulk-lc-copy .lc-meta-labels input, .bulk-lc-copy .lc-meta-labels .lc-print-value {
+    font-size: 15px !important;
+}
+#lcCard .lc-table th, #lcCard .lc-table td,
+.bulk-lc-copy .lc-table th, .bulk-lc-copy .lc-table td {
+    font-size: 25px !important;
+    line-height: 1.22 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+}
+#lcCard .lc-table td strong, #lcCard .lc-table td .lc-label,
+.bulk-lc-copy .lc-table td strong, .bulk-lc-copy .lc-table td .lc-label {
+    font-size: 25px !important;
+    line-height: 1.22 !important;
+    white-space: normal !important;
+}
+#lcCard .lc-table input[type="text"], #lcCard .lc-table .lc-print-value,
+.bulk-lc-copy .lc-table input[type="text"], .bulk-lc-copy .lc-table .lc-print-value {
+    font-size: 25px !important;
+    line-height: 1.22 !important;
+    white-space: normal !important;
+}
+#lcCard .lc-declaration-row, .bulk-lc-copy .lc-declaration-row {
+    font-size: 14.5px !important;
+    line-height: 1.38 !important;
+    margin-top: 6px !important;
+}
+#lcCard .lc-signature-row, .bulk-lc-copy .lc-signature-row {
+    font-size: 15px !important;
+}
+#lcCard .lc-date-row, .bulk-lc-copy .lc-date-row {
+    font-size: 14.5px !important;
+    line-height: 1.38 !important;
+}
+#lcCard .lc-date-row input, #lcCard .lc-date-row .lc-print-value,
+.bulk-lc-copy .lc-date-row input, .bulk-lc-copy .lc-date-row .lc-print-value {
+    font-size: 14.5px !important;
+}
+#lcCard .lc-bottom-note, .bulk-lc-copy .lc-bottom-note {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+}
+
+/* Measurement class mirroring exact A4 print layout */
+#lcCard.lc-print-measuring, .bulk-lc-copy.lc-print-measuring {
+    width: 196mm !important;
+    max-width: 196mm !important;
+    min-width: 196mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 4mm 5mm !important;
+    box-sizing: border-box !important;
+    border: 2px solid #000 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    zoom: 1 !important;
+}
+#lcCard.lc-print-measuring .lc-top-warning, .bulk-lc-copy.lc-print-measuring .lc-top-warning {
+    font-size: 12.5px !important;
+    line-height: 1.42 !important;
+}
+#lcCard.lc-print-measuring #logoContainer, .bulk-lc-copy.lc-print-measuring #logoContainer {
+    min-height: 21mm !important;
+    margin-bottom: 1.5mm !important;
+}
+#lcCard.lc-print-measuring #printLogo, .bulk-lc-copy.lc-print-measuring #printLogo {
+    max-height: 21mm !important;
+    max-width: 25mm !important;
+}
+#lcCard.lc-print-measuring #pInst, .bulk-lc-copy.lc-print-measuring #pInst {
+    font-size: 15px !important;
+    margin: 0 0 2mm !important;
+    line-height: 1.25 !important;
+}
+#lcCard.lc-print-measuring #pSchool, .bulk-lc-copy.lc-print-measuring #pSchool {
+    font-size: 27px !important;
+    line-height: 1.22 !important;
+    margin: 1mm 0 2mm !important;
+}
+#lcCard.lc-print-measuring .lc-table, .bulk-lc-copy.lc-print-measuring .lc-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    margin: 1.5mm 0 !important;
+}
+#lcCard.lc-print-measuring .lc-table th, #lcCard.lc-print-measuring .lc-table td,
+.bulk-lc-copy.lc-print-measuring .lc-table th, .bulk-lc-copy.lc-print-measuring .lc-table td {
+    padding: 0.7mm 1.8mm !important;
+}
+#lcCard.lc-print-measuring .lc-table td strong, .bulk-lc-copy.lc-print-measuring .lc-table td strong {
+    display: inline !important;
+    width: auto !important;
+}
+#lcCard.lc-print-measuring .lc-print-value, .bulk-lc-copy.lc-print-measuring .lc-print-value {
+    display: inline !important;
+    width: auto !important;
+    padding: 0 0 0 5px !important;
+}
+
+@media print {
+    #lcCard, .bulk-lc-copy {
+        width: 196mm !important;
+        max-width: 196mm !important;
+        min-height: 272mm !important;
+        height: auto !important;
+        margin: 0 auto !important;
+        padding: 3.5mm 5mm !important;
+        box-sizing: border-box !important;
+        border: 2px solid #000 !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    #lcCard #pAddress, .bulk-lc-copy #pAddress {
+        font-size: 14.5px !important;
+        line-height: 1.34 !important;
+        margin: 1mm 0 1.2mm !important;
+    }
+    #lcCard .lc-contact-row, .bulk-lc-copy .lc-contact-row {
+        font-size: 14px !important;
+        line-height: 1.34 !important;
+        margin-top: 1mm !important;
+        padding-bottom: 1.2mm !important;
+    }
+    #lcCard .lc-reg-row, .bulk-lc-copy .lc-reg-row {
+        font-size: 14.5px !important;
+        line-height: 1.34 !important;
+        margin-top: 1.2mm !important;
+    }
+    #lcCard .lc-reg-row input, #lcCard .lc-reg-row .lc-print-value,
+    .bulk-lc-copy .lc-reg-row input, .bulk-lc-copy .lc-reg-row .lc-print-value,
+    #lcCard #outReg, #lcCard #outDakhalaNo,
+    .bulk-lc-copy #outReg, .bulk-lc-copy #outDakhalaNo {
+        font-size: 14.5px !important;
+        line-height: 1.34 !important;
+        padding: 0 3px !important;
+    }
+    #lcCard #pRecognition, #lcCard #pIndexNums,
+    .bulk-lc-copy #pRecognition, .bulk-lc-copy #pIndexNums {
+        font-size: 13.5px !important;
+        line-height: 1.36 !important;
+        margin-top: 1mm !important;
+        padding-bottom: 1mm !important;
+        white-space: normal !important;
+        overflow-wrap: break-word !important;
+    }
+    #lcCard .lc-certificate-title, .bulk-lc-copy .lc-certificate-title {
+        font-size: 21.5px !important;
+        line-height: 1.28 !important;
+        margin: 1.5mm 0 1.2mm !important;
+    }
+    #lcCard .lc-meta-labels, .bulk-lc-copy .lc-meta-labels {
+        font-size: 15px !important;
+        line-height: 1.34 !important;
+        margin-bottom: 1.2mm !important;
+    }
+    #lcCard .lc-meta-labels input, #lcCard .lc-meta-labels .lc-print-value,
+    .bulk-lc-copy .lc-meta-labels input, .bulk-lc-copy .lc-meta-labels .lc-print-value {
+        font-size: 15px !important;
+        line-height: 1.34 !important;
+    }
+    #lcCard .lc-table, .bulk-lc-copy .lc-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        margin: 1mm 0 !important;
+    }
+    #lcCard .lc-table th, #lcCard .lc-table td,
+    .bulk-lc-copy .lc-table th, .bulk-lc-copy .lc-table td {
+        font-size: 25px !important;
+        padding: 0.7mm 1.8mm !important;
+        line-height: 1.22 !important;
+        vertical-align: middle !important;
+        white-space: normal !important;
+        overflow-wrap: break-word !important;
+        word-break: normal !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+    #lcCard .lc-table td strong, #lcCard .lc-table td label, #lcCard .lc-table .lc-label,
+    .bulk-lc-copy .lc-table td strong, .bulk-lc-copy .lc-table td label, .bulk-lc-copy .lc-table .lc-label {
+        display: inline !important;
+        width: auto !important;
+        font-size: 25px !important;
+        line-height: 1.22 !important;
+        white-space: normal !important;
+        font-weight: 700 !important;
+        vertical-align: middle !important;
+    }
+    #lcCard .lc-table input[type="text"], #lcCard .lc-table input[readonly], #lcCard .lc-table .lc-print-value,
+    #lcCard .lc-table span, #lcCard .lc-table div,
+    .bulk-lc-copy .lc-table input[type="text"], .bulk-lc-copy .lc-table input[readonly], .bulk-lc-copy .lc-table .lc-print-value,
+    .bulk-lc-copy .lc-table span, .bulk-lc-copy .lc-table div {
+        display: inline !important;
+        width: auto !important;
+        max-width: 100% !important;
+        font-size: 25px !important;
+        font-weight: 700 !important;
+        line-height: 1.22 !important;
+        white-space: normal !important;
+        overflow-wrap: break-word !important;
+        word-break: normal !important;
+        padding: 0 0 0 5px !important;
+        vertical-align: middle !important;
+    }
+    #lcCard #outStudyingSince, .bulk-lc-copy #outStudyingSince {
+        font-size: 25px !important;
+    }
+    #lcCard .lc-declaration-row, .bulk-lc-copy .lc-declaration-row {
+        font-size: 14.5px !important;
+        line-height: 1.38 !important;
+        margin-top: 2mm !important;
+    }
+    #lcCard .lc-signature-row, .bulk-lc-copy .lc-signature-row {
+        font-size: 15px !important;
+        margin-top: auto !important;
+        padding-top: 7mm !important;
+        min-height: 8mm !important;
+    }
+    #lcCard .lc-date-row, .bulk-lc-copy .lc-date-row {
+        font-size: 14.5px !important;
+        line-height: 1.38 !important;
+        margin-top: 1.5mm !important;
+    }
+    #lcCard .lc-date-row input, #lcCard .lc-date-row .lc-print-value,
+    .bulk-lc-copy .lc-date-row input, .bulk-lc-copy .lc-date-row .lc-print-value {
+        font-size: 14.5px !important;
+    }
+    #lcCard .lc-bottom-note, .bulk-lc-copy .lc-bottom-note {
+        font-size: 11.5px !important;
+        line-height: 1.32 !important;
+        margin-top: 1.2mm !important;
+        padding-top: 1mm !important;
+    }
+}
+</style>
+
 </head>
 <body>
 
@@ -2792,11 +3069,11 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                     <div style="font-size: 14px; font-weight: bold;" id="pInst">रयत शिक्षण संस्था, सातारा.</div>
                     <div style="font-size: 19px; font-weight: 900; color: #000;" id="pSchool">स्वामी रामानंद विद्यालय व ज्युनिअर कॉलेज, रामानंदनगर (बुर्ली)</div>
                     <div style="font-size: 11px; font-weight: bold;" id="pAddress">पत्ता : रामानंदनगर (बुर्ली), तालुका : पलूस, जिल्हा : सांगली</div>
-                    <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; margin-top: 2px; border-bottom: 1px solid #000; padding-bottom: 2px;">
+                    <div class="lc-contact-row" style="display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; margin-top: 2px; border-bottom: 1px solid #000; padding-bottom: 2px;">
                         <span id="pContact">फोन नंबर : ०२३४६-२२६१६१</span>
                         <span id="pEmail">इ-मेल : ramanandnagar.srvsr@gmail.com</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; margin-top: 2px;">
+                    <div class="lc-reg-row" style="display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; margin-top: 2px;">
                         <span><strong class="lc-label">दाखला नं. :</strong> <input type="text" id="outDakhalaNo" class="editable-field dakhala-number-field" inputmode="numeric" maxlength="10" style="width:75px;display:inline-block;font-weight:bold;" oninput="formatDakhalaNumberInput(this)"></span>
                         <span><strong class="lc-label">रजिस्टर नंबर :</strong> <input type="text" id="outReg" readonly style="width:70px; display:inline-block; font-weight:bold;"></span>
                         
@@ -2872,7 +3149,7 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                     </tr>
                 </table>
 
-                <div style="margin-top: 3px; font-size: 11px; font-weight: bold;">
+                <div class="lc-declaration-row" style="margin-top: 3px; font-size: 11px; font-weight: bold;">
                     दाखला देण्यात येतो की, वरील माहिती शाळेतील जनरल रजिस्टरप्रमाणे बरोबर आहे.
                 </div>
 
@@ -2883,10 +3160,10 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                     <div style="width: 30%;">मुख्याध्यापक / प्राचार्य</div>
                 </div>
 
-                <div style="margin-top: 5px; display: flex; justify-content: space-between; font-size: 11px; font-weight: bold;">
+                <div class="lc-date-row" style="margin-top: 5px; display: flex; justify-content: space-between; font-size: 11px; font-weight: bold;">
                     <div>तारीख : <input type="text" id="currentDate" class="editable-field required-print-date" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="formatEntryDateInput(this)" style="width:105px;font-weight:bold;border-bottom:1px solid #000;"></div>
                 </div>
-                <div style="margin-top: 4px; font-size: 9px; font-weight: bold; text-align: center; border-top: 1px dashed #000; padding-top: 2px;">
+                <div class="lc-bottom-note" style="margin-top: 4px; font-size: 9px; font-weight: bold; text-align: center; border-top: 1px dashed #000; padding-top: 2px;">
                     (टिप- शाळा सोडल्याचे दाखल्यामध्ये अनाधिकृतरित्या बदल केल्यास संबंधितावर कायदेशीर कारवाई करण्यात येईल.)
                 </div>
             </div>
@@ -4189,6 +4466,118 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       checks.forEach(ch => ch.checked = master.checked);
   }
 
+  // Auto-fit certificate text inside columns: shrink gently when needed, allow wrapping if still long so nothing clips.
+  function autoFitLcTypography(root) {
+      if (!root || (root.id !== 'lcCard' && !root.classList.contains('bulk-lc-copy'))) return () => {};
+      const restoreFns = [];
+      const setImportantProp = (el, prop, val) => {
+          if (!el) return;
+          const prevVal = el.style.getPropertyValue(prop);
+          const prevPri = el.style.getPropertyPriority(prop);
+          el.style.setProperty(prop, val, 'important');
+          restoreFns.push(() => {
+              if (prevVal) el.style.setProperty(prop, prevVal, prevPri);
+              else el.style.removeProperty(prop);
+          });
+      };
+
+      const wasMeasuring = root.classList.contains('lc-print-measuring');
+      const prevZoom = root.style.zoom;
+      const prevWidth = root.style.width;
+      const prevDisplay = root.style.display;
+      if (!wasMeasuring) {
+          root.classList.add('lc-print-measuring');
+          root.style.zoom = '';
+          root.style.width = '';
+          if (getComputedStyle(root).display === 'none') root.style.display = 'flex';
+      }
+
+      const measureTextHeight = (el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const rect = range.getBoundingClientRect();
+          return rect ? rect.height : 0;
+      };
+
+      const applyFontGroup = (targets, px) => {
+          targets.forEach(t => setImportantProp(t, 'font-size', px + 'px'));
+      };
+
+      const fitSingleLineOrWrap = (container, targets, basePx, minSinglePx, minWrapPx, allowWrapMaxLines) => {
+          if (!container || !container.clientWidth) return;
+          let fitted = false;
+          for (let px = basePx; px >= minSinglePx; px -= 0.5) {
+              applyFontGroup(targets, px);
+              const h = measureTextHeight(container);
+              if (container.scrollWidth <= container.clientWidth + 1 && h <= px * 1.85) {
+                  fitted = true;
+                  break;
+              }
+          }
+          if (fitted) return;
+          // Did not fit on 1 line even at minSinglePx: allow clean wrapping to next line at a readable size.
+          const wrapStartPx = Math.min(basePx, minSinglePx + 1);
+          for (let px = wrapStartPx; px >= minWrapPx; px -= 0.5) {
+              applyFontGroup(targets, px);
+              const h = measureTextHeight(container);
+              const maxH = px * 1.45 * (allowWrapMaxLines || 3) + 6;
+              if (container.scrollWidth <= container.clientWidth + 1 && h <= maxH) {
+                  return;
+              }
+          }
+          // Final safety against unbreakable long strings (emails, long IDs, etc.)
+          for (let px = minWrapPx - 0.5; px >= 8.5; px -= 0.5) {
+              applyFontGroup(targets, px);
+              if (container.scrollWidth <= container.clientWidth + 1) break;
+          }
+      };
+
+      // 1. Header rows below #pSchool (do not touch .lc-top-warning, #pInst, #pSchool)
+      const pAddress = root.querySelector('#pAddress');
+      if (pAddress) fitSingleLineOrWrap(pAddress, [pAddress], 14.5, 12, 11, 2);
+
+      const contactRow = root.querySelector('.lc-contact-row');
+      if (contactRow) {
+          const targets = [contactRow, ...contactRow.querySelectorAll('span')];
+          fitSingleLineOrWrap(contactRow, targets, 14, 11.5, 10.5, 2);
+      }
+
+      const regRow = root.querySelector('.lc-reg-row');
+      if (regRow) {
+          const targets = [regRow, ...regRow.querySelectorAll('span, strong, input, .lc-print-value')];
+          fitSingleLineOrWrap(regRow, targets, 14.5, 12, 11, 2);
+      }
+
+      const pRecognition = root.querySelector('#pRecognition');
+      if (pRecognition) fitSingleLineOrWrap(pRecognition, [pRecognition], 13.5, 11, 10.5, 3);
+
+      const pIndexNums = root.querySelector('#pIndexNums');
+      if (pIndexNums) fitSingleLineOrWrap(pIndexNums, [pIndexNums], 13.5, 11, 10.5, 2);
+
+      const metaRow = root.querySelector('.lc-meta-labels');
+      if (metaRow) {
+          const targets = [metaRow, ...metaRow.querySelectorAll('div, strong, input, .lc-print-value')];
+          fitSingleLineOrWrap(metaRow, targets, 15, 12.5, 11.5, 2);
+      }
+
+      // 2. Table cells: preserve column widths, auto-shrink when tight, wrap cleanly if still long
+      root.querySelectorAll('.lc-table td').forEach(td => {
+          const targets = [td, ...td.querySelectorAll('strong, .lc-label, input, .lc-print-value, span')];
+          setImportantProp(td, 'white-space', 'normal');
+          setImportantProp(td, 'overflow-wrap', 'break-word');
+          fitSingleLineOrWrap(td, targets, 25, 14, 12.5, 3);
+      });
+
+      if (!wasMeasuring) {
+          root.classList.remove('lc-print-measuring');
+          root.style.zoom = prevZoom;
+          root.style.width = prevWidth;
+          root.style.display = prevDisplay;
+      }
+
+      return () => restoreFns.reverse().forEach(fn => fn());
+  }
+
   // Replace certificate value inputs with text spans during print to avoid clipping Devanagari matras / English words.
   function convertLcValuesToPrintText(root) {
       if (!root) return () => {};
@@ -4210,6 +4599,8 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           input.parentNode.replaceChild(span, input);
           restore.push(() => { if (span.parentNode) span.parentNode.replaceChild(input, span); });
       });
+      const restoreFit = autoFitLcTypography(root);
+      restore.push(restoreFit);
       return () => restore.reverse().forEach(fn => fn());
   }
   window.convertLcValuesToPrintText = convertLcValuesToPrintText;
@@ -4361,17 +4752,24 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       let commonReason = document.getElementById('commonLeavingReason').value.trim();
       let commonRemark = document.getElementById('commonRemark').value.trim();
 
-      selectedRows.forEach(row => {
-          let clone = template.cloneNode(true);
-          clone.removeAttribute('id');
-          clone.classList.add('bulk-lc-copy');
-          clone.style.display = 'block';
-          clone.style.zoom = '';
-          clone.style.width = '';
-          fillCertificateElement(clone, row, commonReason, commonRemark);
-          area.appendChild(clone);
-          convertLcValuesToPrintText(clone);
-      });
+      const prevAreaCss = area.style.cssText;
+      area.style.cssText = 'display:block !important;position:fixed;left:-99999px;top:0;width:196mm;visibility:hidden;pointer-events:none;';
+      try {
+          selectedRows.forEach(row => {
+              let clone = template.cloneNode(true);
+              clone.removeAttribute('id');
+              clone.classList.add('bulk-lc-copy');
+              clone.style.display = 'flex';
+              clone.style.zoom = '';
+              clone.style.width = '';
+              fillCertificateElement(clone, row, commonReason, commonRemark);
+              area.appendChild(clone);
+              convertLcValuesToPrintText(clone);
+              fitLcElementToA4(clone);
+          });
+      } finally {
+          area.style.cssText = prevAreaCss;
+      }
 
       const originalTitle = document.title;
       if (selectedRows.length === 1) {
@@ -5146,18 +5544,25 @@ function validateDakhalaPrintFields(){
   });
 
   // ===== प्रिंट करताना दाखला एका A4 पानात बसवतो (फक्त गरज असेल तरच लहान करतो; कधीही कापले जाणार नाही) =====
+  function fitLcElementToA4(el) {
+      if (!el || el.style.display === 'none') return;
+      el.style.zoom = '';
+      el.style.width = '';
+      const wasMeasuring = el.classList.contains('lc-print-measuring');
+      if (!wasMeasuring) el.classList.add('lc-print-measuring');
+      const h = el.getBoundingClientRect().height;
+      if (!wasMeasuring) el.classList.remove('lc-print-measuring');
+      const maxH = (276 / 25.4) * 96;   // A4 (297mm) - margins (10mm) मध्ये सुरक्षित एक-पान मर्यादा 276mm
+      if (h > maxH) {
+          const z = (maxH / h) * 0.99;
+          el.style.zoom = z;
+      }
+  }
   function fitLcToA4() {
       const card = document.getElementById('lcCard');
       if (!card || card.style.display === 'none') return;
       resetLcFit();
-      card.style.width = '194mm';
-      const h = card.getBoundingClientRect().height;
-      const maxH = (248 / 25.4) * 96;   // सुरक्षित उंची: 248mm (मोठा safety buffer, सही-शिक्का कधीही कापला जाणार नाही)
-      if (h > maxH) {
-          const z = (maxH / h) * 0.985;   // थोडा जास्तीचा फरक ठेवण्यासाठी
-          card.style.zoom = z;
-          card.style.width = (194 / z) + 'mm';
-      }
+      fitLcElementToA4(card);
   }
   function resetLcFit() {
       const card = document.getElementById('lcCard');
