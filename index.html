@@ -1660,6 +1660,66 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 }
 </style>
 
+<style id="dakhala-header-size-tune">
+/* Smaller logo and larger top warning + school name on Dakhala */
+#lcCard .lc-top-warning,
+.bulk-lc-copy .lc-top-warning {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    padding-bottom: 3px !important;
+    margin-bottom: 4px !important;
+}
+#lcCard #logoContainer,
+.bulk-lc-copy #logoContainer {
+    min-height: 24mm !important;
+    margin-bottom: 3px !important;
+}
+#lcCard #printLogo,
+.bulk-lc-copy #printLogo {
+    max-height: 82px !important;
+    max-width: 96px !important;
+}
+#lcCard #pInst,
+.bulk-lc-copy #pInst {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+#lcCard #pSchool,
+.bulk-lc-copy #pSchool {
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    line-height: 1.25 !important;
+}
+@media print {
+    #lcCard .lc-top-warning,
+    .bulk-lc-copy .lc-top-warning {
+        font-size: 12.5px !important;
+        font-weight: 700 !important;
+        line-height: 1.42 !important;
+    }
+    #lcCard #logoContainer,
+    .bulk-lc-copy #logoContainer {
+        min-height: 21mm !important;
+        margin-bottom: 1.5mm !important;
+    }
+    #lcCard #printLogo,
+    .bulk-lc-copy #printLogo {
+        max-height: 21mm !important;
+        max-width: 25mm !important;
+    }
+    #lcCard #pInst,
+    .bulk-lc-copy #pInst {
+        font-size: 15px !important;
+    }
+    #lcCard #pSchool,
+    .bulk-lc-copy #pSchool {
+        font-size: 27px !important;
+        line-height: 1.22 !important;
+    }
+}
+</style>
+
 </head>
 <body>
 
@@ -2720,7 +2780,7 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 
         <div id="printableArea">
             <div class="lc-format" id="lcCard" style="display:none;">
-                <div style="font-size: 10px; border-bottom: 1px dashed #000; padding-bottom: 2px; margin-bottom: 3px; text-align: center;">
+                <div class="lc-top-warning" style="font-size: 12.5px; font-weight: 700; line-height: 1.45; border-bottom: 1px dashed #000; padding-bottom: 3px; margin-bottom: 4px; text-align: center;">
                     (दाखला देणाऱ्या अधिकाऱ्याव्यतिरिक्त इतर कोणीही या दाखल्याच्या नोंदवहीत बदल अगर खाडाखोड करायची नाही. तसे करणे कायदेशीर गुन्हा असून, विद्यार्थी शाळेतून काढून टाकण्यापर्यंतच्या शिक्षेस पात्र ठरेल.)
                 </div>
                 
