@@ -2126,12 +2126,13 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
     window.printEnglishLC=function(){
         const card=byId('enLcCard');
         if(!card||card.style.display==='none'){alert('Please select a student or enter the certificate details first.');return;}
+        const name = (byId('enLcName')?.value || '').trim();
+        const reg = (byId('enLcReg')?.value || '').trim();
         document.body.classList.add('english-lc-print');
         const restorePrintValues = typeof convertLcValuesToPrintText === 'function' ? convertLcValuesToPrintText(card) : (typeof window.convertLcValuesToPrintText === 'function' ? window.convertLcValuesToPrintText(card) : () => {});
         const originalTitle = document.title;
-        const name = (byId('enLcName')?.value || '').trim();
-        const reg = (byId('enLcReg')?.value || '').trim();
-        if(name || reg) document.title = [name, reg].filter(Boolean).join(' - ');
+        const pdfTitle = typeof window.buildCertificatePdfTitle === 'function' ? window.buildCertificatePdfTitle(reg, name) : [reg, name].filter(Boolean).join(' - ');
+        if(pdfTitle) document.title = pdfTitle;
         const cleanup=()=>{
             document.title = originalTitle;
             document.body.classList.remove('english-lc-print');
@@ -4152,6 +4153,15 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
   }
   window.convertLcValuesToPrintText = convertLcValuesToPrintText;
 
+  function buildCertificatePdfTitle(regNo, studentName) {
+      const cleanPart = value => String(value || '')
+          .replace(/[\\/:*?"<>|]+/g, '-')
+          .replace(/\s+/g, ' ')
+          .trim();
+      return [cleanPart(regNo), cleanPart(studentName)].filter(Boolean).join(' - ');
+  }
+  window.buildCertificatePdfTitle = buildCertificatePdfTitle;
+
   async function printDakhalaCurrent(){
     if(!validateDakhalaPrintFields())return;
     const source=document.getElementById('lcCard');
@@ -4160,12 +4170,14 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
     try{
         const usedNo=await reserveDakhalaNumber();if(!usedNo)return;
         if(printBtn)printBtn.style.display='none';
-        const restorePrintValues=convertLcValuesToPrintText(source);
-        const originalTitle = document.title;
+        // Read student details before convertLcValuesToPrintText replaces the inputs with spans.
         const studentName = (document.getElementById('outName')?.value || '').trim();
         const regNo = (document.getElementById('outReg')?.value || '').trim();
-        if (studentName || regNo) {
-            document.title = [studentName, regNo].filter(Boolean).join(' - ');
+        const restorePrintValues=convertLcValuesToPrintText(source);
+        const originalTitle = document.title;
+        const pdfTitle = buildCertificatePdfTitle(regNo, studentName);
+        if (pdfTitle) {
+            document.title = pdfTitle;
         }
         const restoreTitle = () => {
             document.title = originalTitle;
@@ -4204,8 +4216,9 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       const originalTitle = document.title;
       const studentName = String(row[4] || '').trim();
       const regNo = String(row[0] || '').trim();
-      if (studentName || regNo) {
-          document.title = [studentName, regNo].filter(Boolean).join(' - ');
+      const pdfTitle = buildCertificatePdfTitle(regNo, studentName);
+      if (pdfTitle) {
+          document.title = pdfTitle;
       }
       const restoreTitle = () => {
           document.title = originalTitle;
@@ -4261,7 +4274,8 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       if (selectedRows.length === 1) {
           const studentName = String(selectedRows[0][4] || '').trim();
           const regNo = String(selectedRows[0][0] || '').trim();
-          if (studentName || regNo) document.title = [studentName, regNo].filter(Boolean).join(' - ');
+          const pdfTitle = buildCertificatePdfTitle(regNo, studentName);
+          if (pdfTitle) document.title = pdfTitle;
       } else {
           document.title = 'दाखले - एकत्र प्रिंट (' + selectedRows.length + ' विद्यार्थी)';
       }
