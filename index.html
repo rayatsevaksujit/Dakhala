@@ -7139,7 +7139,7 @@ function validateDakhalaPrintFields(){
   if(old)old.insertAdjacentElement('afterend',b);
   const p=document.createElement('section');p.id='genRegisterPrintPanel';
   p.innerHTML='<h3 style="margin:0 0 10px">🖨️ जनरल रजिस्टर प्रिंट</h3><p class="grp-note">विभाग निवडला तरी सर्व विभागांतील विद्यार्थी दिसतील. क्रमांक मर्यादा दिल्यास फक्त त्या मर्यादेतील नोंदी दिसतील.</p>'+
-  '<div class="grp-grid"><div><label>विभाग (फक्त माहिती)</label><select id="grpDepartment"><option value="">सर्व विभाग</option></select></div>'+
+  '<div class="grp-grid"><div><label>विभाग निवडा (सर्व विद्यार्थी दाखवा)</label><select id="grpDepartment" onchange="loadGenRegisterPrintList()"><option value="">सर्व विभाग</option></select></div>'+
   '<div><label>पासून जनरल रजिस्टर क्रमांक</label><input id="grpFrom" type="number" min="1" placeholder="उदा. 1"></div>'+
   '<div><label>पर्यंत जनरल रजिस्टर क्रमांक</label><input id="grpTo" type="number" min="1" placeholder="उदा. 100"></div>'+
   '<div style="display:flex;align-items:end"><button type="button" onclick="loadGenRegisterPrintList()" style="width:100%;background:#1b4f72">विद्यार्थी दाखवा</button></div></div>'+
