@@ -364,8 +364,10 @@
 .bona-serial{position:relative;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 8mm;margin:0 0 1.5mm 0;font-size:inherit;}
 .bona-serial-date{text-align:left;}
 .bona-serial-no{min-width:27mm;text-align:left;}
-.bona-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:16mm;padding-bottom:1mm;font-weight:700;}
+.bona-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:6mm;padding-bottom:1mm;font-weight:700;}
 .bona-footer .sign{width:30%;text-align:center;}
+.bona-stamp-wrap{display:flex;justify-content:center;align-items:flex-end;}
+.bona-stamp-circle{width:24mm;height:24mm;border-radius:50%;border:1px dashed rgba(0,0,0,0.22);box-sizing:border-box;}
 .bona-controls{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:12px;}
 .bona-search-results{max-height:220px;overflow:auto;border:1px solid #ddd;border-radius:5px;background:#fff;}
 .bona-result{padding:8px 10px;border-bottom:1px solid #eee;cursor:pointer;}
@@ -390,6 +392,7 @@
     .bona-logo{width:24mm;height:24mm;}
     .bona-photo{width:24mm;height:31mm;}
     .bona-head h1{font-size:13px}.bona-head h2{font-size:14px}.bona-head h3,.bona-title{font-size:12px}
+    .bona-stamp-circle{width:19mm;height:19mm;}
 }
 @media print {
     @page { size: A4 portrait; margin: 0; }
@@ -510,7 +513,9 @@
         font-size: inherit !important;
     }
 
-    #bonaCard .bona-footer { margin-top: auto !important; padding-top: 16mm !important; padding-bottom: 1mm !important; }
+    #bonaCard .bona-footer { margin-top: auto !important; padding-top: 6mm !important; padding-bottom: 1mm !important; }
+    #bonaCard .bona-stamp-wrap { display: flex !important; justify-content: center !important; align-items: flex-end !important; }
+    #bonaCard .bona-stamp-circle { width: 24mm !important; height: 24mm !important; border-radius: 50% !important; border: 1px dashed rgba(0,0,0,0.22) !important; box-sizing: border-box !important; }
 
     #bonaCard .bona-photo:not([src]),
     #bonaCard .bona-photo[src=""] {
@@ -5759,6 +5764,7 @@ function validateDakhalaPrintFields(){
           <div class="bona-line"><span class="bona-fixed">शाळेतील प्रवेश दिनांक :</span> <span class="bona-field">${admissionDate}</span></div>
         </div>
         <div class="bona-footer">
+          <div class="sign bona-stamp-wrap"><div class="bona-stamp-circle" aria-label="शाळेचा शिक्का"></div></div>
           <div class="sign">वर्गशिक्षक सही</div>
           <div class="sign">मुख्याध्यापक</div>
         </div>`;
@@ -5915,7 +5921,7 @@ function validateDakhalaPrintFields(){
             justify-content: space-between !important;
             align-items: flex-end !important;
             margin-top: auto !important;
-            padding-top: 16mm !important;
+            padding-top: 6mm !important;
             padding-bottom: 1mm !important;
             font-weight: 700 !important;
         }
@@ -5923,6 +5929,20 @@ function validateDakhalaPrintFields(){
         .bona-footer .sign {
             width: 30% !important;
             text-align: center !important;
+        }
+
+        .bona-stamp-wrap {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: flex-end !important;
+        }
+
+        .bona-stamp-circle {
+            width: 24mm !important;
+            height: 24mm !important;
+            border-radius: 50% !important;
+            border: 1px dashed rgba(0, 0, 0, 0.22) !important;
+            box-sizing: border-box !important;
         }
 
         .bona-photo:not([src]),
