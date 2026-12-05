@@ -2199,6 +2199,108 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 .lc-preview-sheet .lc-signature-row { font-size: 15px !important; margin-top: auto !important; padding-top: 7mm !important; min-height: 8mm !important; }
 .lc-preview-sheet .lc-date-row { font-size: 14.5px !important; line-height: 1.38 !important; margin-top: 1.5mm !important; }
 .lc-preview-sheet .lc-bottom-note { font-size: 11.5px !important; line-height: 1.32 !important; margin-top: 17px !important; padding-top: 1mm !important; }
+.dk-dept-card {
+    border: 1px solid #dbe4f0;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f8fbff;
+}
+.dk-dept-card-head {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+.dk-dept-card-head input {
+    flex: 1 1 200px;
+    font-weight: 700;
+    margin: 0 !important;
+}
+.dk-dept-del-btn {
+    width: auto !important;
+    background: #dc2626 !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    margin: 0 !important;
+}
+.dk-class-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.dk-class-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+.dk-class-chip.active {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+}
+.dk-class-chip-remove {
+    margin-left: 2px;
+    font-weight: 900;
+    opacity: 0.85;
+}
+.dk-dept-add-class-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.dk-dept-add-class-row input {
+    flex: 1 1 180px;
+    margin: 0 !important;
+    padding: 6px 9px !important;
+    font-size: 12.5px !important;
+}
+.dk-dept-add-class-row button {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 6px 12px !important;
+    font-size: 12.5px !important;
+    background: #0f766e !important;
+}
+.dk-safe-upload-box {
+    max-width: 820px;
+    background: #f8fafc;
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+    padding: 16px;
+}
+.dk-safe-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 10px 0 14px;
+}
+.dk-safe-stat {
+    flex: 1 1 160px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+.dk-safe-stat strong {
+    display: block;
+    font-size: 18px;
+    color: #1e3a8a;
+    margin-top: 2px;
+}
 @media (max-width: 640px) {
     .lc-search-mode-col, .lc-search-input-col, .lc-search-btn-col { flex: 1 1 100%; }
     .lc-search-btn-col button { width: 100% !important; }
@@ -2291,9 +2393,15 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 
             <div class="tool-card" id="cardSchoolInfo" onclick="openTab('tabSchoolInfo')">
                 <div class="tool-icon">⚙️</div>
-                <div class="tool-title">शाळेची माहिती व सेटिंग्ज</div>
-                <div class="tool-desc">संस्था, शाळा, मान्यता, युडायस, इंडेक्स व लोगो सेट करा.</div>
-                <a class="tool-link">माहिती भरा &rarr;</a>
+                <div class="tool-title">सेटिंग</div>
+                <div class="tool-desc">शाळेची माहिती, लोगो, विभाग व त्यातील वर्ग सेट करा.</div>
+                <a class="tool-link">सेटिंग उघडा &rarr;</a>
+            </div>
+            <div class="tool-card" id="cardSafeExcelUpload" onclick="openTab('tabSafeExcelUpload')" style="background:#f0fdf4;border-color:#16a34a;">
+                <div class="tool-icon">📥</div>
+                <div class="tool-title">सुरक्षित Excel Upload</div>
+                <div class="tool-desc">जुना डेटा न पुसता नवीन विद्यार्थी Excel मधून जोडा व नमुना मिळवा.</div>
+                <a class="tool-link" style="color:#15803d;">Excel Upload करा &rarr;</a>
             </div>
             <div class="tool-card" id="cardEntry" onclick="openTab('tabEntry')">
                 <div class="tool-icon">📝</div>
@@ -2381,12 +2489,6 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                     <div class="tool-title">दाखला Search व History</div>
                     <div class="tool-desc">नवीन शोध घेतल्यावर मागील निकाल साफ होईल आणि History Clear करण्याचा पर्याय मिळेल.</div>
                     <span class="dk-coming-label">लवकरच दुरुस्ती</span>
-                </div>
-                <div class="tool-card dk-coming-card">
-                    <div class="tool-icon">📥</div>
-                    <div class="tool-title">सुरक्षित Excel Upload</div>
-                    <div class="tool-desc">जुना विद्यार्थी डेटा सुरक्षित ठेवून अपलोड, डुप्लिकेट तपासणी व स्पष्ट Error रिपोर्ट.</div>
-                    <span class="dk-coming-label">लवकरच उपलब्ध</span>
                 </div>
                 
 
@@ -2803,43 +2905,77 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 
     </div>
 
-    <!-- Tab: School Profile Settings -->
+    <!-- Tab: Settings (School Profile, Departments & Classes) -->
     <div id="tabSchoolInfo" class="tab-content">
-        <h3>⚙️ शाळेची तपशीलवार माहिती, मान्यता व लोगो सेटिंग्ज</h3>
+        <h3>⚙️ सेटिंग</h3>
         <div id="adminSchoolSelectorDiv" class="no-print" style="margin-bottom: 12px; display:none; background:#eaf2f8; padding:10px; border-radius:5px;">
             <label style="color:var(--primary-color);">📌 कोणती शाळा एडिट करायची आहे ती निवडा:</label>
             <select id="adminSchoolSelect" onchange="onAdminSelectSchool()" style="font-weight:bold;"></select>
         </div>
-        <p style="color: #c0392b; font-size: 12px; margin-bottom: 12px;" id="lockNotice">🔒 ही माहिती लॉक केलेली आहे. बदल करण्यासाठी खालील 'अनलॉक' बटणावर क्लिक करा (केवळ ॲडमिन पासवर्ड आवश्यक).</p>
-        <div style="max-width: 550px;">
-            <div class="form-group"><label>व्यवस्थापनाचे नाव :</label><input type="text" id="instName" disabled></div>
-            <div class="form-group"><label>शाळेचे नाव :</label><input type="text" id="schoolName" disabled></div>
-            <div class="form-group"><label>पत्ता (तालुका, जिल्हा) :</label><input type="text" id="schoolAddress" disabled></div>
+        <p style="color: #475569; font-size: 12.5px; margin-bottom: 12px;">शाळेची माहिती, लोगो तसेच विभाग व त्यातील वर्ग येथे सेट करा आणि खालील <strong>सेटिंग Save करा</strong> बटणावर क्लिक करा.</p>
+        <div style="max-width: 720px;">
+            <div class="form-group"><label>व्यवस्थापनाचे नाव :</label><input type="text" id="instName"></div>
+            <div class="form-group"><label>शाळेचे नाव :</label><input type="text" id="schoolName"></div>
+            <div class="form-group"><label>पत्ता (तालुका, जिल्हा) :</label><input type="text" id="schoolAddress"></div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div class="form-group"><label>फोन नंबर :</label><input type="text" id="schoolPhone" disabled></div>
-                <div class="form-group"><label>इ-मेल :</label><input type="text" id="schoolEmail" disabled></div>
+                <div class="form-group"><label>फोन नंबर :</label><input type="text" id="schoolPhone"></div>
+                <div class="form-group"><label>इ-मेल :</label><input type="text" id="schoolEmail"></div>
             </div>
-            <div class="form-group"><label>शाळा मान्यता क्रमांक :</label><input type="text" id="schoolRecognition" disabled></div>
+            <div class="form-group"><label>शाळा मान्यता क्रमांक :</label><input type="text" id="schoolRecognition"></div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div class="form-group"><label>युडायस नंबर (UDISE) :</label><input type="text" id="schoolUdise" disabled></div>
-                <div class="form-group"><label>माध्यम :</label><input type="text" id="schoolMedium" disabled value="मराठी"></div>
+                <div class="form-group"><label>युडायस नंबर (UDISE) :</label><input type="text" id="schoolUdise"></div>
+                <div class="form-group"><label>माध्यम :</label><input type="text" id="schoolMedium" value="मराठी"></div>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div class="form-group"><label>एस.एस.सी. इंडेक्स नंबर (SSC Index) :</label><input type="text" id="sscIndex" disabled></div>
-                <div class="form-group"><label>एच.एस.सी. इंडेक्स नंबर (HSC Index) :</label><input type="text" id="hscIndex" disabled></div>
+                <div class="form-group"><label>एस.एस.सी. इंडेक्स नंबर (SSC Index) :</label><input type="text" id="sscIndex"></div>
+                <div class="form-group"><label>एच.एस.सी. इंडेक्स नंबर (HSC Index) :</label><input type="text" id="hscIndex"></div>
             </div>
             
             <div class="form-group">
                 <label>शाळेचा लोगो (School Logo Image):</label>
-                <input type="file" id="schoolLogoFile" accept="image/*" disabled style="background:#fff;">
+                <input type="file" id="schoolLogoFile" accept="image/*" style="background:#fff;">
                 <div style="margin-top: 5px;">
                     <img id="logoPreview" src="" alt="Logo Preview" style="max-height: 60px; display: none; border: 1px solid #ccc; padding: 2px;">
                 </div>
             </div>
 
-            <div style="display: flex; gap: 10px; margin-top: 12px;">
-                <button type="button" onclick="requestUnlock()" style="background: #e67e22; flex: 1;" id="unlockBtn">🔐 Unlock & Edit (Admin Only)</button>
-                <button type="button" id="saveBtn" onclick="saveSchoolInfo()" style="background: #27ae60; flex: 1; display: none;">Save Information</button>
+            <div id="deptSettingsSection" style="margin-top: 18px; padding-top: 14px; border-top: 2px solid #e2e8f0;">
+                <h4 style="margin: 0 0 6px; color: #1e3a8a;">🏫 विभाग व त्यातील वर्ग सेटिंग</h4>
+                <p style="font-size: 12px; color: #475569; margin: 0 0 10px;">तुमच्या शाळेप्रमाणे विभाग (उदा. प्राथमिक, माध्यमिक, उच्च माध्यमिक, MCVC, पूर्व-प्राथमिक) व त्या विभागातील वर्ग निवडा किंवा नवीन जोडा. एन्ट्री फॉर्ममध्ये विभाग निवडल्यावर हेच वर्ग दिसतील.</p>
+                <div id="deptSettingsList"></div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; padding: 10px; background: #f1f5f9; border-radius: 8px;">
+                    <input type="text" id="newDeptNameInput" placeholder="नवीन विभागाचे नाव (उदा. पूर्व-प्राथमिक, कला, विज्ञान)" style="flex: 1 1 240px; margin: 0;">
+                    <button type="button" onclick="addDepartmentSetting()" style="width: auto; margin: 0; background: #2563eb; padding: 8px 14px;">➕ नवीन विभाग जोडा</button>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+                <button type="button" id="saveBtn" onclick="saveSchoolInfo()" style="background: #27ae60; flex: 1;">💾 सेटिंग Save करा</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab: Safe School Excel Upload (Append Only) -->
+    <div id="tabSafeExcelUpload" class="tab-content">
+        <h3>📥 सुरक्षित Excel Upload (नवीन विद्यार्थी जोडा)</h3>
+        <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">येथून तुम्ही नवीन विद्यार्थ्यांची Excel फाईल थेट अपलोड करू शकता. <strong>तुमचा आधीचा कोणताही विद्यार्थी डेटा पुसला जाणार नाही</strong> — फक्त नवीन विद्यार्थी जुन्या यादीत पुढे जोडले जातील (उदा. ३० + ४० = ७०).</p>
+        <div class="dk-safe-upload-box">
+            <div class="dk-safe-stats">
+                <div class="dk-safe-stat">सध्या पोर्टलवर असलेले विद्यार्थी<strong id="safeExcelCurrentCount">0</strong></div>
+                <div class="dk-safe-stat">विद्यमान विभाग<strong id="safeExcelDeptCount" style="font-size:14px;color:#0f766e;">—</strong></div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+                <button type="button" onclick="downloadExcelSample()" style="width: auto; background: #2980b9; margin: 0;">📥 Excel नमुना (Sample) डाउनलोड करा</button>
+                <button type="button" onclick="exportCurrentSchoolExcelBackup()" style="width: auto; background: #7c3aed; margin: 0;">💾 सध्याचा डेटा Backup डाउनलोड करा</button>
+            </div>
+            <div style="background: #fff; border: 1px dashed #94a3b8; border-radius: 10px; padding: 14px;">
+                <label style="display: block; font-weight: 700; margin-bottom: 6px; color: #1e293b;">१. Excel फाईल निवडा (.xlsx / .xls / .csv):</label>
+                <input type="file" id="safeSchoolExcelInput" accept=".xlsx,.xls,.csv" onchange="previewSafeAppendExcel()" style="background: #fff; margin-bottom: 10px;">
+                <div id="safeExcelPreviewBox" style="display: none; margin-top: 10px; padding: 12px; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1;"></div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+                    <button type="button" onclick="previewSafeAppendExcel()" style="width: auto; background: #0284c7; margin: 0;">🔍 फाईल तपासा</button>
+                    <button type="button" id="safeExcelCommitBtn" onclick="commitSafeAppendExcel()" style="width: auto; background: #16a34a; margin: 0; display: none;">✅ नवीन विद्यार्थी Cloud वर जोडा</button>
+                </div>
             </div>
         </div>
     </div>
@@ -2877,33 +3013,26 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
                 <div class="form-group"><label>जन्मदिनांक (DD-MM-YYYY) :</label><input type="text" id="entDob" placeholder="उदा. 01-05-2010" maxlength="10" inputmode="numeric" oninput="formatEntryDateInput(this)"></div>
                 <div class="form-group"><label>प्रवेश दिनांक (DD-MM-YYYY) :</label><input type="text" id="entAdmDate" placeholder="उदा. 30-07-2022" maxlength="10" inputmode="numeric" oninput="formatEntryDateInput(this)"></div>
             </div>
+            <div class="form-group">
+                <label>विभाग :</label>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <select id="entDepartment" onchange="onEntryDepartmentChange()" style="flex: 1; margin: 0;">
+                        <option value="">-- विभाग निवडा --</option>
+                    </select>
+                    <button type="button" onclick="addQuickDepartmentFromEntry()" style="width: auto; margin: 0; padding: 8px 12px; background: #2563eb; white-space: nowrap;">➕ नवीन विभाग</button>
+                </div>
+            </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <div class="form-group">
                     <label>प्रवेश इयत्ता :</label>
                     <select id="entAdmClass" onchange="const c=document.getElementById('entCurrentClass');if(c&&!c.value)c.value=this.value;">
                         <option value="">-- प्रवेश इयत्ता निवडा --</option>
-                        <option value="५ वी">५ वी</option>
-                        <option value="६ वी">६ वी</option>
-                        <option value="७ वी">७ वी</option>
-                        <option value="८ वी">८ वी</option>
-                        <option value="९ वी">९ वी</option>
-                        <option value="१० वी">१० वी</option>
-                        <option value="११ वी">११ वी</option>
-                        <option value="१२ वी">१२ वी</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label>चालू इयत्ता :</label>
                     <select id="entCurrentClass">
                         <option value="">-- चालू इयत्ता निवडा --</option>
-                        <option value="५ वी">५ वी</option>
-                        <option value="६ वी">६ वी</option>
-                        <option value="७ वी">७ वी</option>
-                        <option value="८ वी">८ वी</option>
-                        <option value="९ वी">९ वी</option>
-                        <option value="१० वी">१० वी</option>
-                        <option value="११ वी">११ वी</option>
-                        <option value="१२ वी">१२ वी</option>
                     </select>
                 </div>
             </div>
@@ -3085,8 +3214,13 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
         <h3>🧹 अपूर्ण विद्यार्थी माहिती तपासणी</h3>
         <p style="font-size:13px;color:#666;">विद्यार्थ्यांच्या नोंदी तपासून ज्या ठिकाणी माहिती रिकामी आहे ती येथे दिसेल. मोबाईल नंबर ऐच्छिक असल्याने तो रिकामा असणे ही त्रुटी मानली जाणार नाही. येथे माहिती फक्त तपासली जाते; मूळ नोंदी आपोआप बदलल्या जात नाहीत.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;">
-            <select id="incompleteFilter" onchange="renderIncompleteStudents()" style="max-width:280px;">
+            <select id="incompleteDepartmentFilter" onchange="renderIncompleteStudents()" style="max-width:220px;">
+                <option value="all">सर्व विभाग</option>
+                <option value="__empty__">विभाग रिकामा</option>
+            </select>
+            <select id="incompleteFilter" onchange="renderIncompleteStudents()" style="max-width:260px;">
                 <option value="all">सर्व अपूर्ण नोंदी</option>
+                <option value="department">विभाग रिकामा</option>
                 <option value="gender">लिंग रिकामे</option>
                 <option value="dob">जन्मदिनांक रिकामा</option>
                 <option value="caste">जात रिकामी</option>
@@ -3100,9 +3234,9 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
         </div>
         <div id="incompleteSummary" style="padding:10px;background:#f4f7fb;border-radius:8px;margin-bottom:10px;">माहिती तपासत आहे...</div>
         <div style="max-height:520px;overflow:auto;border:1px solid #d7dce2;background:white;border-radius:8px;">
-            <table class="data-table" style="margin-top:0;min-width:720px;">
-                <thead><tr><th>अ.क्र.</th><th>जनरल रजिस्टर नं.</th><th>विद्यार्थ्याचे नाव</th><th>अपूर्ण माहिती</th><th>कृती</th></tr></thead>
-                <tbody id="incompleteStudentsBody"><tr><td colspan="5" style="text-align:center;padding:20px;">विद्यार्थी डेटा लोड झाल्यावर येथे यादी दिसेल.</td></tr></tbody>
+            <table class="data-table" style="margin-top:0;min-width:780px;">
+                <thead><tr><th>अ.क्र.</th><th>जनरल रजिस्टर नं.</th><th>विद्यार्थ्याचे नाव</th><th>विभाग</th><th>अपूर्ण माहिती</th><th>कृती</th></tr></thead>
+                <tbody id="incompleteStudentsBody"><tr><td colspan="6" style="text-align:center;padding:20px;">विद्यार्थी डेटा लोड झाल्यावर येथे यादी दिसेल.</td></tr></tbody>
             </table>
         </div>
     </div>
@@ -3868,7 +4002,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
 
   function setupDashboard(role, username) {
       const dashboardCards = [
-          'cardSchoolRegistration','cardSchoolMgmt','cardSchoolInfo','cardEntry','cardDakhala','cardEnglishLC','cardGenRegister',
+          'cardSchoolRegistration','cardSchoolMgmt','cardSchoolInfo','cardSafeExcelUpload','cardEntry','cardDakhala','cardEnglishLC','cardGenRegister',
           'cardBonafide','cardTeacherPhoto','cardDataCompleteness','cardPrintReport','cardIdCard','cardCasteReport','cardNutrition'
       ];
       const upcomingSection = document.querySelector('#homeDashboard .dk-upcoming-section');
@@ -3922,7 +4056,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           goHome();
           return;
       }
-      const masterSchoolTabs=['tabSchoolInfo','tabEntry','tabDakhala','tabEnglishLC','tabGenRegister','tabBonafide','tabTeacherPhoto','tabDataCompleteness','tabPrintReport','tabIdCard','tabCasteReport','tabNutrition'];
+      const masterSchoolTabs=['tabSchoolInfo','tabSafeExcelUpload','tabEntry','tabDakhala','tabEnglishLC','tabGenRegister','tabBonafide','tabTeacherPhoto','tabDataCompleteness','tabPrintReport','tabIdCard','tabCasteReport','tabNutrition'];
       if(getActiveRole()==='master'&&masterSchoolTabs.includes(tabName)&&!window.adminEditingTarget){
           alert('कृपया आधी वरून शाळा निवडा. त्यानंतर त्या शाळेचे सर्व पर्याय वापरता येतील.');
           goHome();
@@ -3962,6 +4096,10 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
               document.getElementById('adminSchoolSelectorDiv').style.display = 'none';
               loadSchoolInfo(getActiveUser());
           }
+      } else if(tabName === 'tabEntry') {
+          if(typeof refreshEntryDepartmentAndClassOptions === 'function') refreshEntryDepartmentAndClassOptions();
+      } else if(tabName === 'tabSafeExcelUpload') {
+          if(typeof refreshSafeAppendExcelTab === 'function') refreshSafeAppendExcelTab();
       } else if(tabName === 'tabCasteReport') {
           initCasteReport(false);
       } else if(tabName === 'tabDataCompleteness') {
@@ -4541,6 +4679,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           const verifyExcel = typeof verifyData.excel === 'string' ? JSON.parse(verifyData.excel) : (verifyData.excel || []);
           if(JSON.stringify(verifyExcel) !== JSON.stringify(excelData)) throw new Error("Firebase verification failed: saved data does not match.");
           alert("☁️ Firebase Cloud Save Confirmed ✅\nजनरल रजिस्टरमधील बदल प्रत्यक्ष Cloud मधून तपासून सेव्ह झाल्याचे निश्चित झाले!");
+          if(typeof renderIncompleteStudents==='function') renderIncompleteStudents();
       } catch(e) {
           alert("Error saving: " + e.message);
       }
@@ -4548,9 +4687,15 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
 
   // ===== Incomplete Student Data Review =====
   window.renderIncompleteStudents=function(){
-      const body=document.getElementById('incompleteStudentsBody'),summary=document.getElementById('incompleteSummary'),filter=document.getElementById('incompleteFilter');
+      const body=document.getElementById('incompleteStudentsBody'),summary=document.getElementById('incompleteSummary'),filter=document.getElementById('incompleteFilter'),deptFilter=document.getElementById('incompleteDepartmentFilter');
       if(!body||!summary)return;
-      if(!Array.isArray(excelData)||excelData.length<=1){summary.textContent='विद्यार्थी डेटा उपलब्ध नाही. आधी योग्य शाळेचा डेटा लोड झाला आहे याची खात्री करा.';body.innerHTML='<tr><td colspan="5" style="text-align:center;padding:18px;">विद्यार्थी नोंदी उपलब्ध नाहीत.</td></tr>';return;}
+      if(deptFilter){
+          const prevDept=deptFilter.value||'all';
+          const depts=typeof getAllKnownDepartmentNames==='function'?getAllKnownDepartmentNames():[];
+          deptFilter.innerHTML='<option value="all">सर्व विभाग</option><option value="__empty__">विभाग रिकामा</option>'+depts.map(d=>'<option value="'+escBona(d)+'">'+escBona(d)+'</option>').join('');
+          if([...deptFilter.options].some(o=>o.value===prevDept)) deptFilter.value=prevDept;
+      }
+      if(!Array.isArray(excelData)||excelData.length<=1){summary.textContent='विद्यार्थी डेटा उपलब्ध नाही. आधी योग्य शाळेचा डेटा लोड झाला आहे याची खात्री करा.';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:18px;">विद्यार्थी नोंदी उपलब्ध नाहीत.</td></tr>';return;}
       upgradeStudentRows(excelData);
       const checks=[
           {key:'reg',label:'जनरल रजिस्टर क्रमांक',index:0},
@@ -4559,7 +4704,8 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           {key:'caste',label:'जात',index:9},
           {key:'gender',label:'लिंग',index:20},
           {key:'admissionClass',label:'प्रवेश इयत्ता',index:18},
-          {key:'currentClass',label:'चालू इयत्ता',index:21}
+          {key:'currentClass',label:'चालू इयत्ता',index:21},
+          {key:'department',label:'विभाग',index:24}
       ];
       const missing=[];
       for(let i=1;i<excelData.length;i++){
@@ -4567,13 +4713,26 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           if(fields.length)missing.push({rowIndex:i,row,fields});
       }
       const chosen=filter?filter.value:'all';
-      const shown=chosen==='all'?missing:missing.filter(x=>x.fields.some(f=>f.key===chosen));
+      const chosenDept=deptFilter?deptFilter.value:'all';
+      let shown=chosen==='all'?missing:missing.filter(x=>x.fields.some(f=>f.key===chosen));
+      if(chosenDept==='__empty__'){
+          shown=shown.filter(x=>!String((x.row||[])[24]??'').trim());
+      } else if(chosenDept!=='all'){
+          shown=shown.filter(x=>String((x.row||[])[24]??'').trim()===chosenDept);
+      }
       summary.innerHTML='<strong>एकूण विद्यार्थी:</strong> '+(excelData.length-1)+' &nbsp; | &nbsp; <strong>अपूर्ण नोंदी:</strong> '+missing.length+' &nbsp; | &nbsp; <strong>या फिल्टरमध्ये:</strong> '+shown.length;
-      if(!shown.length){body.innerHTML='<tr><td colspan="5" style="text-align:center;padding:20px;color:#16803d;">✅ निवडीनुसार अपूर्ण नोंदी नाहीत.</td></tr>';return;}
+      if(!shown.length){body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:20px;color:#16803d;">✅ निवडीनुसार अपूर्ण नोंदी नाहीत.</td></tr>';return;}
+      const knownDepts=typeof getAllKnownDepartmentNames==='function'?getAllKnownDepartmentNames():[];
       body.innerHTML=shown.map((x,n)=>{
-          const reg=String(x.row[0]??'').trim(),name=String(x.row[4]??'').trim();
-          return '<tr><td>'+(n+1)+'</td><td>'+escBona(reg||'—')+'</td><td>'+escBona(name||'—')+'</td><td style="color:#a33;">'+x.fields.map(f=>escBona(f.label)).join(', ')+'</td><td><button type="button" style="width:auto;padding:6px 10px;background:#1769aa;" onclick="editIncompleteStudent('+x.rowIndex+')">✏️ तपासा / दुरुस्त करा</button></td></tr>';
+          const reg=String(x.row[0]??'').trim(),name=String(x.row[4]??'').trim(),dept=String(x.row[24]??'').trim();
+          const deptOpts=(dept && !knownDepts.includes(dept)) ? [dept, ...knownDepts] : knownDepts;
+          const deptSelect='<select onchange="updateIncompleteDepartment('+x.rowIndex+', this.value)" style="min-width:130px;padding:4px 6px;"><option value="">-- विभाग निवडा --</option>'+deptOpts.map(d=>'<option value="'+escBona(d)+'"'+(d===dept?' selected':'')+'>'+escBona(d)+'</option>').join('')+'</select>';
+          return '<tr><td>'+(n+1)+'</td><td>'+escBona(reg||'—')+'</td><td>'+escBona(name||'—')+'</td><td>'+deptSelect+'</td><td style="color:#a33;">'+x.fields.map(f=>escBona(f.label)).join(', ')+'</td><td><button type="button" style="width:auto;padding:6px 10px;background:#1769aa;" onclick="editIncompleteStudent('+x.rowIndex+')">✏️ तपासा / दुरुस्त करा</button></td></tr>';
       }).join('');
+  };
+  window.updateIncompleteDepartment=function(rowIndex, val){
+      upgradeStudentRows(excelData);
+      if(excelData[rowIndex]) excelData[rowIndex][24] = String(val||'').trim();
   };
   window.editIncompleteStudent=function(rowIndex){
       const row=excelData[rowIndex]||[],reg=String(row[0]??'').trim();
@@ -4619,18 +4778,26 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
   }
 
   function getNextClassName(curr) {
-      if(curr.includes('१ ली')) return '२ री';
-      if(curr.includes('२ री')) return '३ री';
-      if(curr.includes('३ री')) return '४ थी';
-      if(curr.includes('४ थी')) return '५ वी';
-      if(curr.includes('५ वी')) return '६ वी';
-      if(curr.includes('६ वी')) return '७ वी';
-      if(curr.includes('७ वी')) return '८ वी';
-      if(curr.includes('८ वी')) return '९ वी';
-      if(curr.includes('९ वी')) return '१० वी';
-      if(curr.includes('१० वी')) return '११ वी';
-      if(curr.includes('११ वी')) return '१२ वी';
-      return curr;
+      const c = String(curr || '').trim();
+      if(!c) return c;
+      if(typeof getSchoolDepartments === 'function') {
+          const depts = getSchoolDepartments();
+          for(const d of depts) {
+              const clsList = Array.isArray(d.classes) ? d.classes : [];
+              const idx = clsList.indexOf(c);
+              if(idx !== -1 && idx + 1 < clsList.length) return clsList[idx + 1];
+          }
+      }
+      const seq = [
+          ['१ ली', '२ री'], ['२ री', '३ री'], ['३ री', '४ थी'], ['४ थी', '५ वी'],
+          ['५ वी', '६ वी'], ['६ वी', '७ वी'], ['७ वी', '८ वी'], ['८ वी', '९ वी'],
+          ['९ वी', '१० वी'], ['१० वी', '११ वी'], ['११ वी', '१२ वी']
+      ];
+      for(const [from, to] of seq) {
+          if(c === from) return to;
+          if(c.startsWith(from + ' ')) return to + c.slice(from.length);
+      }
+      return c;
   }
 
   function toggleSelectAll(master) {
@@ -5408,7 +5575,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
   function getAdminStudentCounts(rows) {
       if(typeof rows==='string') { try { rows=JSON.parse(rows); } catch(e) { rows=[]; } }
       if(!Array.isArray(rows)||rows.length<=1) return {total:0,incomplete:0};
-      const checks=[0,4,14,9,20,18,21];
+      const checks=[0,4,14,9,20,18,21,24];
       let incomplete=0,total=0;
       for(let i=1;i<rows.length;i++) {
           const row=Array.isArray(rows[i])?rows[i]:[];
@@ -5544,7 +5711,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       }
   }
 
-  function getExpectedExcelHeaders(){return ["जनरल रजिस्टर क्रमांक","माध्यम","PEN आयडी","आधार क्रमांक","विद्यार्थ्याचे पूर्ण नाव","आईचे नाव","राष्ट्रीयत्व","मातृभाषा","धर्म","जात","पोटजात","जन्मस्थळ","राज्य","देश","जन्मदिनांक","जन्मदिनांक (अक्षरी)","यापूर्वीची शाळा","प्रवेश दिनांक","प्रवेश इयत्ता","शाळा सोडल्याचा दिनांक","लिंग","चालू इयत्ता","चालू तुकडी","विद्यार्थ्याचा मोबाईल नंबर (ऐच्छिक)"];}
+  function getExpectedExcelHeaders(){return ["जनरल रजिस्टर क्रमांक","माध्यम","PEN आयडी","आधार क्रमांक","विद्यार्थ्याचे पूर्ण नाव","आईचे नाव","राष्ट्रीयत्व","मातृभाषा","धर्म","जात","पोटजात","जन्मस्थळ","राज्य","देश","जन्मदिनांक","जन्मदिनांक (अक्षरी)","यापूर्वीची शाळा","प्रवेश दिनांक","प्रवेश इयत्ता","शाळा सोडल्याचा दिनांक","लिंग","चालू इयत्ता","चालू तुकडी","विद्यार्थ्याचा मोबाईल नंबर (ऐच्छिक)","विभाग"];}
   function upgradeStudentRows(rows){
       if(!Array.isArray(rows))return rows;
       const headers=getExpectedExcelHeaders(),legacy=headers.slice(0,21);
@@ -5574,14 +5741,17 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
   }
 
   function validateUploadedExcel(rows){
-      const expected=getExpectedExcelHeaders(),legacy=expected.slice(0,21),errors=[];
+      const expected=getExpectedExcelHeaders(),legacy21=expected.slice(0,21),legacy24=expected.slice(0,24),errors=[];
       if(!rows||!rows.length)return["Excel रिकामी आहे."];
       const h=(rows[0]||[]).map(v=>String(v??'').trim());
-      const schema=(h.length===legacy.length&&legacy.every((x,i)=>h[i]===x))||(h.length===expected.length&&expected.every((x,i)=>h[i]===x));
-      if(!schema){
-          const compare=h.length===legacy.length?legacy:expected;
+      const matchedSchema =
+          (h.length===legacy21.length && legacy21.every((x,i)=>h[i]===x)) ? legacy21 :
+          (h.length===legacy24.length && legacy24.every((x,i)=>h[i]===x)) ? legacy24 :
+          (h.length===expected.length && expected.every((x,i)=>h[i]===x)) ? expected : null;
+      if(!matchedSchema){
+          const compare=h.length===legacy21.length?legacy21:(h.length===legacy24.length?legacy24:expected);
           compare.forEach((x,i)=>{if(h[i]!==x)errors.push("Header "+excelColumnName(i)+" चुकीचा. अपेक्षित: '"+x+"' ; मिळाले: '"+(h[i]||"(रिकामा)")+"'");});
-          if(h.length!==legacy.length&&h.length!==expected.length)errors.push("Excel मध्ये जुने 21 किंवा नवीन 24 ठरलेले कॉलम असणे आवश्यक आहे.");
+          if(![legacy21.length, legacy24.length, expected.length].includes(h.length))errors.push("Excel मध्ये जुने 21/24 किंवा नवीन 25 ठरलेले कॉलम असणे आवश्यक आहे.");
       }
       rows.slice(1).forEach((row,idx)=>{
           const er=idx+2;if(row.every(v=>String(v??'').trim()===''))return;
@@ -5599,16 +5769,21 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       try{
           if(typeof ExcelJS==='undefined'){alert("Excel Template module load झाला नाही. कृपया पेज Refresh करून पुन्हा प्रयत्न करा.");return;}
           const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("StudentData"),headers=getExpectedExcelHeaders();
+          const depts=getSchoolDepartments();
+          const sampleDept=(depts.find(d=>d.name==='माध्यमिक')||depts[0]||{name:'माध्यमिक'}).name;
           ws.addRow(headers);
-          ws.addRow(["1","मराठी","PEN001","123456789012","नमुना विद्यार्थी","नमुना आई","भारतीय","मराठी","हिंदू","General","","गाव, तालुका, जिल्हा","महाराष्ट्र","भारत",new Date(2010,5,15),"","नमुना मागील शाळा",new Date(2020,6,30),"10 वी",new Date(2026,2,31),"Male","10 वी","अ",""]);
-          ws.views=[{state:'frozen',ySplit:1}];ws.autoFilter={from:'A1',to:'X1'};
+          ws.addRow(["1","मराठी","PEN001","123456789012","नमुना विद्यार्थी","नमुना आई","भारतीय","मराठी","हिंदू","General","","गाव, तालुका, जिल्हा","महाराष्ट्र","भारत",new Date(2010,5,15),"","नमुना मागील शाळा",new Date(2020,6,30),"10 वी",new Date(2026,2,31),"Male","10 वी","अ","",sampleDept]);
+          ws.views=[{state:'frozen',ySplit:1}];ws.autoFilter={from:'A1',to:'Y1'};
           ws.getRow(1).eachCell(cell=>{cell.font={bold:true};cell.alignment={vertical:'middle',horizontal:'center',wrapText:true};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'D9EAF7'}};});
           ws.getRow(1).height=30;
           [15,18,20].forEach(col=>{ws.getColumn(col).numFmt='dd-mm-yyyy';});
-          ws.getColumn(15).width=15;ws.getColumn(18).width=15;ws.getColumn(20).width=22;ws.getColumn(21).width=12;ws.getColumn(22).width=16;ws.getColumn(23).width=14;ws.getColumn(24).width=22;ws.getColumn(24).numFmt='@';
-          for(let i=1;i<=24;i++)if(![15,18,20,21,22,23,24].includes(i))ws.getColumn(i).width=18;
+          ws.getColumn(15).width=15;ws.getColumn(18).width=15;ws.getColumn(20).width=22;ws.getColumn(21).width=12;ws.getColumn(22).width=16;ws.getColumn(23).width=14;ws.getColumn(24).width=22;ws.getColumn(24).numFmt='@';ws.getColumn(25).width=20;
+          for(let i=1;i<=25;i++)if(![15,18,20,21,22,23,24,25].includes(i))ws.getColumn(i).width=18;
+          const deptListStr=depts.map(d=>String(d.name||'').replace(/"/g,'').trim()).filter(Boolean).join(',');
+          const deptValidation=(deptListStr && deptListStr.length<=240)?{type:'list',allowBlank:true,formulae:[`"${deptListStr}"`]}:null;
           for(let row=2;row<=1001;row++){
               ws.getCell(row,21).dataValidation={type:'list',allowBlank:true,formulae:['"Male,Female"']};
+              if(deptValidation)ws.getCell(row,25).dataValidation=deptValidation;
               [15,18,20].forEach(col=>{ws.getCell(row,col).numFmt='dd-mm-yyyy';});
               ws.getCell(row,24).numFmt='@';
           }
@@ -5628,7 +5803,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           let parsedData=XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]],{header:1,defval:"",raw:true}),errors=validateUploadedExcel(parsedData);
           if(errors.length){alert("❌ Excel Upload थांबवला. खालील चुका दुरुस्त करा:\n\n• "+errors.join("\n• "));return;}
           parsedData=upgradeStudentRows(parsedData);
-          parsedData.slice(1).forEach(row=>{[14,17,19].forEach(i=>{if(row[i] instanceof Date)row[i]=dateValueForValidation(row[i]);});row[15]="";while(row.length<21)row.push("");row[20]=String(row[20]||"").trim();});
+          parsedData.slice(1).forEach(row=>{[14,17,19].forEach(i=>{if(row[i] instanceof Date)row[i]=dateValueForValidation(row[i]);});row[15]="";while(row.length<25)row.push("");row[20]=String(row[20]||"").trim();row[24]=String(row[24]||"").trim();});
           if(!confirm("ही Excel '"+targetUsername+"' च्या Cloud data ला replace करेल. Backup/Export घेतले आहे का?\n\nOK = Upload करा"))return;
           let docRef=db.collection("portalData").doc("profile_"+targetUsername),snap=await docRef.get(),data=snap.exists?snap.data():{},oldExcel=data.excel||null;
           await docRef.set({info:data.info||{},excelBackup:oldExcel,excelBackupAt:new Date().toISOString(),excel:JSON.stringify(parsedData)},{merge:true});
@@ -5644,20 +5819,187 @@ async function deleteSchool(index) {
       }
   }
 
-  function requestUnlock() {
-      let pass = prompt("Enter Admin Password to Unlock & Edit:");
-      if(pass === 'admin123') {
-          ['instName', 'schoolName', 'schoolAddress', 'schoolPhone', 'schoolEmail', 'schoolRecognition', 'schoolUdise', 'schoolMedium', 'sscIndex', 'hscIndex', 'schoolLogoFile'].forEach(id => document.getElementById(id).disabled = false);
-          document.getElementById('saveBtn').style.display = 'block';
-          alert("Unlocked!");
-      } else { alert("Incorrect Admin Password!"); }
+  const DEFAULT_SCHOOL_DEPARTMENTS = [
+      { name: 'प्राथमिक', classes: ['१ ली', '२ री', '३ री', '४ थी'] },
+      { name: 'माध्यमिक', classes: ['५ वी', '६ वी', '७ वी', '८ वी', '९ वी', '१० वी'] },
+      { name: 'उच्च माध्यमिक', classes: ['११ वी', '१२ वी'] },
+      { name: 'MCVC', classes: ['११ वी MCVC', '१२ वी MCVC'] }
+  ];
+  const QUICK_CLASS_PRESETS = ['नर्सरी', 'ज्युनिअर केजी', 'सिनिअर केजी', '१ ली', '२ री', '३ री', '४ थी', '५ वी', '६ वी', '७ वी', '८ वी', '९ वी', '१० वी', '११ वी', '१२ वी'];
+  let _editingDepartments = [];
+
+  function cloneDepartmentsList(list) {
+      if(!Array.isArray(list) || !list.length) return DEFAULT_SCHOOL_DEPARTMENTS.map(d => ({ name: d.name, classes: d.classes.slice() }));
+      const cleaned = [];
+      list.forEach(d => {
+          const name = String(d && d.name || '').trim();
+          if(!name) return;
+          const cls = Array.isArray(d.classes) ? [...new Set(d.classes.map(c => String(c || '').trim()).filter(Boolean))] : [];
+          cleaned.push({ name, classes: cls });
+      });
+      return cleaned.length ? cleaned : DEFAULT_SCHOOL_DEPARTMENTS.map(d => ({ name: d.name, classes: d.classes.slice() }));
+  }
+
+  function getSchoolDepartments() {
+      if(_editingDepartments && _editingDepartments.length) return _editingDepartments;
+      return cloneDepartmentsList(currentSchoolProfile && currentSchoolProfile.departments);
+  }
+
+  function getAllKnownDepartmentNames() {
+      const set = new Set();
+      getSchoolDepartments().forEach(d => { if(d && d.name) set.add(String(d.name).trim()); });
+      if(Array.isArray(excelData)) {
+          for(let i = 1; i < excelData.length; i++) {
+              const v = String((excelData[i] || [])[24] || '').trim();
+              if(v) set.add(v);
+          }
+      }
+      return Array.from(set);
+  }
+
+  function renderDeptSettings() {
+      const container = document.getElementById('deptSettingsList');
+      if(!container) return;
+      const depts = getSchoolDepartments();
+      _editingDepartments = depts;
+      container.innerHTML = depts.map((dept, idx) => {
+          const presetSet = new Set(QUICK_CLASS_PRESETS);
+          const presetChips = QUICK_CLASS_PRESETS.map(cls => {
+              const active = dept.classes.includes(cls);
+              return `<span class="dk-class-chip ${active ? 'active' : ''}" onclick="toggleDepartmentClass(${idx}, '${escBona(cls).replace(/'/g, "\\'")}')">${active ? '✓ ' : ''}${escBona(cls)}</span>`;
+          }).join('');
+          const customChips = dept.classes.filter(c => !presetSet.has(c)).map(cls =>
+              `<span class="dk-class-chip active" onclick="removeClassFromDepartment(${idx}, '${escBona(cls).replace(/'/g, "\\'")}')">${escBona(cls)} <span class="dk-class-chip-remove">×</span></span>`
+          ).join('');
+          return `
+              <div class="dk-dept-card">
+                  <div class="dk-dept-card-head">
+                      <input type="text" value="${escBona(dept.name)}" placeholder="विभागाचे नाव" onchange="renameDepartmentSetting(${idx}, this.value)">
+                      <button type="button" class="dk-dept-del-btn" onclick="removeDepartmentSetting(${idx})">🗑️ विभाग काढा</button>
+                  </div>
+                  <div style="font-size:11.5px;color:#475569;margin-bottom:6px;font-weight:700;">या विभागातील वर्ग निवडा (${dept.classes.length} निवडले):</div>
+                  <div class="dk-class-chips">${presetChips}${customChips}</div>
+                  <div class="dk-dept-add-class-row">
+                      <input type="text" id="deptCustomClass_${idx}" placeholder="वेगळा वर्ग जोडा (उदा. बालवाडी, ११ वी कला, ११ वी MCVC)" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomClassToDepartment(${idx});}">
+                      <button type="button" onclick="addCustomClassToDepartment(${idx})">➕ वर्ग जोडा</button>
+                  </div>
+              </div>`;
+      }).join('');
+  }
+
+  function renameDepartmentSetting(idx, newName) {
+      const n = String(newName || '').trim();
+      if(!n) { alert('विभागाचे नाव रिकामे ठेवता येणार नाही.'); renderDeptSettings(); return; }
+      if(_editingDepartments[idx]) _editingDepartments[idx].name = n;
+  }
+
+  function toggleDepartmentClass(idx, clsName) {
+      const dept = _editingDepartments[idx];
+      if(!dept) return;
+      const pos = dept.classes.indexOf(clsName);
+      if(pos >= 0) dept.classes.splice(pos, 1);
+      else dept.classes.push(clsName);
+      renderDeptSettings();
+  }
+
+  function removeClassFromDepartment(idx, clsName) {
+      const dept = _editingDepartments[idx];
+      if(!dept) return;
+      dept.classes = dept.classes.filter(c => c !== clsName);
+      renderDeptSettings();
+  }
+
+  function addCustomClassToDepartment(idx) {
+      const dept = _editingDepartments[idx];
+      const inp = document.getElementById('deptCustomClass_' + idx);
+      if(!dept || !inp) return;
+      const val = inp.value.trim();
+      if(!val) { alert('कृपया वर्गाचे नाव टाका.'); inp.focus(); return; }
+      if(!dept.classes.includes(val)) dept.classes.push(val);
+      inp.value = '';
+      renderDeptSettings();
+  }
+
+  function addDepartmentSetting() {
+      const inp = document.getElementById('newDeptNameInput');
+      const name = inp ? inp.value.trim() : '';
+      if(!name) { alert('कृपया नवीन विभागाचे नाव टाका.'); if(inp) inp.focus(); return; }
+      if(_editingDepartments.some(d => d.name.toLowerCase() === name.toLowerCase())) {
+          alert('हा विभाग आधीच यादीत आहे.'); return;
+      }
+      _editingDepartments.push({ name, classes: [] });
+      if(inp) inp.value = '';
+      renderDeptSettings();
+  }
+
+  function removeDepartmentSetting(idx) {
+      if(_editingDepartments.length <= 1) { alert('किमान एक विभाग असणे आवश्यक आहे.'); return; }
+      const name = _editingDepartments[idx]?.name || '';
+      if(!confirm(`"${name}" हा विभाग यादीतून काढायचा का?`)) return;
+      _editingDepartments.splice(idx, 1);
+      renderDeptSettings();
+  }
+
+  function refreshEntryDepartmentAndClassOptions(selectedDept) {
+      const deptSel = document.getElementById('entDepartment');
+      if(!deptSel) return;
+      const prev = selectedDept !== undefined ? selectedDept : deptSel.value;
+      const names = getAllKnownDepartmentNames();
+      deptSel.innerHTML = '<option value="">-- विभाग निवडा --</option>' + names.map(n => `<option value="${escBona(n)}">${escBona(n)}</option>`).join('');
+      if(prev && names.includes(prev)) deptSel.value = prev;
+      onEntryDepartmentChange();
+  }
+
+  function onEntryDepartmentChange() {
+      const deptSel = document.getElementById('entDepartment');
+      const admSel = document.getElementById('entAdmClass');
+      const curSel = document.getElementById('entCurrentClass');
+      if(!admSel || !curSel) return;
+      const deptName = deptSel ? deptSel.value.trim() : '';
+      const depts = getSchoolDepartments();
+      const matched = depts.find(d => d.name === deptName);
+      let classes = [];
+      if(matched && Array.isArray(matched.classes) && matched.classes.length) {
+          classes = matched.classes.slice();
+      } else {
+          const allSet = new Set();
+          depts.forEach(d => (d.classes || []).forEach(c => allSet.add(c)));
+          QUICK_CLASS_PRESETS.forEach(c => allSet.add(c));
+          classes = Array.from(allSet);
+      }
+      const prevAdm = admSel.value, prevCur = curSel.value;
+      admSel.innerHTML = '<option value="">-- प्रवेश इयत्ता निवडा --</option>' + classes.map(c => `<option value="${escBona(c)}">${escBona(c)}</option>`).join('');
+      curSel.innerHTML = '<option value="">-- चालू इयत्ता निवडा --</option>' + classes.map(c => `<option value="${escBona(c)}">${escBona(c)}</option>`).join('');
+      if(prevAdm && classes.includes(prevAdm)) admSel.value = prevAdm;
+      if(prevCur && classes.includes(prevCur)) curSel.value = prevCur;
+  }
+
+  async function addQuickDepartmentFromEntry() {
+      const name = (prompt('नवीन विभागाचे नाव टाका (उदा. पूर्व-प्राथमिक, MCVC, कला):') || '').trim();
+      if(!name) return;
+      const depts = cloneDepartmentsList(getSchoolDepartments());
+      if(!depts.some(d => d.name.toLowerCase() === name.toLowerCase())) {
+          depts.push({ name, classes: [] });
+          _editingDepartments = depts;
+          currentSchoolProfile = { ...(currentSchoolProfile || {}), departments: depts };
+          const role = getActiveRole();
+          const user = (role === 'master' && window.adminEditingTarget) ? window.adminEditingTarget : (getActiveUser() || 'admin');
+          try {
+              await db.collection('portalData').doc('profile_' + user).set({ info: currentSchoolProfile }, { merge: true });
+          } catch(e) { console.warn('Quick department cloud save failed:', e); }
+          renderDeptSettings();
+      }
+      refreshEntryDepartmentAndClassOptions(name);
   }
 
   async function saveSchoolInfo() {
       let role = getActiveRole();
       let targetUser = (role === 'master' && window.adminEditingTarget) ? window.adminEditingTarget : getActiveUser();
+      const cleanedDepts = cloneDepartmentsList(_editingDepartments);
+      _editingDepartments = cleanedDepts;
 
       currentSchoolProfile = {
+          ...(currentSchoolProfile || {}),
           inst: document.getElementById('instName').value,
           school: document.getElementById('schoolName').value,
           address: document.getElementById('schoolAddress').value,
@@ -5668,15 +6010,19 @@ async function deleteSchool(index) {
           medium: document.getElementById('schoolMedium').value,
           sscIndex: document.getElementById('sscIndex').value,
           hscIndex: document.getElementById('hscIndex').value,
-          logo: schoolLogoBase64
+          logo: schoolLogoBase64,
+          departments: cleanedDepts
       };
       await db.collection("portalData").doc("profile_" + targetUser).set({ info: currentSchoolProfile, excel: JSON.stringify(excelData) }, { merge: true });
-      ['instName', 'schoolName', 'schoolAddress', 'schoolPhone', 'schoolEmail', 'schoolRecognition', 'schoolUdise', 'schoolMedium', 'sscIndex', 'hscIndex', 'schoolLogoFile'].forEach(id => document.getElementById(id).disabled = true);
-      document.getElementById('saveBtn').style.display = 'none';
-      alert("Saved successfully!");
+      refreshEntryDepartmentAndClassOptions();
+      alert("✅ सेटिंग यशस्वीरित्या Save झाल्या!");
   }
 
   function loadSchoolInfo(user) {
+      ['instName', 'schoolName', 'schoolAddress', 'schoolPhone', 'schoolEmail', 'schoolRecognition', 'schoolUdise', 'schoolMedium', 'sscIndex', 'hscIndex', 'schoolLogoFile'].forEach(id => {
+          const el = document.getElementById(id);
+          if(el) el.disabled = false;
+      });
       document.getElementById('instName').value = currentSchoolProfile.inst || "रयत शिक्षण संस्था, सातारा.";
       document.getElementById('schoolName').value = currentSchoolProfile.school || "स्वामी रामानंद विद्यालय व ज्युनिअर कॉलेज, रामानंदनगर (बुर्ली)";
       document.getElementById('schoolAddress').value = currentSchoolProfile.address || "रामानंदनगर (बुर्ली), तालुका : पलूस, जिल्हा : सांगली";
@@ -5695,6 +6041,156 @@ async function deleteSchool(index) {
           prev.style.display = 'block';
       } else {
           prev.style.display = 'none';
+      }
+      _editingDepartments = cloneDepartmentsList(currentSchoolProfile.departments);
+      renderDeptSettings();
+      refreshEntryDepartmentAndClassOptions();
+  }
+
+  let _safeAppendPending = null;
+  function refreshSafeAppendExcelTab() {
+      const cntEl = document.getElementById('safeExcelCurrentCount');
+      const deptEl = document.getElementById('safeExcelDeptCount');
+      if(cntEl) cntEl.textContent = String(Array.isArray(excelData) && excelData.length > 1 ? excelData.length - 1 : 0);
+      if(deptEl) deptEl.textContent = getSchoolDepartments().map(d => d.name).join(', ') || '—';
+      const box = document.getElementById('safeExcelPreviewBox');
+      const btn = document.getElementById('safeExcelCommitBtn');
+      const inp = document.getElementById('safeSchoolExcelInput');
+      if(inp && !inp.files.length) {
+          _safeAppendPending = null;
+          if(box) box.style.display = 'none';
+          if(btn) btn.style.display = 'none';
+      }
+  }
+
+  function exportCurrentSchoolExcelBackup() {
+      if(!Array.isArray(excelData) || excelData.length <= 1) {
+          alert('Backup घेण्यासाठी विद्यार्थी डेटा उपलब्ध नाही.'); return;
+      }
+      const copy = upgradeStudentRows(excelData.map(r => Array.isArray(r) ? r.slice() : []));
+      const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(copy);
+      XLSX.utils.book_append_sheet(wb, ws, 'StudentData');
+      const user = (getActiveRole() === 'master' && window.adminEditingTarget) ? window.adminEditingTarget : (getActiveUser() || 'school');
+      XLSX.writeFile(wb, 'Dakhala_Backup_' + user + '_' + new Date().toISOString().slice(0, 10) + '.xlsx');
+  }
+
+  function previewSafeAppendExcel() {
+      const inp = document.getElementById('safeSchoolExcelInput');
+      const box = document.getElementById('safeExcelPreviewBox');
+      const btn = document.getElementById('safeExcelCommitBtn');
+      if(!inp || !box || !btn) return;
+      _safeAppendPending = null;
+      btn.style.display = 'none';
+      if(!inp.files || !inp.files.length) { alert('कृपया आधी Excel फाईल निवडा!'); return; }
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+          try {
+              const workbook = XLSX.read(new Uint8Array(evt.target.result), { type: 'array', cellDates: true });
+              if(!workbook.SheetNames.length) throw new Error('Excel मध्ये कोणतीही sheet नाही.');
+              let parsedData = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { header: 1, defval: '', raw: true });
+              const errors = validateUploadedExcel(parsedData);
+              if(errors.length) {
+                  box.style.display = 'block';
+                  box.innerHTML = '<div style="color:#b91c1c;font-weight:700;">❌ Excel Upload थांबवला. खालील चुका दुरुस्त करा:</div><ul style="margin:6px 0 0 18px;color:#7f1d1d;font-size:12.5px;">' + errors.slice(0, 20).map(e => `<li>${escBona(e)}</li>`).join('') + '</ul>';
+                  return;
+              }
+              parsedData = upgradeStudentRows(parsedData);
+              const existingRows = Array.isArray(excelData) && excelData.length > 1 ? excelData.slice(1) : [];
+              const existingRegSet = new Set(existingRows.map(r => normalizeSearchText(String((r || [])[0] || '').trim())).filter(Boolean));
+              const fileRegSet = new Set();
+              const newRows = [], duplicates = [];
+
+              parsedData.slice(1).forEach(row => {
+                  if(!Array.isArray(row) || row.every(v => String(v ?? '').trim() === '')) return;
+                  [14, 17, 19].forEach(i => { if(row[i] instanceof Date) row[i] = dateValueForValidation(row[i]); });
+                  row[15] = '';
+                  while(row.length < 25) row.push('');
+                  row[0] = String(row[0] || '').trim();
+                  row[4] = String(row[4] || '').trim();
+                  row[20] = String(row[20] || '').trim();
+                  row[24] = String(row[24] || '').trim();
+                  const normReg = normalizeSearchText(row[0]);
+                  if(existingRegSet.has(normReg)) {
+                      duplicates.push({ reg: row[0], name: row[4], reason: 'पोर्टलवर आधीच आहे' });
+                      return;
+                  }
+                  if(fileRegSet.has(normReg)) {
+                      duplicates.push({ reg: row[0], name: row[4], reason: 'फाईलमध्ये दोनदा आला' });
+                      return;
+                  }
+                  fileRegSet.add(normReg);
+                  newRows.push(row);
+              });
+
+              _safeAppendPending = { newRows, duplicates, currentCount: existingRows.length };
+              const dupHtml = duplicates.length
+                  ? `<div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border:1px solid #f59e0b;border-radius:6px;color:#92400e;font-size:12.5px;"><strong>⚠️ Duplicate रजिस्टर नंबर (${duplicates.length}) — हे वगळले जातील:</strong><br>${duplicates.slice(0, 15).map(d => `${escBona(d.reg)} (${escBona(d.name)}) — ${escBona(d.reason)}`).join('<br>')}${duplicates.length > 15 ? '<br>...' : ''}</div>`
+                  : '';
+              box.style.display = 'block';
+              box.innerHTML = `
+                  <div style="font-size:13.5px;line-height:1.6;">
+                      <div><strong>सध्या पोर्टलवर असलेले विद्यार्थी:</strong> ${existingRows.length}</div>
+                      <div><strong>नवीन जोडले जाणारे वैध विद्यार्थी:</strong> <span style="color:#15803d;font-weight:800;">${newRows.length}</span></div>
+                      <div><strong>अपलोडनंतर एकूण विद्यार्थी होतील:</strong> <span style="color:#1d4ed8;font-weight:800;">${existingRows.length + newRows.length}</span></div>
+                  </div>${dupHtml}`;
+              btn.style.display = newRows.length ? 'inline-block' : 'none';
+              if(!newRows.length) {
+                  box.innerHTML += '<div style="margin-top:8px;color:#b91c1c;font-weight:700;">जोडण्यासाठी एकही नवीन विद्यार्थी शिल्लक नाही.</div>';
+              }
+          } catch(err) {
+              box.style.display = 'block';
+              box.innerHTML = `<div style="color:#b91c1c;font-weight:700;">❌ फाईल वाचताना त्रुटी: ${escBona(err.message)}</div>`;
+          }
+      };
+      reader.readAsArrayBuffer(inp.files[0]);
+  }
+
+  async function commitSafeAppendExcel() {
+      if(!_safeAppendPending || !_safeAppendPending.newRows.length) {
+          alert('कृपया आधी Excel फाईल निवडून तपासा.'); return;
+      }
+      const { newRows, currentCount } = _safeAppendPending;
+      if(!confirm(`जुने ${currentCount} विद्यार्थी सुरक्षित ठेवून नवीन ${newRows.length} विद्यार्थी जोडायचे का?\n\nअपलोडनंतर एकूण ${currentCount + newRows.length} विद्यार्थी होतील.`)) return;
+
+      const role = getActiveRole();
+      const targetUser = (role === 'master' && window.adminEditingTarget) ? window.adminEditingTarget : getActiveUser();
+      const nextExcel = upgradeStudentRows((Array.isArray(excelData) ? excelData : []).map(r => Array.isArray(r) ? r.slice() : []));
+      newRows.forEach(r => nextExcel.push(r));
+      const nextJson = JSON.stringify(nextExcel);
+      if(new Blob([nextJson]).size > 950 * 1024) {
+          alert('❌ विद्यार्थी डेटा आकार Firebase 1 MB मर्यादेजवळ पोहोचला आहे. कृपया अनावश्यक माहिती कमी करा किंवा Admin शी संपर्क साधा.');
+          return;
+      }
+
+      const btn = document.getElementById('safeExcelCommitBtn');
+      if(btn) btn.disabled = true;
+      try {
+          const docRef = db.collection('portalData').doc('profile_' + targetUser);
+          const snap = await docRef.get();
+          const data = snap.exists ? snap.data() : {};
+          const oldExcel = data.excel || null;
+          await docRef.set({
+              info: currentSchoolProfile || data.info || {},
+              excelBackup: oldExcel,
+              excelBackupAt: new Date().toISOString(),
+              excel: nextJson
+          }, { merge: true });
+          const verifySnap = await docRef.get();
+          const verifyData = verifySnap.exists ? verifySnap.data() : {};
+          const verifyExcel = typeof verifyData.excel === 'string' ? JSON.parse(verifyData.excel) : (verifyData.excel || []);
+          if(verifyExcel.length !== nextExcel.length) throw new Error('Cloud verification failed.');
+          excelData = nextExcel;
+          _safeAppendPending = null;
+          document.getElementById('safeSchoolExcelInput').value = '';
+          document.getElementById('safeExcelPreviewBox').style.display = 'none';
+          if(btn) btn.style.display = 'none';
+          refreshSafeAppendExcelTab();
+          alert(`✅ सुरक्षित Upload यशस्वी!\n\nनवीन जोडलेले विद्यार्थी: ${newRows.length}\nएकूण विद्यार्थी आता: ${excelData.length - 1}`);
+      } catch(err) {
+          alert('❌ Upload Error: ' + err.message);
+      } finally {
+          if(btn) btn.disabled = false;
       }
   }
 
@@ -5756,7 +6252,7 @@ async function deleteSchool(index) {
       }
   }
 
-  function clearStudentEntryForm(){const ids=['entReg','entStudId','entAadhaar','entName','entMother','entBirthPlace','entState','entCountry','entDob','entAdmDate','entAdmClass','entCurrentClass','entCurrentDivision','entStudentMobile','entPrevSchool','entRel','entCaste'];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});const med=document.getElementById('entMed');if(med)med.value='मराठी';const nat=document.getElementById('entNat');if(nat)nat.value='भारतीय';const lang=document.getElementById('entLang');if(lang)lang.value='मराठी';const gender=document.getElementById('entGender');if(gender)gender.value='';setTimeout(()=>document.getElementById('entName')?.focus(),150);}
+  function clearStudentEntryForm(){const ids=['entReg','entStudId','entAadhaar','entName','entMother','entBirthPlace','entState','entCountry','entDob','entAdmDate','entDepartment','entAdmClass','entCurrentClass','entCurrentDivision','entStudentMobile','entPrevSchool','entRel','entCaste'];ids.forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});if(typeof onEntryDepartmentChange==='function')onEntryDepartmentChange();const med=document.getElementById('entMed');if(med)med.value='मराठी';const nat=document.getElementById('entNat');if(nat)nat.value='भारतीय';const lang=document.getElementById('entLang');if(lang)lang.value='मराठी';const gender=document.getElementById('entGender');if(gender)gender.value='';setTimeout(()=>document.getElementById('entName')?.focus(),150);}
 function validateDakhalaPrintFields(){
       const leave=document.getElementById('outLeavingDate'),date=document.getElementById('currentDate');
       const missing=[];
@@ -6478,15 +6974,14 @@ function validateDakhalaPrintFields(){
   const mrDigits={'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
   function digits(v){return String(v||'').replace(/[०-९]/g,ch=>mrDigits[ch]);}
   window.canonicalClassName=function(v){
-    let x=String(v||'').trim().toLowerCase().replace(/\s+/g,' '); if(!x)return '';
+    let raw=String(v||'').trim(); if(!raw)return '';
+    let x=raw.toLowerCase().replace(/\s+/g,' ').replace(/^(?:इ\.?|इयत्ता|std\.?|class)\s*/i,'').trim();
     const compact=x.replace(/[ .\-_/]/g,'');
-    for(const k in WORD_CLASS) if(compact===k || compact.includes(k)) return CLASS_MAP[WORD_CLASS[k]];
+    for(const k in WORD_CLASS) if(compact===k) return CLASS_MAP[WORD_CLASS[k]];
     const e=digits(x);
-    const m=e.match(/(?:^|\D)(1[0-2]|[1-9])(?:st|nd|rd|th|वी|ली|री|थी|वा)?(?:\D|$)/i);
+    const m=e.match(/^(1[0-2]|[1-9])\s*(?:st|nd|rd|th|वी|ली|री|थी|वा)?$/i);
     if(m)return CLASS_MAP[Number(m[1])];
-    const m2=x.match(/(?:^|\D)([०-९]{1,2}|1[0-2])\s*(?:वी|ली|री|थी|वा)?(?:\D|$)/);
-    if(m2){const n=Number(digits(m2[1]));if(CLASS_MAP[n])return CLASS_MAP[n];}
-    return String(v||'').trim();
+    return raw;
   };
   window.hasDuplicateReg=function(reg,ignoreIndex){
     const q=normalizeSearchText(String(reg||'').trim()); if(!q||!Array.isArray(excelData))return false;
@@ -6500,15 +6995,16 @@ function validateDakhalaPrintFields(){
   window.saveManualStudent=async function(){
     const g=id=>document.getElementById(id);
     const reg=g('entReg').value.trim(),med=g('entMed').value.trim(),studId=g('entStudId').value.trim(),aadhaar=g('entAadhaar').value.trim(),name=g('entName').value.trim(),mother=g('entMother').value.trim(),nat=g('entNat').value.trim(),lang=g('entLang').value.trim(),rel=g('entRel').value.trim(),caste=g('entCaste').value.trim(),bp=g('entBirthPlace').value.trim(),state=g('entState').value.trim(),country=g('entCountry').value.trim(),dob=g('entDob').value.trim(),adm=g('entAdmDate').value.trim(),admClass=canonicalClassName(g('entAdmClass').value.trim()),prevSchool=g('entPrevSchool').value.trim(),gender=g('entGender').value.trim();
-    const currentClass=canonicalClassName(g('entCurrentClass').value.trim()||g('entAdmClass').value.trim()),currentDivision=g('entCurrentDivision').value.trim(),studentMobile=g('entStudentMobile').value.trim().replaceAll(' ','').replaceAll('-','');
+    const department=(g('entDepartment')?.value||'').trim(),currentClass=canonicalClassName(g('entCurrentClass').value.trim()||g('entAdmClass').value.trim()),currentDivision=g('entCurrentDivision').value.trim(),studentMobile=g('entStudentMobile').value.trim().replaceAll(' ','').replaceAll('-','');
     if(!reg||!name){alert('कृपया किमान रजिस्टर नंबर आणि विद्यार्थ्याचे नाव भरा!');return;}
     if(hasDuplicateReg(reg,-1)){alert('⚠️ हा General Register Number यापूर्वी वापरलेला आहे. नवीन विद्यार्थ्यासाठी दुसरा नंबर टाका.');g('entReg').focus();return;}
     if(dob&&!isValidStudentDate(dob)){alert('जन्मदिनांक चुकीची आहे. DD-MM-YYYY मध्ये वैध दिनांक द्या.');return;}
     if(adm&&!isValidStudentDate(adm)){alert('प्रवेश दिनांक चुकीची आहे. DD-MM-YYYY मध्ये वैध दिनांक द्या.');return;}
+    if(!department){alert('कृपया विभाग निवडा.');g('entDepartment')?.focus();return;}
     if(!currentClass){alert('कृपया चालू इयत्ता भरा.');g('entCurrentClass').focus();return;}
     if(studentMobile&&!/^[6-9][0-9]{9}$/.test(studentMobile)){alert('विद्यार्थ्याचा मोबाईल नंबर दिला असल्यास 6 ते 9 ने सुरू होणारा 10 अंकी नंबर द्या.');g('entStudentMobile').focus();return;}
     upgradeStudentRows(excelData);
-    const newRow=[reg,med,studId,aadhaar,name,mother,nat,lang,rel,caste,'',bp,state,country,dob,'',prevSchool,adm,admClass,'',gender,currentClass,currentDivision,studentMobile];
+    const newRow=[reg,med,studId,aadhaar,name,mother,nat,lang,rel,caste,'',bp,state,country,dob,'',prevSchool,adm,admClass,'',gender,currentClass,currentDivision,studentMobile,department];
     excelData.push(newRow);
     const role=getActiveRole(),user=(role==='master'&&window.adminEditingTarget)?window.adminEditingTarget:(getActiveUser()||'admin');
     try{
@@ -6516,7 +7012,7 @@ function validateDakhalaPrintFields(){
       await ref.set({info:currentSchoolProfile||{},excel:JSON.stringify(excelData)},{merge:true});
       const s=await ref.get(),d=s.data()||{},rows=typeof d.excel==='string'?JSON.parse(d.excel):(d.excel||[]);
       if(!rows.some(r=>Array.isArray(r)&&String(r[0]||'').trim()===reg&&String(r[4]||'').trim()===name))throw new Error('Cloud verification failed');
-      alert('☁️ विद्यार्थी माहिती यशस्वीरित्या सेव्ह झाली.\nरजिस्टर नं.: '+reg+'\nविद्यार्थी: '+name); clearStudentEntryForm();
+      alert('☁️ विद्यार्थी माहिती यशस्वीरित्या सेव्ह झाली.\nरजिस्टर नं.: '+reg+'\nविद्यार्थी: '+name+'\nविभाग: '+department); clearStudentEntryForm();
     }catch(e){excelData.pop();alert('❌ Firebase Save Error: '+e.message);}
   };
   window.updateGenCell=function(rowIdx,colIdx,val){
@@ -6550,6 +7046,7 @@ function validateDakhalaPrintFields(){
     tbody.innerHTML='';matches.forEach((m,n)=>{
       let tr='<td>'+(n+1)+'</td>';for(let c=0;c<headers.length;c++){let val=m.row[c]??'',displayVal=val;if(c===14)displayVal=formatExcelDate(val);else if(c===15)displayVal=dateToMarathiWords(m.row[14]);else if(c===18)displayVal=canonicalClassName(val);else if(c===19)displayVal=formatExcelDate(val);
         if(c===20)tr+='<td><select onchange="updateGenCell('+m.rowIndex+',20,this.value)" style="min-width:110px;"><option value="">-- निवडा --</option><option value="Male" '+(val==='Male'?'selected':'')+'>पुरुष</option><option value="Female" '+(val==='Female'?'selected':'')+'>स्त्री</option></select></td>';
+        else if(c===24){const depts=typeof getAllKnownDepartmentNames==='function'?getAllKnownDepartmentNames():[];const vStr=String(val||'').trim();const opts=(vStr&&!depts.includes(vStr))?[vStr,...depts]:depts;tr+='<td><select onchange="updateGenCell('+m.rowIndex+',24,this.value)" style="min-width:130px;"><option value="">-- निवडा --</option>'+opts.map(d=>'<option value="'+escBona(d)+'"'+(d===vStr?' selected':'')+'>'+escBona(d)+'</option>').join('')+'</select></td>';}
         else if(c===19)tr+='<td><input type="text" value="'+escBona(displayVal||'')+'" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="formatEntryDateInput(this)" onchange="updateGenCell('+m.rowIndex+',19,this.value)" style="min-width:125px;font-weight:600;"></td>';
         else if(c===23)tr+='<td><input type="tel" value="'+escBona(displayVal||'')+'" placeholder="ऐच्छिक" maxlength="10" inputmode="numeric" onchange="updateGenCell('+m.rowIndex+',23,this.value)" style="min-width:130px;">';
         else if(c===18||c===21)tr+='<td><input type="text" value="'+escBona(displayVal||'')+'" onchange="updateGenCell('+m.rowIndex+','+c+',this.value)" style="min-width:110px;font-weight:600;"></td>';
