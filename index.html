@@ -361,7 +361,9 @@
 .bona-justify{text-align:justify!important;text-justify:inter-word!important;}
 .bona-field{font-weight:800;color:#000!important;}
 .bona-fixed{color:#0756a0!important;font-weight:700;}
-.bona-serial{position:relative;text-align:right;margin:0 18mm 1.5mm 0;font-size:13px;}
+.bona-serial{position:relative;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 8mm;margin:0 0 1.5mm 0;font-size:inherit;}
+.bona-serial-date{text-align:left;}
+.bona-serial-no{min-width:27mm;text-align:left;}
 .bona-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:16mm;padding-bottom:1mm;font-weight:700;}
 .bona-footer .sign{width:30%;text-align:center;}
 .bona-controls{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:12px;}
@@ -498,6 +500,14 @@
     #bonaCard .bona-justify {
         text-align: justify !important;
         text-justify: inter-word !important;
+    }
+
+    #bonaCard .bona-serial {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: baseline !important;
+        margin: 0 0 1.5mm 0 !important;
+        font-size: inherit !important;
     }
 
     #bonaCard .bona-footer { margin-top: auto !important; padding-top: 16mm !important; padding-bottom: 1mm !important; }
@@ -5733,7 +5743,10 @@ function validateDakhalaPrintFields(){
           <div class="bona-title">बोनाफाईड सर्टिफिकेट</div>
         </div>
         <div class="bona-body">
-          <div class="bona-serial"><span class="bona-fixed">अ.क्र. :</span> <span class="bona-field">${serialNo}</span></div>
+          <div class="bona-serial">
+            <div class="bona-serial-date"><span class="bona-fixed">दिनांक :</span> <span class="bona-field">${issueDate}</span></div>
+            <div class="bona-serial-no"><span class="bona-fixed">अ.क्र. :</span> <span class="bona-field">${serialNo}</span></div>
+          </div>
           <div class="bona-line bona-justify"><span class="bona-fixed">दाखला देण्यात येतो की,</span> <span class="bona-field">${escBona(r[4])}</span> <span class="bona-fixed">${isFemale ? "ही या शाळेची" : "हा या शाळेचा"} ${studentWord} आहे. ${isFemale ? "ती" : "तो"} सन</span> <span class="bona-field">${academic}</span> <span class="bona-fixed">या शैक्षणिक वर्षात इयत्ता</span> <span class="bona-field">${escBona(r[18])}</span> <span class="bona-fixed">मध्ये ${studyingWord}. शाळेच्या जनरल रजिस्टरमधील रजिस्टर नंबर</span> <span class="bona-field">${escBona(r[0])}</span> <span class="bona-fixed">नुसार ${genderPronoun} माहिती खालीलप्रमाणे आहे.</span></div>
           <div class="bona-line"><span class="bona-fixed">आईचे नाव :</span> <span class="bona-field">${escBona(r[5])}</span>
             <span style="display:inline-block;margin-left:22mm;"><span class="bona-fixed">धर्म :</span> <span class="bona-field">${escBona(r[8])}</span></span>
@@ -5746,7 +5759,6 @@ function validateDakhalaPrintFields(){
           <div class="bona-line"><span class="bona-fixed">शाळेतील प्रवेश दिनांक :</span> <span class="bona-field">${admissionDate}</span></div>
         </div>
         <div class="bona-footer">
-          <div class="sign">दिनांक : ${issueDate}</div>
           <div class="sign">वर्गशिक्षक सही</div>
           <div class="sign">मुख्याध्यापक</div>
         </div>`;
@@ -5894,7 +5906,9 @@ function validateDakhalaPrintFields(){
             color: #000 !important;
         }
         .bona-fixed { color: #0756a0 !important; font-weight: 700 !important; }
-        .bona-serial { position: relative !important; text-align: right !important; margin: 0 18mm 1mm 0 !important; font-size: 12px !important; }
+        .bona-serial { position: relative !important; display: flex !important; justify-content: space-between !important; align-items: baseline !important; flex-wrap: wrap !important; gap: 4px 8mm !important; margin: 0 0 1.5mm 0 !important; font-size: inherit !important; }
+        .bona-serial-date { text-align: left !important; }
+        .bona-serial-no { min-width: 27mm !important; text-align: left !important; }
 
         .bona-footer {
             display: flex !important;
