@@ -2410,11 +2410,17 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
     width: 287mm;
     min-height: 198mm;
     margin: 0 auto 14px auto;
-    padding: 4mm;
+    padding: 3.5mm;
     background: #fff;
-    color: #111;
+    color: #000;
     font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sans Devanagari', sans-serif;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.gr-page-inner {
+    width: 100%;
+    min-height: 190mm;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
@@ -2424,115 +2430,186 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
 }
 .gr-header {
     display: grid;
-    grid-template-columns: 58mm 1fr 24mm;
+    grid-template-columns: 56mm 1fr 24mm;
     align-items: end;
     border-bottom: 1.5px solid #111;
-    padding-bottom: 2.2mm;
-    margin-bottom: 1.5mm;
-    gap: 4mm;
+    padding-bottom: 1.8mm;
+    margin-bottom: 1.4mm;
+    gap: 3mm;
 }
 .gr-dept-box {
-    font-size: 8.8pt;
-    line-height: 1.35;
+    font-size: 9.2pt;
+    line-height: 1.3;
 }
 .gr-dept-badge {
     display: inline-block;
-    border: 1px solid #333;
+    border: 1px solid #111;
     padding: 1px 6px;
     font-weight: 700;
-    font-size: 8.5pt;
+    font-size: 8.8pt;
     margin-bottom: 2px;
 }
 .gr-title-block {
     text-align: center;
-    line-height: 1.25;
+    line-height: 1.22;
 }
 .gr-title-main {
-    font-size: 16pt;
+    font-size: 16.5pt;
     font-weight: 700;
     letter-spacing: 0.4px;
 }
 .gr-title-inst {
-    font-size: 11.5pt;
+    font-size: 12pt;
     font-weight: 700;
     margin-top: 1px;
 }
 .gr-title-school {
-    font-size: 9pt;
+    font-size: 9.5pt;
     margin-top: 1px;
 }
 .gr-page-no {
     text-align: right;
-    font-size: 11pt;
+    font-size: 11.5pt;
     font-weight: 700;
 }
 table.gr-table {
-    width: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
     border-collapse: collapse;
-    table-layout: fixed;
-    font-size: 7.3pt;
+    table-layout: fixed !important;
+    font-size: 8.4pt;
     line-height: 1.22;
+    color: #000;
 }
 table.gr-table th,
 table.gr-table td {
     border: 0.8px solid #111;
-    padding: 2px 2.3px;
+    padding: 2px 2.2px;
     vertical-align: top;
-    word-wrap: break-word;
+    word-break: normal;
     overflow-wrap: break-word;
+    box-sizing: border-box;
 }
 table.gr-table thead th {
     background: #f3f4f6;
     text-align: center;
     vertical-align: middle;
     font-weight: 700;
-    font-size: 6.8pt;
-    line-height: 1.18;
-    padding: 3px 2px;
-    color: #111;
+    font-size: 7.4pt;
+    line-height: 1.16;
+    padding: 2.8px 1.6px;
+    color: #000;
 }
 table.gr-table tbody tr {
-    height: 24.2mm;
+    height: 22mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
-.gr-col-reg { width: 12mm; text-align: center; font-weight: 700; font-size: 8pt; vertical-align: middle !important; }
-.gr-col-idname { width: 34.5mm; }
-.gr-col-nat { width: 10.5mm; text-align: center; }
-.gr-col-lang { width: 10.5mm; text-align: center; }
-.gr-col-rel { width: 9.5mm; text-align: center; }
-.gr-col-caste { width: 11.5mm; text-align: center; }
-.gr-col-subcaste { width: 10mm; text-align: center; }
-.gr-col-bp { width: 22mm; }
-.gr-col-dob { width: 23.5mm; }
-.gr-col-prev { width: 21.5mm; }
-.gr-col-admdate { width: 15.5mm; text-align: center; white-space: nowrap; }
-.gr-col-class { width: 16mm; text-align: center; }
-.gr-col-prog { width: 12.5mm; text-align: center; }
-.gr-col-cond { width: 10.5mm; text-align: center; }
-.gr-col-leave { width: 24.5mm; }
-.gr-col-issue { width: 17.5mm; text-align: center; vertical-align: top !important; }
-.gr-col-sign { width: 16mm; text-align: center; }
+.gr-vert-cell {
+    vertical-align: middle !important;
+    text-align: center !important;
+    padding: 2px 1px !important;
+}
+.gr-vert-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    display: inline-block;
+    line-height: 1.08;
+    text-align: center;
+    white-space: nowrap;
+}
+thead th.gr-vert-cell .gr-vert-text {
+    max-height: 16mm;
+    white-space: normal;
+}
+.gr-page.gr-density-8 table.gr-table {
+    font-size: 7.8pt;
+    line-height: 1.18;
+}
+.gr-page.gr-density-8 table.gr-table thead th {
+    font-size: 7pt;
+}
+.gr-page.gr-density-8 table.gr-table tbody tr {
+    height: 16.5mm;
+}
+.gr-page.gr-density-10 table.gr-table {
+    font-size: 7.3pt;
+    line-height: 1.14;
+}
+.gr-page.gr-density-10 table.gr-table thead th {
+    font-size: 6.7pt;
+    padding: 2px 1.2px;
+}
+.gr-page.gr-density-10 table.gr-table th,
+.gr-page.gr-density-10 table.gr-table td {
+    padding: 1.4px 1.8px;
+}
+.gr-page.gr-density-10 table.gr-table tbody tr {
+    height: 13mm;
+}
+.gr-page.gr-density-10 .gr-vert-text {
+    font-size: 6.9pt;
+    max-height: 12.2mm;
+    white-space: normal;
+}
+.gr-page.gr-density-10 .gr-stack-line {
+    min-height: 2.8mm;
+    padding: 0.5px 0;
+}
+.gr-page.gr-density-10 .gr-sig-space {
+    min-height: 6mm;
+}
+.gr-col-reg { text-align: center; font-weight: 700; font-size: 1.06em; vertical-align: middle !important; }
+.gr-col-idname { overflow-wrap: anywhere !important; }
+.gr-col-nat, .gr-col-lang, .gr-col-rel, .gr-col-caste, .gr-col-subcaste { text-align: center; }
+.gr-col-bp { }
+.gr-col-dob { }
+.gr-col-prev { }
+.gr-col-admdate { text-align: center; }
+.gr-col-admclass { text-align: center; font-weight: 600; }
+.gr-col-class { text-align: center; }
+.gr-col-prog, .gr-col-cond { text-align: center; }
+.gr-col-leave { }
+.gr-col-issue { text-align: center; vertical-align: top !important; }
+.gr-col-sign { text-align: center; }
+.gr-date-split {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.08;
+    font-weight: 700;
+}
+.gr-date-dm {
+    border-bottom: 0.75px solid #111;
+    padding: 0 2px 1px;
+    margin-bottom: 1px;
+    white-space: nowrap;
+}
+.gr-date-y {
+    white-space: nowrap;
+}
 .gr-stack-line {
     display: block;
     border-bottom: 0.4px dashed #bbb;
     padding: 1px 0;
-    min-height: 3.6mm;
+    min-height: 3.4mm;
 }
 .gr-stack-line:last-child {
     border-bottom: none;
 }
 .gr-sig-space {
     display: block;
-    min-height: 10mm;
+    min-height: 9mm;
 }
 .gr-bold { font-weight: 700; }
 .gr-num { font-variant-numeric: tabular-nums; }
 .gr-footer {
     margin-top: auto;
-    padding-top: 2mm;
+    padding-top: 1.8mm;
     display: flex;
     justify-content: space-between;
-    font-size: 7.5pt;
-    color: #333;
+    font-size: 8pt;
+    color: #222;
 }
 </style>
 
@@ -8098,6 +8175,16 @@ function validateDakhalaPrintFields(){
     }).join('') + (_grFilteredRows.length > maxEditRows ? `<tr><td colspan="10" style="text-align:center;color:#b45309;padding:8px;">एडिट टेबलमध्ये पहिले ${maxEditRows} विद्यार्थी दाखवले आहेत; विशिष्ट रजिस्टर रेंज टाकून बाकी विद्यार्थी एडिट करता येतील. (प्रिंटमध्ये सर्व ${_grFilteredRows.length} विद्यार्थी येतील.)</td></tr>` : '');
   }
 
+  function formatSplitDateHtml(rawVal, mrNumFn, fmtDtFn){
+    const s = String(fmtDtFn(rawVal) || '').trim();
+    if(!s) return '';
+    const m = s.match(/^([०-९0-9]{1,2}[-\/.][०-९0-9]{1,2})[-\/.]([०-९0-9]{4})$/);
+    if(m){
+      return `<span class="gr-date-split gr-num"><span class="gr-date-dm">${escGr(mrNumFn(m[1]))}</span><span class="gr-date-y">${escGr(mrNumFn(m[2]))}</span></span>`;
+    }
+    return `<span class="gr-bold gr-num">${escGr(mrNumFn(s))}</span>`;
+  }
+
   function buildGenRegisterPagesHtml(){
     const mrNum = v => typeof toMarathiDigits === 'function' ? toMarathiDigits(String(v == null ? '' : v)) : String(v == null ? '' : v);
     const fmtDt = v => typeof formatExcelDate === 'function' ? formatExcelDate(v) : String(v || '');
@@ -8110,6 +8197,28 @@ function validateDakhalaPrintFields(){
     const schoolFull = [schoolName, schoolAddr].filter(Boolean).join(', ');
     const startPage = Math.max(1, parseInt(document.getElementById('grPrintStartPage')?.value || '1', 10) || 1);
     const perPage = Math.max(1, parseInt(document.getElementById('grPrintPerPage')?.value || '6', 10) || 6);
+    const densityClass = perPage >= 10 ? 'gr-density-10' : (perPage >= 8 ? 'gr-density-8' : 'gr-density-6');
+
+    const colgroupHtml = `<colgroup>
+      <col style="width:4.2%">
+      <col style="width:13.2%">
+      <col style="width:2.4%">
+      <col style="width:2.4%">
+      <col style="width:2.4%">
+      <col style="width:2.5%">
+      <col style="width:2.4%">
+      <col style="width:10.5%">
+      <col style="width:8.6%">
+      <col style="width:8.8%">
+      <col style="width:4.4%">
+      <col style="width:3.8%">
+      <col style="width:5.3%">
+      <col style="width:4.5%">
+      <col style="width:3.7%">
+      <col style="width:8.6%">
+      <col style="width:6.4%">
+      <col style="width:5.9%">
+    </colgroup>`;
 
     const pagesHtml = [];
     for(let p = 0; p * perPage < _grFilteredRows.length; p++){
@@ -8121,14 +8230,16 @@ function validateDakhalaPrintFields(){
       const rowsHtml = chunk.map(item => {
         const r = item.row;
         const meta = getRegMeta(r[0]);
-        const bp = [r[11], r[12], r[13]].map(x => String(x || '').trim()).filter(Boolean).join(', ');
-        const dobNum = fmtDt(r[14]);
+        const bp = [r[11], r[12], r[13]].map(x => String(x || '').trim().replace(/,\s*/g, ', ')).filter(Boolean).join(', ');
+        const prevSchoolClean = String(r[16] || '').trim().replace(/,\s*/g, ', ');
+        const dobSplit = formatSplitDateHtml(r[14], mrNum, fmtDt);
         const dobTxt = dobWords(r[14]) || String(r[15] || '').trim();
-        const admDt = fmtDt(r[17]);
+        const admSplit = formatSplitDateHtml(r[17], mrNum, fmtDt);
+        const admCls = typeof canonicalClassName === 'function' ? (canonicalClassName(r[18]) || String(r[18] || '').trim()) : String(r[18] || '').trim();
         const clsText = meta.studyingSince !== undefined ? meta.studyingSince : String(r[21] || r[18] || '').trim();
-        const leaveDt = fmtDt(r[19]);
+        const leaveSplit = formatSplitDateHtml(r[19], mrNum, fmtDt);
         const leaveReason = String(meta.leavingReason || '').trim();
-        const leaveCell = [leaveDt ? `<span class="gr-bold gr-num">${escGr(leaveDt)}</span>` : '', leaveReason ? escGr(leaveReason) : ''].filter(Boolean).join('<br>');
+        const leaveCell = [leaveSplit, leaveReason ? escGr(leaveReason) : ''].filter(Boolean).join('<br>');
 
         const dNo = String(meta.dakhalaNo || '').trim();
         const dIssue = String(meta.dakhalaIssueDate || '').trim();
@@ -8143,20 +8254,21 @@ function validateDakhalaPrintFields(){
             <span class="gr-stack-line gr-num">${escGr(r[2] || '')}</span>
             <span class="gr-stack-line gr-num">${escGr(r[3] || '')}</span>
             <span class="gr-stack-line gr-bold">${escGr(r[4] || '')}</span>
-            <span class="gr-stack-line">${r[5] ? 'आई: ' + escGr(r[5]) : ''}</span>
+            <span class="gr-stack-line">${r[5] ? 'आईचे नाव : ' + escGr(r[5]) : ''}</span>
           </td>
-          <td class="gr-col-nat">${escGr(r[6] || '')}</td>
-          <td class="gr-col-lang">${escGr(r[7] || '')}</td>
-          <td class="gr-col-rel">${escGr(r[8] || '')}</td>
-          <td class="gr-col-caste">${escGr(r[9] || '')}</td>
-          <td class="gr-col-subcaste">${escGr(r[10] || '-')}</td>
+          <td class="gr-col-nat gr-vert-cell"><span class="gr-vert-text">${escGr(r[6] || '')}</span></td>
+          <td class="gr-col-lang gr-vert-cell"><span class="gr-vert-text">${escGr(r[7] || '')}</span></td>
+          <td class="gr-col-rel gr-vert-cell"><span class="gr-vert-text">${escGr(r[8] || '')}</span></td>
+          <td class="gr-col-caste gr-vert-cell"><span class="gr-vert-text">${escGr(r[9] || '')}</span></td>
+          <td class="gr-col-subcaste gr-vert-cell"><span class="gr-vert-text">${escGr(r[10] || '-')}</span></td>
           <td class="gr-col-bp">${escGr(bp)}</td>
           <td class="gr-col-dob">
-            <span class="gr-stack-line gr-bold gr-num">${escGr(dobNum)}</span>
+            <span class="gr-stack-line" style="text-align:center;">${dobSplit}</span>
             <span class="gr-stack-line">${escGr(dobTxt)}</span>
           </td>
-          <td class="gr-col-prev">${escGr(r[16] || '')}</td>
-          <td class="gr-col-admdate gr-num">${escGr(admDt)}</td>
+          <td class="gr-col-prev">${escGr(prevSchoolClean)}</td>
+          <td class="gr-col-admdate">${admSplit}</td>
+          <td class="gr-col-admclass">${escGr(admCls)}</td>
           <td class="gr-col-class">${escGr(clsText)}</td>
           <td class="gr-col-prog">${escGr(meta.progress || '')}</td>
           <td class="gr-col-cond">${escGr(meta.conduct || '')}</td>
@@ -8166,50 +8278,70 @@ function validateDakhalaPrintFields(){
         </tr>`;
       }).join('');
 
-      pagesHtml.push(`<div class="gr-page">
-        <div class="gr-header">
-          <div class="gr-dept-box">
-            <div class="gr-dept-badge">विभाग : ${escGr(deptLabel)}</div><br>
-            रजिस्टर क्र. : ${escGr(firstReg)} ते ${escGr(lastReg)}
+      pagesHtml.push(`<div class="gr-page ${densityClass}">
+        <div class="gr-page-inner">
+          <div class="gr-header">
+            <div class="gr-dept-box">
+              <div class="gr-dept-badge">विभाग : ${escGr(deptLabel)}</div><br>
+              रजिस्टर क्र. : ${escGr(firstReg)} ते ${escGr(lastReg)}
+            </div>
+            <div class="gr-title-block">
+              <div class="gr-title-main">जनरल रजिस्टर</div>
+              <div class="gr-title-inst">${escGr(instTitle)}</div>
+              <div class="gr-title-school">${escGr(schoolFull)}</div>
+            </div>
+            <div class="gr-page-no">पान क्र. ${escGr(pageNo)}</div>
           </div>
-          <div class="gr-title-block">
-            <div class="gr-title-main">जनरल रजिस्टर</div>
-            <div class="gr-title-inst">${escGr(instTitle)}</div>
-            <div class="gr-title-school">${escGr(schoolFull)}</div>
+          <table class="gr-table">
+            ${colgroupHtml}
+            <thead>
+              <tr>
+                <th class="gr-col-reg">जनरल रजिस्टर क्रमांक</th>
+                <th class="gr-col-idname">स्टुडंट आय डी / यु आय डी<br>विद्यार्थ्याचे नाव / आईचे नाव</th>
+                <th class="gr-col-nat gr-vert-cell"><span class="gr-vert-text">राष्ट्रीयत्व</span></th>
+                <th class="gr-col-lang gr-vert-cell"><span class="gr-vert-text">मातृभाषा</span></th>
+                <th class="gr-col-rel gr-vert-cell"><span class="gr-vert-text">धर्म</span></th>
+                <th class="gr-col-caste gr-vert-cell"><span class="gr-vert-text">जात</span></th>
+                <th class="gr-col-subcaste gr-vert-cell"><span class="gr-vert-text">पोटजात</span></th>
+                <th class="gr-col-bp">जन्मस्थळ</th>
+                <th class="gr-col-dob">जन्मदिनांक<br>(अंकात / अक्षरात)</th>
+                <th class="gr-col-prev">यापूर्वीची शाळा व इयत्ता</th>
+                <th class="gr-col-admdate">प्रवेश दिनांक</th>
+                <th class="gr-col-admclass">प्रवेश इयत्ता</th>
+                <th class="gr-col-class">कोणत्या इयत्तेत व कधीपासून शिकत होता</th>
+                <th class="gr-col-prog">अभ्यासातील<br>प्रगती</th>
+                <th class="gr-col-cond">वर्तणूक</th>
+                <th class="gr-col-leave">शाळा सोडल्याचा दिनांक व सोडण्याचे कारण</th>
+                <th class="gr-col-issue">दाखला मिळाल्याचा दिनांक व पालकांची सही</th>
+                <th class="gr-col-sign">नोंदी अचूक असल्याची पालकांची सही</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="gr-footer">
+            <span>टीप: वरील नोंदी शाळेच्या मूळ जनरल रजिस्टरनुसार संगणकीकृत केल्या आहेत.</span>
+            <span>मुख्याध्यापक सही व शिक्का</span>
           </div>
-          <div class="gr-page-no">पान क्र. ${escGr(pageNo)}</div>
-        </div>
-        <table class="gr-table">
-          <thead>
-            <tr>
-              <th class="gr-col-reg">जनरल रजिस्टर क्रमांक</th>
-              <th class="gr-col-idname">स्टुडंट आय डी / यु आय डी<br>विद्यार्थ्याचे नाव / आईचे नाव</th>
-              <th class="gr-col-nat">राष्ट्रीयत्व</th>
-              <th class="gr-col-lang">मातृभाषा</th>
-              <th class="gr-col-rel">धर्म</th>
-              <th class="gr-col-caste">जात</th>
-              <th class="gr-col-subcaste">पोटजात</th>
-              <th class="gr-col-bp">जन्मस्थळ</th>
-              <th class="gr-col-dob">जन्मदिनांक<br>(अंकात / अक्षरात)</th>
-              <th class="gr-col-prev">यापूर्वीची शाळा व इयत्ता</th>
-              <th class="gr-col-admdate">प्रवेश दिनांक</th>
-              <th class="gr-col-class">कोणत्या इयत्तेत व कधीपासून शिकत होता</th>
-              <th class="gr-col-prog">अभ्यासातील<br>प्रगती</th>
-              <th class="gr-col-cond">वर्तणूक</th>
-              <th class="gr-col-leave">शाळा सोडल्याचा दिनांक व सोडण्याचे कारण</th>
-              <th class="gr-col-issue">दाखला मिळाल्याचा दिनांक व पालकांची सही</th>
-              <th class="gr-col-sign">नोंदी अचूक असल्याची पालकांची सही</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-        <div class="gr-footer">
-          <span>टीप: वरील नोंदी शाळेच्या मूळ जनरल रजिस्टरनुसार संगणकीकृत केल्या आहेत.</span>
-          <span>मुख्याध्यापक सही व शिक्का</span>
         </div>
       </div>`);
     }
     return pagesHtml.join('');
+  }
+
+  function fitGrPagesInContainer(rootDoc){
+    const doc = rootDoc || document;
+    const pages = doc.querySelectorAll('.gr-page');
+    pages.forEach(page => {
+      const inner = page.querySelector('.gr-page-inner');
+      if(!inner) return;
+      inner.style.zoom = '';
+      const maxH = page.clientHeight || 0;
+      const curH = inner.scrollHeight || 0;
+      if(maxH > 0 && curH > maxH){
+        const scale = Math.max(0.65, (maxH - 2) / curH);
+        inner.style.zoom = scale.toFixed(4);
+      }
+    });
   }
 
   window.renderGenRegisterPrintPreview = function(){
@@ -8245,10 +8377,11 @@ function validateDakhalaPrintFields(){
         @font-face{font-family:'Sakal Marathi';src:local('Sakal Marathi'),url('fonts/SakalMarathi.ttf') format('truetype');font-weight:normal;font-style:normal;}
         @page{size:A4 landscape;margin:5mm;}
         *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-        body{margin:0;padding:0;background:#fff;color:#111;font-family:'Sakal Marathi','Tiro Devanagari Marathi','Noto Sans Devanagari',sans-serif;}
+        body{margin:0;padding:0;background:#fff;color:#000;font-family:'Sakal Marathi','Tiro Devanagari Marathi','Noto Sans Devanagari',sans-serif;}
         ${cssText}
-        .gr-page{width:287mm;height:198mm;min-height:198mm;margin:0 auto;padding:0;box-shadow:none;page-break-after:always;overflow:hidden;}
-        .gr-page:last-child{page-break-after:auto;}
+        .gr-page{width:287mm;height:198mm;min-height:198mm;max-height:198mm;margin:0 auto;padding:1.5mm;box-shadow:none;page-break-after:always;break-after:page;overflow:hidden;}
+        .gr-page:last-child{page-break-after:auto;break-after:auto;}
+        .gr-page-inner{height:195mm;min-height:195mm;}
       </style></head><body>${pagesHtml}</body></html>`;
 
     const win = window.open('', '_blank');
@@ -8257,20 +8390,22 @@ function validateDakhalaPrintFields(){
       win.document.write(html);
       win.document.close();
       win.focus();
-      const trigger = () => { setTimeout(() => { try{ win.focus(); win.print(); }catch(e){} }, 180); };
+      const trigger = () => {
+        fitGrPagesInContainer(win.document);
+        setTimeout(() => { try{ fitGrPagesInContainer(win.document); win.focus(); win.print(); }catch(e){} }, 180);
+      };
       if(win.document.fonts && win.document.fonts.ready) win.document.fonts.ready.then(trigger);
       else win.onload = trigger;
     } else {
-      // Fallback hidden iframe if popup blocked
       let frame = document.getElementById('grPrintHiddenFrame');
       if(frame) frame.remove();
       frame = document.createElement('iframe');
       frame.id = 'grPrintHiddenFrame';
-      frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+      frame.style.cssText = 'position:fixed;right:0;bottom:0;width:287mm;height:198mm;opacity:0;pointer-events:none;border:0;';
       document.body.appendChild(frame);
       const doc = frame.contentWindow.document;
       doc.open(); doc.write(html); doc.close();
-      const runPrint = () => { frame.contentWindow.focus(); frame.contentWindow.print(); };
+      const runPrint = () => { fitGrPagesInContainer(doc); frame.contentWindow.focus(); frame.contentWindow.print(); };
       if(doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => setTimeout(runPrint, 180));
       else setTimeout(runPrint, 350);
     }
