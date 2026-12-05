@@ -2635,70 +2635,7 @@ body, body * { font-family: 'Sakal Marathi', 'Tiro Devanagari Marathi', 'Noto Sa
         const type=document.getElementById('printReportType')?.value||'सर्व', from=document.getElementById('printReportFrom')?.value||'सुरुवात', to=document.getElementById('printReportTo')?.value||'आजपर्यंत';
         const win=window.open('','_blank'); if(!win){alert('प्रिंट विंडो उघडता आली नाही. पॉप-अप परवानगी तपासा.');return;}
         win.document.write('<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>प्रिंट हिस्ट्री रिपोर्ट</title>' + (window.SAKAL_FONT_STYLE_HTML || '') + '<style>@page{size:A4 landscape;margin:12mm}body{font-family:"Sakal Marathi","Tiro Devanagari Marathi","Noto Sans Devanagari","Nirmala UI",sans-serif;color:#111}h2,p{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #555;padding:7px;text-align:left}th{background:#eee}</style></head><body><h2>प्रिंट हिस्ट्री रिपोर्ट</h2><p>प्रकार: '+escapePrintReport(type)+' | दिनांक: '+escapePrintReport(from)+' ते '+escapePrintReport(to)+'</p>'+table.outerHTML+'<script>window.onload=function(){window.print();};<\/script>
-<style id="genRegisterPrintStyles">
-#genRegisterPrintPanel{display:none;margin-top:12px;background:#fff;border:1px solid #d7dee8;border-radius:10px;padding:14px}
-#genRegisterPrintPanel .grp-grid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px}
-#genRegisterPrintPanel label{display:block;font-weight:700;margin:0 0 5px}
-#genRegisterPrintPanel input,#genRegisterPrintPanel select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff}
-#genRegisterPrintPanel .grp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#genRegisterPrintPanel .grp-actions button{width:auto;padding:8px 14px}
-#genRegisterPrintPanel .grp-note{font-size:12px;color:#64748b;margin:8px 0}
-#genRegisterPrintPanel .grp-records{max-height:320px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;margin-top:12px}
-#genRegisterPrintPanel table{width:100%;border-collapse:collapse;font-size:12px}
-#genRegisterPrintPanel th,#genRegisterPrintPanel td{border:1px solid #dbe2ea;padding:6px;text-align:left}
-#genRegisterPrintPanel th{background:#f1f5f9}
-@media(max-width:700px){#genRegisterPrintPanel .grp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<script id="genRegisterPrintFeature">
-(function(){
- const $=id=>document.getElementById(id), META='genRegisterPrintMeta_';
- const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const user=()=>((typeof getActiveRole==='function'&&getActiveRole()==='master'&&window.adminEditingTarget)?window.adminEditingTarget:((typeof getActiveUser==='function'&&getActiveUser())||'admin'));
- const school=()=>{const p=(typeof currentSchoolProfile!=='undefined'&&currentSchoolProfile)||window.currentSchoolProfile||{};return p.school||p.schoolName||p.school_name||p.name||p.school_name_marathi||p.schoolNameMarathi||((typeof getActiveUser==='function'&&getActiveUser())||'शाळेचे नाव');};
- const org=()=>{const p=(typeof currentSchoolProfile!=='undefined'&&currentSchoolProfile)||window.currentSchoolProfile||{};return p.inst||p.organization||p.institution||p.sanstha||'रयत शिक्षण संस्था';};
- const num=v=>{const n=Number(String(v??'').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).trim());return Number.isFinite(n)?n:null;};
- function selected(){if(!Array.isArray(window.excelData)||excelData.length<2)return[];if(typeof upgradeStudentRows==='function')upgradeStudentRows(excelData);const d=$('grpDepartment').value,from=num($('grpFrom').value),to=num($('grpTo').value);return excelData.slice(1).map((r,i)=>({r,i:i+1,n:num(r?.[0])})).filter(x=>x.r&&x.n!==null&&(!d||String(x.r[24]||'').trim()===d)&&(from===null||x.n>=from)&&(to===null||x.n<=to)).sort((a,b)=>a.n-b.n);}
- function departments(){const s=$('grpDepartment');if(!s)return;const old=s.value;let a=[];try{if(typeof getAllKnownDepartmentNames==='function')a=getAllKnownDepartmentNames()||[];}catch(e){};if(Array.isArray(window.excelData))excelData.slice(1).forEach(r=>{const d=String(r?.[24]||'').trim();if(d&&!a.includes(d))a.push(d);});s.innerHTML='<option value="">सर्व विभाग</option>'+a.map(d=>'<option value="'+esc(d)+'">'+esc(d)+'</option>').join('');if(a.includes(old))s.value=old;}
- function build(){
-  const host=$('tabGenRegister');if(!host||$('genRegisterPrintPanel'))return;
-  const old=$('subBtnBulk'),b=document.createElement('button');b.id='subBtnGenPrint';b.type='button';b.style.cssText='width:auto;background:#7f8c8d';b.textContent='🖨️ जनरल रजिस्टर प्रिंट';b.onclick=open;
-  if(old)old.insertAdjacentElement('afterend',b);
-  const p=document.createElement('section');p.id='genRegisterPrintPanel';
-  p.innerHTML='<h3 style="margin:0 0 10px">🖨️ जनरल रजिस्टर प्रिंट</h3><p class="grp-note">विभाग आणि जनरल रजिस्टर क्रमांक निवडा. निवडलेल्या विद्यार्थ्यांची नोंद A4 आडव्या पानावर क्रमांकानुसार छापली जाईल.</p>'+
-  '<div class="grp-grid"><div><label>विभाग निवडा</label><select id="grpDepartment"><option value="">सर्व विभाग</option></select></div>'+
-  '<div><label>पासून जनरल रजिस्टर क्रमांक</label><input id="grpFrom" type="number" min="1" placeholder="उदा. 1"></div>'+
-  '<div><label>पर्यंत जनरल रजिस्टर क्रमांक</label><input id="grpTo" type="number" min="1" placeholder="उदा. 100"></div>'+
-  '<div style="display:flex;align-items:end"><button type="button" onclick="loadGenRegisterPrintList()" style="width:100%;background:#1b4f72">विद्यार्थी दाखवा</button></div></div>'+
-  '<div id="grpRecordList" class="grp-records" style="display:none"></div>'+
-  '<p class="grp-note">दाखला दिल्याची नोंद प्रत्येक विद्यार्थ्यासाठी करता येईल. ही माहिती स्वतंत्रपणे क्लाउडमध्ये सेव्ह होईल.</p>'+
-  '<div id="grpIssueEditor" style="display:none;border:1px solid #dbe2ea;border-radius:8px;padding:10px"><strong id="grpIssueStudent"></strong>'+
-  '<div class="grp-grid" style="margin-top:9px"><div><label>दाखला क्रमांक</label><input id="grpIssueNo" type="text"></div><div><label>दाखला दिल्याचा दिनांक</label><input id="grpIssueDate" type="text" placeholder="DD-MM-YYYY"></div><div style="grid-column:span 2"><label>शाळा सोडण्याचे कारण</label><input id="grpIssueReason" type="text"></div></div>'+
-  '<div class="grp-actions"><button type="button" onclick="saveGenRegisterIssue()" style="background:#218c53">नोंद सेव्ह करा</button><button type="button" onclick="closeGenRegisterIssue()" style="background:#64748b">रद्द करा</button></div></div>'+
-  '<div id="grpStatus" style="font-size:12px;color:#166534;margin-top:8px"></div><div class="grp-actions"><button type="button" onclick="printGenRegisterRange()" style="background:#1b4f72">🖨️ निवडलेल्या नोंदी प्रिंट करा</button></div>';
-  host.appendChild(p);departments();
- }
- function open(){['genSubVerify','genSubPromote','genSubBulk'].forEach(id=>{if($(id))$(id).style.display='none';});$('genRegisterPrintPanel').style.display='block';['subBtnVerify','subBtnPromote','subBtnBulk'].forEach(id=>{if($(id))$(id).style.background='#7f8c8d';});$('subBtnGenPrint').style.background='var(--primary-color)';departments();}
- async function meta(){try{const s=await db.collection('portalData').doc(META+user()).get();return(s.exists&&s.data()?.records)||{};}catch(e){return{};}}
- async function list(){const a=selected(),box=$('grpRecordList');if(!a.length){box.style.display='block';box.innerHTML='<div style="padding:12px">निवडलेल्या विभागात व क्रमांकामध्ये विद्यार्थी सापडले नाहीत.</div>';return;}const m=await meta();box.style.display='block';box.innerHTML='<table><thead><tr><th>जनरल रजिस्टर क्र.</th><th>विद्यार्थ्याचे नाव</th><th>विभाग</th><th>दाखला नोंद</th><th>कृती</th></tr></thead><tbody>'+a.map(x=>{const z=m[String(x.r[0])]||{};return '<tr><td>'+esc(x.r[0])+'</td><td>'+esc(x.r[4])+'</td><td>'+esc(x.r[24])+'</td><td>'+esc((z.number?'क्र. '+z.number+' ':'')+(z.date||x.r[19]||''))+'</td><td><button type="button" style="width:auto;padding:5px 9px;background:#1b4f72" onclick="editGenRegisterIssue('+JSON.stringify(String(x.r[0]))+')">दाखला नोंद</button></td></tr>';}).join('')+'</tbody></table>';$('grpStatus').textContent='एकूण '+a.length+' विद्यार्थी निवडले आहेत.';}
- let activeReg='';
- async function edit(reg){activeReg=String(reg);const x=selected().find(x=>String(x.r[0])===activeReg);if(!x)return;const m=await meta(),z=m[activeReg]||{};$('grpIssueStudent').textContent='रजिस्टर क्र. '+x.r[0]+' — '+x.r[4];$('grpIssueNo').value=z.number||'';$('grpIssueDate').value=z.date||x.r[19]||'';$('grpIssueReason').value=z.reason||'';$('grpIssueEditor').style.display='block';}
- async function save(){const date=$('grpIssueDate').value.trim();if(date&&typeof isValidStudentDate==='function'&&!isValidStudentDate(date)){alert('दाखला दिनांक DD-MM-YYYY या स्वरूपात योग्य भरा.');return;}const m=await meta();m[activeReg]={number:$('grpIssueNo').value.trim(),date,reason:$('grpIssueReason').value.trim(),updatedAt:new Date().toISOString()};try{await db.collection('portalData').doc(META+user()).set({records:m,updatedAt:new Date().toISOString()},{merge:true});$('grpIssueEditor').style.display='none';$('grpStatus').textContent='दाखला नोंद क्लाउडमध्ये सेव्ह झाली.';await list();}catch(e){alert('दाखला नोंद सेव्ह करताना त्रुटी: '+e.message);}}
- function print(){
-  const a=selected();if(!a.length){alert('प्रिंटसाठी विद्यार्थी उपलब्ध नाहीत. विभाग आणि क्रमांक तपासा.');return;}
-  meta().then(m=>{
-   const heads=['जनरल रजिस्टर क्रमांक','विद्यार्थ्याचे नाव / स्टुडंट आयडी / आधार आयडी','राष्ट्रीयत्व','मातृभाषा','धर्म','जात','पोटजात','जन्मस्थळ','जन्मतारीख (अंकात व अक्षरी)','मागील शाळा व इयत्ता','प्रवेश दिनांक','प्रवेश इयत्ता','अभ्यासातील प्रगती','वर्तन','शाळा सोडण्याचे कारण','दाखला क्रमांक व दिनांक','पालकाची सही'];
-   const body=a.map(x=>{const r=x.r,z=m[String(r[0])]||{},dob=String(r[14]||''),dw=String(r[15]||(typeof dateToMarathiWords==='function'?dateToMarathiWords(dob):'')||''),ids=[r[2]?'PEN: '+r[2]:'',r[3]?'आधार: '+r[3]:''].filter(Boolean).join('<br>'),name='<b>'+esc(r[4])+'</b>'+(ids?'<br>'+esc(ids):''),prev=[r[16]||'',r[18]||''].filter(Boolean).join(' / '),cert=[z.number?'क्र. '+z.number:'',z.date||''].filter(Boolean).join(' / '),v=[esc(r[0]),name,esc(r[6]),esc(r[7]),esc(r[8]),esc(r[9]),esc(r[10]),esc(r[11]),esc(dob)+(dw?'<br>'+esc(dw):''),esc(prev),esc(r[17]),esc(r[18]),'','',esc(z.reason||''),esc(cert),''];return '<tr>'+v.map(t=>'<td>'+t+'</td>').join('')+'</tr>';}).join('');
-   const w=window.open('','_blank');if(!w){alert('प्रिंट विंडो उघडता आली नाही. Pop-up परवानगी द्या.');return;}
-   const font=window.SAKAL_FONT_STYLE_HTML||'';
-   const html='<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>जनरल रजिस्टर</title>'+font+
-   '<style>@page{size:A4 landscape;margin:7mm}*{box-sizing:border-box}html,body{font-family:"Sakal Marathi","Noto Sans Devanagari",sans-serif!important;color:#000;margin:0}h2,h3,p{text-align:center;margin:0}h2{font-size:17px;font-weight:700}h3{font-size:13px;margin-top:1mm}.sub{font-size:11px;margin-top:1mm}.meta{display:flex;justify-content:space-between;font-size:9px;margin:2mm 0}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7px;line-height:1.2}th,td{border:.45pt solid #000;padding:2px 1.4px;vertical-align:middle;overflow-wrap:anywhere;text-align:center}th{font-weight:700;background:#f1f1f1}td:nth-child(2){text-align:left}tr{break-inside:avoid}@media print{thead{display:table-header-group}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><h2>'+esc(org())+'</h2><h3>'+esc(school())+'</h3><p class="sub">जनरल रजिस्टर</p><div class="meta"><span>विभाग : '+esc($('grpDepartment').value||'सर्व विभाग')+'</span><span>रजिस्टर क्रमांक : '+esc(a[0].r[0])+' ते '+esc(a[a.length-1].r[0])+'</span></div><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table><script>window.onload=()=>document.fonts.ready.then(()=>setTimeout(()=>window.print(),350));<\\/script></body></html>';
-   w.document.open();w.document.write(html);w.document.close();
-  });
- }
- window.loadGenRegisterPrintList=list;window.editGenRegisterIssue=edit;window.saveGenRegisterIssue=save;window.closeGenRegisterIssue=()=>{$('grpIssueEditor').style.display='none';};window.printGenRegisterRange=print;
- document.addEventListener('DOMContentLoaded',()=>{build();const orig=window.switchGenSubTab;if(typeof orig==='function'&&!window._grpSwitchWrapped){window.switchGenSubTab=function(n){if($('genRegisterPrintPanel'))$('genRegisterPrintPanel').style.display='none';if($('subBtnGenPrint'))$('subBtnGenPrint').style.background='#7f8c8d';return orig.apply(this,arguments);};window._grpSwitchWrapped=true;}});
-})();
-</script>
+
 
 </body></html>');
         win.document.close();
@@ -7170,6 +7107,70 @@ function validateDakhalaPrintFields(){
   document.addEventListener('DOMContentLoaded',function(){
     const sel=document.getElementById('teacherClassSelect');if(sel&&!document.getElementById('standardizeClassBtn')){const b=document.createElement('button');b.id='standardizeClassBtn';b.type='button';b.className='no-print';b.style.cssText='background:#8e44ad;margin:0 0 10px 0;';b.textContent='🧹 वर्गांची नावे एकसारखी / दुरुस्त करा';b.onclick=standardizeAllStudentClasses;sel.parentElement.parentElement.insertAdjacentElement('afterend',b);}
   });
+})();
+</script>
+<style id="genRegisterPrintStyles">
+#genRegisterPrintPanel{display:none;margin-top:12px;background:#fff;border:1px solid #d7dee8;border-radius:10px;padding:14px}
+#genRegisterPrintPanel .grp-grid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:10px}
+#genRegisterPrintPanel label{display:block;font-weight:700;margin:0 0 5px}
+#genRegisterPrintPanel input,#genRegisterPrintPanel select{width:100%;box-sizing:border-box;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff}
+#genRegisterPrintPanel .grp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#genRegisterPrintPanel .grp-actions button{width:auto;padding:8px 14px}
+#genRegisterPrintPanel .grp-note{font-size:12px;color:#64748b;margin:8px 0}
+#genRegisterPrintPanel .grp-records{max-height:320px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;margin-top:12px}
+#genRegisterPrintPanel table{width:100%;border-collapse:collapse;font-size:12px}
+#genRegisterPrintPanel th,#genRegisterPrintPanel td{border:1px solid #dbe2ea;padding:6px;text-align:left}
+#genRegisterPrintPanel th{background:#f1f5f9}
+@media(max-width:700px){#genRegisterPrintPanel .grp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script id="genRegisterPrintFeature">
+(function(){
+ const $=id=>document.getElementById(id), META='genRegisterPrintMeta_';
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const user=()=>((typeof getActiveRole==='function'&&getActiveRole()==='master'&&window.adminEditingTarget)?window.adminEditingTarget:((typeof getActiveUser==='function'&&getActiveUser())||'admin'));
+ const school=()=>{const p=(typeof currentSchoolProfile!=='undefined'&&currentSchoolProfile)||window.currentSchoolProfile||{};return p.school||p.schoolName||p.school_name||p.name||p.school_name_marathi||p.schoolNameMarathi||((typeof getActiveUser==='function'&&getActiveUser())||'शाळेचे नाव');};
+ const org=()=>{const p=(typeof currentSchoolProfile!=='undefined'&&currentSchoolProfile)||window.currentSchoolProfile||{};return p.inst||p.organization||p.institution||p.sanstha||'रयत शिक्षण संस्था';};
+ const num=v=>{const n=Number(String(v??'').replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).trim());return Number.isFinite(n)?n:null;};
+ function selected(){if(!Array.isArray(window.excelData)||excelData.length<2)return[];if(typeof upgradeStudentRows==='function')upgradeStudentRows(excelData);const d=$('grpDepartment').value,from=num($('grpFrom').value),to=num($('grpTo').value);return excelData.slice(1).map((r,i)=>({r,i:i+1,n:num(r?.[0])})).filter(x=>x.r&&x.n!==null&&(!d||String(x.r[24]||'').trim()===d)&&(from===null||x.n>=from)&&(to===null||x.n<=to)).sort((a,b)=>a.n-b.n);}
+ function departments(){const s=$('grpDepartment');if(!s)return;const old=s.value;let a=[];try{if(typeof getAllKnownDepartmentNames==='function')a=getAllKnownDepartmentNames()||[];}catch(e){};if(Array.isArray(window.excelData))excelData.slice(1).forEach(r=>{const d=String(r?.[24]||'').trim();if(d&&!a.includes(d))a.push(d);});s.innerHTML='<option value="">सर्व विभाग</option>'+a.map(d=>'<option value="'+esc(d)+'">'+esc(d)+'</option>').join('');if(a.includes(old))s.value=old;}
+ function build(){
+  const host=$('tabGenRegister');if(!host||$('genRegisterPrintPanel'))return;
+  const old=$('subBtnBulk'),b=document.createElement('button');b.id='subBtnGenPrint';b.type='button';b.style.cssText='width:auto;background:#7f8c8d';b.textContent='🖨️ जनरल रजिस्टर प्रिंट';b.onclick=open;
+  if(old)old.insertAdjacentElement('afterend',b);
+  const p=document.createElement('section');p.id='genRegisterPrintPanel';
+  p.innerHTML='<h3 style="margin:0 0 10px">🖨️ जनरल रजिस्टर प्रिंट</h3><p class="grp-note">विभाग आणि जनरल रजिस्टर क्रमांक निवडा. निवडलेल्या विद्यार्थ्यांची नोंद A4 आडव्या पानावर क्रमांकानुसार छापली जाईल.</p>'+
+  '<div class="grp-grid"><div><label>विभाग निवडा</label><select id="grpDepartment"><option value="">सर्व विभाग</option></select></div>'+
+  '<div><label>पासून जनरल रजिस्टर क्रमांक</label><input id="grpFrom" type="number" min="1" placeholder="उदा. 1"></div>'+
+  '<div><label>पर्यंत जनरल रजिस्टर क्रमांक</label><input id="grpTo" type="number" min="1" placeholder="उदा. 100"></div>'+
+  '<div style="display:flex;align-items:end"><button type="button" onclick="loadGenRegisterPrintList()" style="width:100%;background:#1b4f72">विद्यार्थी दाखवा</button></div></div>'+
+  '<div id="grpRecordList" class="grp-records" style="display:none"></div>'+
+  '<p class="grp-note">दाखला दिल्याची नोंद प्रत्येक विद्यार्थ्यासाठी करता येईल. ही माहिती स्वतंत्रपणे क्लाउडमध्ये सेव्ह होईल.</p>'+
+  '<div id="grpIssueEditor" style="display:none;border:1px solid #dbe2ea;border-radius:8px;padding:10px"><strong id="grpIssueStudent"></strong>'+
+  '<div class="grp-grid" style="margin-top:9px"><div><label>दाखला क्रमांक</label><input id="grpIssueNo" type="text"></div><div><label>दाखला दिल्याचा दिनांक</label><input id="grpIssueDate" type="text" placeholder="DD-MM-YYYY"></div><div style="grid-column:span 2"><label>शाळा सोडण्याचे कारण</label><input id="grpIssueReason" type="text"></div></div>'+
+  '<div class="grp-actions"><button type="button" onclick="saveGenRegisterIssue()" style="background:#218c53">नोंद सेव्ह करा</button><button type="button" onclick="closeGenRegisterIssue()" style="background:#64748b">रद्द करा</button></div></div>'+
+  '<div id="grpStatus" style="font-size:12px;color:#166534;margin-top:8px"></div><div class="grp-actions"><button type="button" onclick="printGenRegisterRange()" style="background:#1b4f72">🖨️ निवडलेल्या नोंदी प्रिंट करा</button></div>';
+  host.appendChild(p);departments();
+ }
+ function open(){['genSubVerify','genSubPromote','genSubBulk'].forEach(id=>{if($(id))$(id).style.display='none';});$('genRegisterPrintPanel').style.display='block';['subBtnVerify','subBtnPromote','subBtnBulk'].forEach(id=>{if($(id))$(id).style.background='#7f8c8d';});$('subBtnGenPrint').style.background='var(--primary-color)';departments();}
+ async function meta(){try{const s=await db.collection('portalData').doc(META+user()).get();return(s.exists&&s.data()?.records)||{};}catch(e){return{};}}
+ async function list(){const a=selected(),box=$('grpRecordList');if(!a.length){box.style.display='block';box.innerHTML='<div style="padding:12px">निवडलेल्या विभागात व क्रमांकामध्ये विद्यार्थी सापडले नाहीत.</div>';return;}const m=await meta();box.style.display='block';box.innerHTML='<table><thead><tr><th>जनरल रजिस्टर क्र.</th><th>विद्यार्थ्याचे नाव</th><th>विभाग</th><th>दाखला नोंद</th><th>कृती</th></tr></thead><tbody>'+a.map(x=>{const z=m[String(x.r[0])]||{};return '<tr><td>'+esc(x.r[0])+'</td><td>'+esc(x.r[4])+'</td><td>'+esc(x.r[24])+'</td><td>'+esc((z.number?'क्र. '+z.number+' ':'')+(z.date||x.r[19]||''))+'</td><td><button type="button" style="width:auto;padding:5px 9px;background:#1b4f72" onclick="editGenRegisterIssue('+JSON.stringify(String(x.r[0]))+')">दाखला नोंद</button></td></tr>';}).join('')+'</tbody></table>';$('grpStatus').textContent='एकूण '+a.length+' विद्यार्थी निवडले आहेत.';}
+ let activeReg='';
+ async function edit(reg){activeReg=String(reg);const x=selected().find(x=>String(x.r[0])===activeReg);if(!x)return;const m=await meta(),z=m[activeReg]||{};$('grpIssueStudent').textContent='रजिस्टर क्र. '+x.r[0]+' — '+x.r[4];$('grpIssueNo').value=z.number||'';$('grpIssueDate').value=z.date||x.r[19]||'';$('grpIssueReason').value=z.reason||'';$('grpIssueEditor').style.display='block';}
+ async function save(){const date=$('grpIssueDate').value.trim();if(date&&typeof isValidStudentDate==='function'&&!isValidStudentDate(date)){alert('दाखला दिनांक DD-MM-YYYY या स्वरूपात योग्य भरा.');return;}const m=await meta();m[activeReg]={number:$('grpIssueNo').value.trim(),date,reason:$('grpIssueReason').value.trim(),updatedAt:new Date().toISOString()};try{await db.collection('portalData').doc(META+user()).set({records:m,updatedAt:new Date().toISOString()},{merge:true});$('grpIssueEditor').style.display='none';$('grpStatus').textContent='दाखला नोंद क्लाउडमध्ये सेव्ह झाली.';await list();}catch(e){alert('दाखला नोंद सेव्ह करताना त्रुटी: '+e.message);}}
+ function print(){
+  const a=selected();if(!a.length){alert('प्रिंटसाठी विद्यार्थी उपलब्ध नाहीत. विभाग आणि क्रमांक तपासा.');return;}
+  meta().then(m=>{
+   const heads=['जनरल रजिस्टर क्रमांक','विद्यार्थ्याचे नाव / स्टुडंट आयडी / आधार आयडी','राष्ट्रीयत्व','मातृभाषा','धर्म','जात','पोटजात','जन्मस्थळ','जन्मतारीख (अंकात व अक्षरी)','मागील शाळा व इयत्ता','प्रवेश दिनांक','प्रवेश इयत्ता','अभ्यासातील प्रगती','वर्तन','शाळा सोडण्याचे कारण','दाखला क्रमांक व दिनांक','पालकाची सही'];
+   const body=a.map(x=>{const r=x.r,z=m[String(r[0])]||{},dob=String(r[14]||''),dw=String(r[15]||(typeof dateToMarathiWords==='function'?dateToMarathiWords(dob):'')||''),ids=[r[2]?'PEN: '+r[2]:'',r[3]?'आधार: '+r[3]:''].filter(Boolean).join('<br>'),name='<b>'+esc(r[4])+'</b>'+(ids?'<br>'+esc(ids):''),prev=[r[16]||'',r[18]||''].filter(Boolean).join(' / '),cert=[z.number?'क्र. '+z.number:'',z.date||''].filter(Boolean).join(' / '),v=[esc(r[0]),name,esc(r[6]),esc(r[7]),esc(r[8]),esc(r[9]),esc(r[10]),esc(r[11]),esc(dob)+(dw?'<br>'+esc(dw):''),esc(prev),esc(r[17]),esc(r[18]),'','',esc(z.reason||''),esc(cert),''];return '<tr>'+v.map(t=>'<td>'+t+'</td>').join('')+'</tr>';}).join('');
+   const w=window.open('','_blank');if(!w){alert('प्रिंट विंडो उघडता आली नाही. Pop-up परवानगी द्या.');return;}
+   const font=window.SAKAL_FONT_STYLE_HTML||'';
+   const html='<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>जनरल रजिस्टर</title>'+font+
+   '<style>@page{size:A4 landscape;margin:7mm}*{box-sizing:border-box}html,body{font-family:"Sakal Marathi","Noto Sans Devanagari",sans-serif!important;color:#000;margin:0}h2,h3,p{text-align:center;margin:0}h2{font-size:17px;font-weight:700}h3{font-size:13px;margin-top:1mm}.sub{font-size:11px;margin-top:1mm}.meta{display:flex;justify-content:space-between;font-size:9px;margin:2mm 0}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7px;line-height:1.2}th,td{border:.45pt solid #000;padding:2px 1.4px;vertical-align:middle;overflow-wrap:anywhere;text-align:center}th{font-weight:700;background:#f1f1f1}td:nth-child(2){text-align:left}tr{break-inside:avoid}@media print{thead{display:table-header-group}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><h2>'+esc(org())+'</h2><h3>'+esc(school())+'</h3><p class="sub">जनरल रजिस्टर</p><div class="meta"><span>विभाग : '+esc($('grpDepartment').value||'सर्व विभाग')+'</span><span>रजिस्टर क्रमांक : '+esc(a[0].r[0])+' ते '+esc(a[a.length-1].r[0])+'</span></div><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table><script>window.onload=()=>document.fonts.ready.then(()=>setTimeout(()=>window.print(),350));<\\/script></body></html>';
+   w.document.open();w.document.write(html);w.document.close();
+  });
+ }
+ window.loadGenRegisterPrintList=list;window.editGenRegisterIssue=edit;window.saveGenRegisterIssue=save;window.closeGenRegisterIssue=()=>{$('grpIssueEditor').style.display='none';};window.printGenRegisterRange=print;
+ document.addEventListener('DOMContentLoaded',()=>{build();const orig=window.switchGenSubTab;if(typeof orig==='function'&&!window._grpSwitchWrapped){window.switchGenSubTab=function(n){if($('genRegisterPrintPanel'))$('genRegisterPrintPanel').style.display='none';if($('subBtnGenPrint'))$('subBtnGenPrint').style.background='#7f8c8d';return orig.apply(this,arguments);};window._grpSwitchWrapped=true;}});
 })();
 </script>
 </body>
