@@ -3817,7 +3817,7 @@ thead th.gr-vert-cell .gr-vert-text {
                                 <th>अ.क्र.</th>
                                 <th>रजि. क्र.</th>
                                 <th>विद्यार्थ्याचे नाव व इयत्ता</th>
-                                <th>कोणत्या इयत्तेत व कधीपासून</th>
+                                <th>शाळा सोडल्याचा वर्ग</th>
                                 <th>अभ्यासातील प्रगती</th>
                                 <th>वर्तणूक</th>
                                 <th>शाळा सोडल्याचा दि.</th>
@@ -8159,12 +8159,12 @@ function validateDakhalaPrintFields(){
       const meta = getRegMeta(r[0]);
       const cls = String(r[21] || r[18] || '').trim();
       const leaveDt = typeof formatExcelDate === 'function' ? formatExcelDate(r[19] || '') : String(r[19] || '');
-      const studyingDefault = meta.studyingSince !== undefined ? meta.studyingSince : cls;
+      const leaveClsDefault = meta.leavingClass !== undefined ? meta.leavingClass : (leaveDt || meta.leavingReason ? cls : '');
       return `<tr>
         <td>${idx + 1}</td>
         <td><strong>${escGr(r[0])}</strong></td>
         <td><strong>${escGr(r[4] || '')}</strong><br><span style="font-size:11px;color:#64748b;">${escGr(item.dept || '-')} | ${escGr(cls || '-')}</span></td>
-        <td><input type="text" value="${escGr(studyingDefault)}" placeholder="उदा. ५ वी" oninput="updateGenRegMetaField(${item.rowIndex},'studyingSince',this.value)"></td>
+        <td><input type="text" value="${escGr(leaveClsDefault)}" placeholder="उदा. १२ वी" oninput="updateGenRegMetaField(${item.rowIndex},'leavingClass',this.value)"></td>
         <td><input type="text" value="${escGr(meta.progress || '')}" placeholder="उदा. चांगली" oninput="updateGenRegMetaField(${item.rowIndex},'progress',this.value)"></td>
         <td><input type="text" value="${escGr(meta.conduct || '')}" placeholder="उदा. चांगली" oninput="updateGenRegMetaField(${item.rowIndex},'conduct',this.value)"></td>
         <td><input type="text" value="${escGr(leaveDt)}" placeholder="DD-MM-YYYY" maxlength="10" onchange="updateGenRegMetaField(${item.rowIndex},'leavingDate',this.value)"></td>
@@ -8207,15 +8207,14 @@ function validateDakhalaPrintFields(){
       <col style="width:2.4%">
       <col style="width:2.5%">
       <col style="width:2.4%">
-      <col style="width:10.5%">
+      <col style="width:11.1%">
       <col style="width:8.6%">
       <col style="width:8.8%">
-      <col style="width:4.4%">
-      <col style="width:3.8%">
-      <col style="width:5.3%">
+      <col style="width:5.1%">
+      <col style="width:4.6%">
       <col style="width:4.5%">
       <col style="width:3.7%">
-      <col style="width:8.6%">
+      <col style="width:11.8%">
       <col style="width:6.4%">
       <col style="width:5.9%">
     </colgroup>`;
@@ -8236,10 +8235,15 @@ function validateDakhalaPrintFields(){
         const dobTxt = dobWords(r[14]) || String(r[15] || '').trim();
         const admSplit = formatSplitDateHtml(r[17], mrNum, fmtDt);
         const admCls = typeof canonicalClassName === 'function' ? (canonicalClassName(r[18]) || String(r[18] || '').trim()) : String(r[18] || '').trim();
-        const clsText = meta.studyingSince !== undefined ? meta.studyingSince : String(r[21] || r[18] || '').trim();
         const leaveSplit = formatSplitDateHtml(r[19], mrNum, fmtDt);
         const leaveReason = String(meta.leavingReason || '').trim();
-        const leaveCell = [leaveSplit, leaveReason ? escGr(leaveReason) : ''].filter(Boolean).join('<br>');
+        const rawCurCls = typeof canonicalClassName === 'function' ? (canonicalClassName(r[21] || r[18]) || String(r[21] || r[18] || '').trim()) : String(r[21] || r[18] || '').trim();
+        const leaveCls = meta.leavingClass !== undefined ? String(meta.leavingClass || '').trim() : ((leaveSplit || leaveReason) ? rawCurCls : '');
+        const leaveParts = [];
+        if(leaveCls) leaveParts.push(`<span class="gr-bold">वर्ग : ${escGr(leaveCls)}</span>`);
+        if(leaveSplit) leaveParts.push(leaveSplit);
+        if(leaveReason) leaveParts.push(escGr(leaveReason));
+        const leaveCell = leaveParts.join('<br>');
 
         const dNo = String(meta.dakhalaNo || '').trim();
         const dIssue = String(meta.dakhalaIssueDate || '').trim();
@@ -8269,7 +8273,6 @@ function validateDakhalaPrintFields(){
           <td class="gr-col-prev">${escGr(prevSchoolClean)}</td>
           <td class="gr-col-admdate">${admSplit}</td>
           <td class="gr-col-admclass">${escGr(admCls)}</td>
-          <td class="gr-col-class">${escGr(clsText)}</td>
           <td class="gr-col-prog">${escGr(meta.progress || '')}</td>
           <td class="gr-col-cond">${escGr(meta.conduct || '')}</td>
           <td class="gr-col-leave">${leaveCell}</td>
@@ -8308,10 +8311,9 @@ function validateDakhalaPrintFields(){
                 <th class="gr-col-prev">यापूर्वीची शाळा व इयत्ता</th>
                 <th class="gr-col-admdate">प्रवेश दिनांक</th>
                 <th class="gr-col-admclass">प्रवेश इयत्ता</th>
-                <th class="gr-col-class">कोणत्या इयत्तेत व कधीपासून शिकत होता</th>
                 <th class="gr-col-prog">अभ्यासातील<br>प्रगती</th>
                 <th class="gr-col-cond">वर्तणूक</th>
-                <th class="gr-col-leave">शाळा सोडल्याचा दिनांक व सोडण्याचे कारण</th>
+                <th class="gr-col-leave">शाळा सोडल्याचा वर्ग,<br>दिनांक व कारण</th>
                 <th class="gr-col-issue">दाखला मिळाल्याचा दिनांक व पालकांची सही</th>
                 <th class="gr-col-sign">नोंदी अचूक असल्याची पालकांची सही</th>
               </tr>
