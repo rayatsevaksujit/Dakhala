@@ -3796,7 +3796,7 @@ thead th.gr-vert-cell .gr-vert-text {
                 <div class="gr-filter-actions">
                     <button type="button" onclick="loadGenRegisterPrintList(false)" style="background:#2980b9;">🔍 रेंजप्रमाणे दाखवा</button>
                     <button type="button" onclick="loadGenRegisterPrintList(true)" style="background:#0f766e;">📋 सर्व विद्यार्थी दाखवा</button>
-                    <button type="button" onclick="toggleGenRegisterQuickEdit()" id="grToggleEditBtn" style="background:#d97706;">✏️ दाखला क्र. / दिनांक / प्रगती नोंद भरा</button>
+                    <button type="button" onclick="toggleGenRegisterQuickEdit()" id="grToggleEditBtn" style="background:#d97706;">✏️ प्रगती / वर्तणूक / शाळा सोडण्याची नोंद भरा</button>
                     <button type="button" onclick="saveGenRegisterPrintMetaToCloud()" style="background:#16a34a;">💾 बदल जतन करा (Local + Cloud)</button>
                     <button type="button" onclick="printGeneralRegisterA4()" style="background:#7e22ce;">🖨️ A4 प्रिंट / PDF काढा (Sakal Marathi)</button>
                 </div>
@@ -3806,7 +3806,7 @@ thead th.gr-vert-cell .gr-vert-text {
 
             <div id="grPrintEditSection" style="display:none;margin-bottom:14px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-                    <span style="font-size:12.5px;color:#475569;">टीप: <strong>दाखला क्रमांक</strong> व <strong>दाखला मिळाल्याचा दिनांक</strong> रिकामा ठेवल्यास प्रिंटवर पालकांच्या सहीचा रकाना मोकळा राहील; पूर्वी दाखला दिला असल्यास येथे नंबर व दिनांक टाईप करा.</span>
+                    <span style="font-size:12.5px;color:#475569;">टीप: येथे शाळा सोडल्याचा वर्ग, अभ्यासातील प्रगती, वर्तणूक, शाळा सोडल्याचा दिनांक व कारण थेट बदलता येतात.</span>
                     <button type="button" onclick="fillEmptyProgressConduct('चांगली')" style="width:auto;padding:5px 10px;font-size:12px;background:#0284c7;margin:0;">✨ रिकामी प्रगती/वर्तणूक ‘चांगली’ भरा</button>
                 </div>
                 <div class="gr-edit-table-wrap">
@@ -3821,8 +3821,6 @@ thead th.gr-vert-cell .gr-vert-text {
                                 <th>वर्तणूक</th>
                                 <th>शाळा सोडल्याचा दि.</th>
                                 <th>शाळा सोडण्याचे कारण</th>
-                                <th>दाखला क्रमांक (ऐच्छिक)</th>
-                                <th>दाखला मिळाल्याचा दिनांक / नोंद (ऐच्छिक)</th>
                             </tr>
                         </thead>
                         <tbody id="grPrintEditBody"></tbody>
@@ -8161,7 +8159,7 @@ function validateDakhalaPrintFields(){
         registerMeta: window.genRegisterMeta || {}
       }, { merge: true });
       await window.syncLocalProfileCache(targetUser, true);
-      alert('☁️ जनरल रजिस्टर नोंदी (दाखला क्र., दिनांक, प्रगती, वर्तणूक, कारण) संगणकावर व Cloud वर सेव्ह झाल्या!');
+      alert('☁️ जनरल रजिस्टर नोंदी (शाळा सोडल्याचा वर्ग, प्रगती, वर्तणूक, दिनांक, कारण) संगणकावर व Cloud वर सेव्ह झाल्या!');
     }catch(e){
       alert('⚠️ बदल संगणकावर सेव्ह झाले आहेत, पण Cloud Save त्रुटी: ' + (e.message || e));
     }
@@ -8171,7 +8169,7 @@ function validateDakhalaPrintFields(){
     const tbody = document.getElementById('grPrintEditBody');
     if(!tbody) return;
     if(!_grFilteredRows.length){
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:16px;color:#64748b;">निवडलेल्या निकषांनुसार विद्यार्थी सापडले नाहीत.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:16px;color:#64748b;">निवडलेल्या निकषांनुसार विद्यार्थी सापडले नाहीत.</td></tr>';
       return;
     }
     const maxEditRows = 300;
@@ -8191,10 +8189,8 @@ function validateDakhalaPrintFields(){
         <td><input type="text" value="${escGr(meta.conduct || '')}" placeholder="उदा. चांगली" oninput="updateGenRegMetaField(${item.rowIndex},'conduct',this.value)"></td>
         <td><input type="text" value="${escGr(leaveDt)}" placeholder="DD-MM-YYYY" maxlength="10" onchange="updateGenRegMetaField(${item.rowIndex},'leavingDate',this.value)"></td>
         <td><input type="text" value="${escGr(meta.leavingReason || '')}" placeholder="सोडण्याचे कारण" oninput="updateGenRegMetaField(${item.rowIndex},'leavingReason',this.value)"></td>
-        <td><input type="text" value="${escGr(meta.dakhalaNo || '')}" placeholder="दाखला क्र. (ऐच्छिक)" oninput="updateGenRegMetaField(${item.rowIndex},'dakhalaNo',this.value)"></td>
-        <td><input type="text" value="${escGr(meta.dakhalaIssueDate || '')}" placeholder="उदा. ३१-१२-२०२५ / हस्तपोच" oninput="updateGenRegMetaField(${item.rowIndex},'dakhalaIssueDate',this.value)"></td>
       </tr>`;
-    }).join('') + (_grFilteredRows.length > maxEditRows ? `<tr><td colspan="10" style="text-align:center;color:#b45309;padding:8px;">एडिट टेबलमध्ये पहिले ${maxEditRows} विद्यार्थी दाखवले आहेत; विशिष्ट रजिस्टर रेंज टाकून बाकी विद्यार्थी एडिट करता येतील. (प्रिंटमध्ये सर्व ${_grFilteredRows.length} विद्यार्थी येतील.)</td></tr>` : '');
+    }).join('') + (_grFilteredRows.length > maxEditRows ? `<tr><td colspan="8" style="text-align:center;color:#b45309;padding:8px;">एडिट टेबलमध्ये पहिले ${maxEditRows} विद्यार्थी दाखवले आहेत; विशिष्ट रजिस्टर रेंज टाकून बाकी विद्यार्थी एडिट करता येतील. (प्रिंटमध्ये सर्व ${_grFilteredRows.length} विद्यार्थी येतील.)</td></tr>` : '');
   }
 
   function formatSplitDateHtml(rawVal, mrNumFn, fmtDtFn){
@@ -8222,23 +8218,22 @@ function validateDakhalaPrintFields(){
     const densityClass = perPage >= 10 ? 'gr-density-10' : (perPage >= 8 ? 'gr-density-8' : 'gr-density-6');
 
     const colgroupHtml = `<colgroup>
-      <col style="width:4.2%">
-      <col style="width:13.2%">
-      <col style="width:2.4%">
-      <col style="width:2.4%">
-      <col style="width:2.4%">
-      <col style="width:2.5%">
-      <col style="width:2.4%">
-      <col style="width:11.1%">
-      <col style="width:8.6%">
-      <col style="width:8.8%">
-      <col style="width:5.1%">
-      <col style="width:4.6%">
       <col style="width:4.5%">
-      <col style="width:3.7%">
-      <col style="width:11.8%">
-      <col style="width:6.4%">
-      <col style="width:5.9%">
+      <col style="width:14.5%">
+      <col style="width:2.5%">
+      <col style="width:2.5%">
+      <col style="width:2.5%">
+      <col style="width:2.6%">
+      <col style="width:2.5%">
+      <col style="width:12.5%">
+      <col style="width:9.5%">
+      <col style="width:10.0%">
+      <col style="width:5.3%">
+      <col style="width:4.8%">
+      <col style="width:4.8%">
+      <col style="width:4.0%">
+      <col style="width:8.0%">
+      <col style="width:9.5%">
     </colgroup>`;
 
     const pagesHtml = [];
@@ -8264,15 +8259,7 @@ function validateDakhalaPrintFields(){
         const leaveParts = [];
         if(leaveCls) leaveParts.push(`<span class="gr-bold">वर्ग : ${escGr(leaveCls)}</span>`);
         if(leaveSplit) leaveParts.push(leaveSplit);
-        if(leaveReason) leaveParts.push(escGr(leaveReason));
         const leaveCell = leaveParts.join('<br>');
-
-        const dNo = String(meta.dakhalaNo || '').trim();
-        const dIssue = String(meta.dakhalaIssueDate || '').trim();
-        const issueParts = [];
-        if(dNo) issueParts.push(`<span class="gr-num">दा.क्र. ${escGr(mrNum(dNo))}</span>`);
-        if(dIssue) issueParts.push(`<span class="gr-num">${escGr(mrNum(dIssue))}</span>`);
-        const issueCell = issueParts.length ? (issueParts.join('<br>') + '<span class="gr-sig-space"></span>') : '';
 
         return `<tr>
           <td class="gr-col-reg gr-num">${escGr(mrNum(r[0] || ''))}</td>
@@ -8297,9 +8284,8 @@ function validateDakhalaPrintFields(){
           <td class="gr-col-admclass">${escGr(admCls)}</td>
           <td class="gr-col-prog">${escGr(meta.progress || '')}</td>
           <td class="gr-col-cond">${escGr(meta.conduct || '')}</td>
-          <td class="gr-col-leave">${leaveCell}</td>
-          <td class="gr-col-issue">${issueCell}</td>
-          <td class="gr-col-sign"></td>
+          <td class="gr-col-leave" style="text-align:center;">${leaveCell}</td>
+          <td class="gr-col-reason">${escGr(leaveReason)}</td>
         </tr>`;
       }).join('');
 
@@ -8335,9 +8321,8 @@ function validateDakhalaPrintFields(){
                 <th class="gr-col-admclass">प्रवेश इयत्ता</th>
                 <th class="gr-col-prog">अभ्यासातील<br>प्रगती</th>
                 <th class="gr-col-cond">वर्तणूक</th>
-                <th class="gr-col-leave">शाळा सोडल्याचा वर्ग,<br>दिनांक व कारण</th>
-                <th class="gr-col-issue">दाखला मिळाल्याचा दिनांक व पालकांची सही</th>
-                <th class="gr-col-sign">नोंदी अचूक असल्याची पालकांची सही</th>
+                <th class="gr-col-leave">शाळा सोडल्याचा<br>वर्ग व दिनांक</th>
+                <th class="gr-col-reason">शाळा सोडण्याचे कारण</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
