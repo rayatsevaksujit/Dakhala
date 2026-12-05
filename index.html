@@ -3294,7 +3294,6 @@ thead th.gr-vert-cell .gr-vert-text {
                     <th>युडायस व मोबाईल</th>
                     <th>विद्यार्थी / दुरुस्ती बाकी</th>
                     <th>लॉगिन युजरनेम / पासवर्ड बदल</th>
-                    <th>एक्सेल डेटा फाईल (Excel Upload)</th>
                     <th>कृती</th>
                 </tr>
             </thead>
@@ -6277,33 +6276,33 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       const matched = registeredSchoolsList.map((school, originalIndex)=>({school, originalIndex})).filter(({school:s}) =>
           !query || [s.name,s.username,s.udise,s.mobile].some(v=>String(v||'').toLowerCase().includes(query))
       );
+      const escCell = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       if(registeredSchoolsList.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#7f8c8d;">अद्याप शाळा नोंदणीकृत नाही.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#7f8c8d;">अद्याप शाळा नोंदणीकृत नाही.</td></tr>`;
           return;
       }
       if(!matched.length) {
-          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#7f8c8d;">या शोधासाठी शाळा सापडली नाही.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#7f8c8d;">या शोधासाठी शाळा सापडली नाही.</td></tr>`;
           return;
       }
       matched.forEach(({school:s, originalIndex:index}, displayIndex) => {
           tbody.innerHTML += `
               <tr>
                   <td>${displayIndex+1}</td>
-                  <td><strong>${s.name||'-'}</strong></td>
-                  <td>UDISE: ${s.udise||'-'}<br>मोबाईल: ${s.mobile||'-'}</td>
+                  <td><input type="text" id="editSchoolName_${index}" value="${escCell(s.name||'')}" placeholder="शाळेचे नाव" style="width:100%;min-width:210px;padding:4px 6px;font-weight:700;"></td>
+                  <td>
+                      UDISE: <input type="text" id="editSchoolUdise_${index}" value="${escCell(s.udise||'')}" placeholder="UDISE क्र." style="width:130px;display:inline-block;padding:2px 5px;margin-bottom:3px;"><br>
+                      मोबाईल: <input type="text" id="editSchoolMobile_${index}" value="${escCell(s.mobile||'')}" placeholder="मोबाईल क्र." style="width:130px;display:inline-block;padding:2px 5px;">
+                  </td>
                   <td>${dkAdminStudentStats[s.username]&&dkAdminStudentStats[s.username].total!==null ? '<strong>'+dkAdminStudentStats[s.username].total+'</strong> विद्यार्थी<br><span style="color:#b45309;">'+dkAdminStudentStats[s.username].incomplete+' दुरुस्ती बाकी</span>' : 'मोजणी उपलब्ध नाही'}</td>
                   <td>
-                      Username: <input type="text" id="editUser_${index}" value="${forceEnglishCredentialValue(s.username)}" inputmode="latin" autocomplete="off" oninput="forceEnglishCredential(this)" style="width:100px;display:inline-block;padding:2px;"><br>
-                      Password: <input type="password" id="editPass_${index}" value="${forceEnglishCredentialValue(s.password)}" inputmode="latin" autocomplete="off" oninput="forceEnglishCredential(this)" style="width:100px;display:inline-block;padding:2px;margin-top:2px;"><br>
-                      <button onclick="updateSchoolCredentials(${index})" style="background:#2980b9;padding:2px 6px;font-size:10px;width:auto;margin-top:3px;">💾 Login अपडेट</button>
+                      Username: <input type="text" id="editUser_${index}" value="${escCell(forceEnglishCredentialValue(s.username))}" inputmode="latin" autocomplete="off" oninput="forceEnglishCredential(this)" style="width:115px;display:inline-block;padding:2px 5px;"><br>
+                      Password: <input type="password" id="editPass_${index}" value="${escCell(forceEnglishCredentialValue(s.password))}" inputmode="latin" autocomplete="off" oninput="forceEnglishCredential(this)" style="width:115px;display:inline-block;padding:2px 5px;margin-top:3px;">
                   </td>
-                  <td>
-                      <input type="file" id="adminExcel_${s.username}" accept=".xlsx,.xls,.csv" style="font-size:11px;margin-bottom:4px;"><br>
-                      <button onclick="uploadSchoolExcel('${s.username}')" style="background:#27ae60;padding:3px 8px;font-size:11px;width:auto;">📤 Excel Upload</button>
-                      <button onclick="downloadExcelSample()" style="background:#2980b9;padding:3px 8px;font-size:11px;width:auto;">📥 Sample</button>
-                      <button onclick="exportSchoolExcel('${s.username}')" style="background:#8e44ad;padding:3px 8px;font-size:11px;width:auto;">📤 Export</button>
+                  <td style="white-space:nowrap;">
+                      <button onclick="updateSchoolCredentials(${index})" style="background:#2980b9;padding:5px 9px;font-size:11px;width:auto;margin-right:4px;">💾 सेव्ह करा</button>
+                      <button onclick="deleteSchool(${index})" style="background:#c0392b;padding:5px 9px;font-size:11px;width:auto;">Delete</button>
                   </td>
-                  <td><button onclick="deleteSchool(${index})" style="background:#c0392b;padding:4px 8px;font-size:11px;width:auto;">Delete</button></td>
               </tr>`;
       });
   }
@@ -6342,19 +6341,41 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
   }
 
   async function updateSchoolCredentials(index) {
-      let newU = document.getElementById(`editUser_${index}`).value.trim();
-      let newP = document.getElementById(`editPass_${index}`).value.trim();
+      const target = registeredSchoolsList[index];
+      if(!target) return;
+      const newName = (document.getElementById(`editSchoolName_${index}`)?.value || '').trim();
+      const newUdise = (document.getElementById(`editSchoolUdise_${index}`)?.value || '').trim();
+      const newMobile = (document.getElementById(`editSchoolMobile_${index}`)?.value || '').trim();
+      let newU = (document.getElementById(`editUser_${index}`)?.value || '').trim();
+      let newP = (document.getElementById(`editPass_${index}`)?.value || '').trim();
+      if(!newName) { alert("शाळेचे नाव रिकामे असू शकत नाही!"); return; }
       if(!newU || !newP) { alert("युजरनेम आणि पासवर्ड रिकामे असू शकत नाहीत!"); return; }
 
-      registeredSchoolsList[index].username = newU;
-      registeredSchoolsList[index].password = newP;
+      target.name = newName;
+      target.udise = newUdise;
+      target.mobile = newMobile;
+      target.username = newU;
+      target.password = newP;
 
       try {
           await db.collection("portalData").doc("registeredSchools").set({ list: registeredSchoolsList });
-          alert("शाळेचे लॉगिन नाव व पासवर्ड यशस्वीरित्या अपडेट झाले!");
+          if(window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
+          try {
+              const pRef = db.collection("portalData").doc("profile_" + newU);
+              const pSnap = await pRef.get();
+              if(pSnap.exists) {
+                  const pData = pSnap.data() || {};
+                  const info = { ...(pData.info || {}), school: newName, udise: newUdise };
+                  if(newMobile && !info.phone) info.phone = newMobile;
+                  await pRef.set({ info }, { merge: true });
+              }
+          } catch(err) { console.warn("Profile info sync warning:", err); }
+          if(typeof populateMasterWorkspaceSchoolSelect === 'function') populateMasterWorkspaceSchoolSelect();
+          if(typeof populateCasteFeatureSchoolSelect === 'function') populateCasteFeatureSchoolSelect();
+          alert("✅ शाळेचे नाव, UDISE, मोबाईल व लॉगिन माहिती यशस्वीरित्या सेव्ह झाली!");
           loadSchoolTable();
       } catch(e) {
-          alert("Error updating credentials: " + e.message);
+          alert("माहिती सेव्ह करताना त्रुटी आली: " + e.message);
       }
   }
 
@@ -6465,6 +6486,7 @@ async function deleteSchool(index) {
       if(confirm("Delete school?")) {
           registeredSchoolsList.splice(index, 1);
           await db.collection("portalData").doc("registeredSchools").set({ list: registeredSchoolsList });
+          if(window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
           loadSchoolTable();
       }
   }
