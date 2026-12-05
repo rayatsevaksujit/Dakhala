@@ -3066,19 +3066,34 @@ thead th.gr-vert-cell .gr-vert-text {
         const yearWords=year>=2000 ? 'Two Thousand'+(year%100?' '+words(year%100):'') : words(Math.floor(year/100))+' Hundred '+words(year%100);
         return words(day)+' '+months[month]+' '+yearWords;
     }
+    function cleanEnVal(v){
+        const s = String(v == null ? '' : v).trim();
+        return (!s || s === '-' || s === '--') ? '' : s;
+    }
     function setProfileFields(){
         const p=(typeof currentSchoolProfile!=='undefined'&&currentSchoolProfile)||{};
-        val('enLcInst',latinOnlyProfile(p.inst) || (p.inst || ''));
-        val('enLcSchool',latinOnlyProfile(p.school) || (p.school || ''));
-        val('enLcAddress',latinOnlyProfile(p.address) || (p.address || ''));
-        val('enLcPhone',englishDigits(p.phone||''));
-        val('enLcEmail',p.email||'');
-        const rec=latinOnlyProfile(p.recognition) || (p.recognition || '');
-        const udise=englishDigits(p.udise||'');
-        val('enLcRecognition',[rec,udise?'UDISE No.: '+udise:''].filter(Boolean).join(' | '));
-        val('enLcIndexes',[
-            p.sscIndex?'SSC Index No.: '+p.sscIndex:'',
-            p.hscIndex?'HSC Index No.: '+p.hscIndex:''
+        const setOptInput=(id, value)=>{
+            const el=byId(id); if(!el)return;
+            const v=cleanEnVal(value);
+            el.value=v;
+            el.style.display=v?'':'none';
+        };
+        setOptInput('enLcInst', latinOnlyProfile(p.inst) || (p.inst || ''));
+        val('enLcSchool', cleanEnVal(latinOnlyProfile(p.school) || (p.school || '')));
+        setOptInput('enLcAddress', latinOnlyProfile(p.address) || (p.address || ''));
+        const phoneVal=cleanEnVal(englishDigits(p.phone||''));
+        const emailVal=cleanEnVal(p.email||'');
+        setOptInput('enLcPhone', phoneVal);
+        setOptInput('enLcEmail', emailVal);
+        const phoneEl=byId('enLcPhone');
+        if(phoneEl && phoneEl.parentElement) phoneEl.parentElement.style.display=(phoneVal||emailVal)?'flex':'none';
+        const rec=cleanEnVal(latinOnlyProfile(p.recognition) || (p.recognition || ''));
+        const udise=cleanEnVal(englishDigits(p.udise||''));
+        setOptInput('enLcRecognition', [rec,udise?'UDISE No.: '+udise:''].filter(Boolean).join(' | '));
+        const ssc=cleanEnVal(p.sscIndex), hsc=cleanEnVal(p.hscIndex);
+        setOptInput('enLcIndexes', [
+            ssc?'SSC Index No.: '+ssc:'',
+            hsc?'HSC Index No.: '+hsc:''
         ].filter(Boolean).join(' | '));
         const logo=byId('enLcLogo');
         if(logo&&p.logo){logo.src=p.logo;logo.style.display='block';}
@@ -5840,27 +5855,46 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       await saveDakhalaNextNo(used+1);return used;
   }
 
+  function cleanSchoolFieldVal(v) {
+      const s = String(v == null ? '' : v).trim();
+      return (!s || s === '-' || s === '--') ? '' : s;
+  }
+
   function fillCertificateElement(root, foundRow, customReason, customRemark) {
       const profile = currentSchoolProfile || {};
-      const setSchoolText = (selector, value) => {
+      const setSchoolText = (selector, value, hideWhenEmpty) => {
           const el = root.querySelector(selector);
-          if(el) el.innerText = value;
+          if(!el) return;
+          el.innerText = value;
+          if(hideWhenEmpty) el.style.display = value ? '' : 'none';
       };
       // शाळेची माहिती logged-in शाळेच्या School Info मधूनच घ्या.
-      // माहिती रिकामी असल्यास दुसऱ्या शाळेचा default मजकूर दाखवू नका.
-      setSchoolText('#pInst', profile.inst || '');
-      setSchoolText('#pSchool', profile.school || '');
-      setSchoolText('#pAddress', profile.address ? 'पत्ता : ' + profile.address : '');
-      setSchoolText('#pContact', profile.phone ? 'फोन नंबर : ' + profile.phone : '');
-      setSchoolText('#pEmail', profile.email ? 'इ-मेल : ' + profile.email : '');
+      // माहिती रिकामी असल्यास किंवा '--' असल्यास दाखल्यावर दाखवू नका.
+      const inst = cleanSchoolFieldVal(profile.inst);
+      const school = cleanSchoolFieldVal(profile.school);
+      const addr = cleanSchoolFieldVal(profile.address);
+      const phone = cleanSchoolFieldVal(profile.phone);
+      const email = cleanSchoolFieldVal(profile.email);
+      const rec = cleanSchoolFieldVal(profile.recognition);
+      const udise = cleanSchoolFieldVal(profile.udise);
+      const ssc = cleanSchoolFieldVal(profile.sscIndex);
+      const hsc = cleanSchoolFieldVal(profile.hscIndex);
+
+      setSchoolText('#pInst', inst, true);
+      setSchoolText('#pSchool', school, false);
+      setSchoolText('#pAddress', addr ? 'पत्ता : ' + addr : '', true);
+      setSchoolText('#pContact', phone ? 'फोन नंबर : ' + phone : '', true);
+      setSchoolText('#pEmail', email ? 'इ-मेल : ' + email : '', true);
+      const contactRow = root.querySelector('.lc-contact-row');
+      if(contactRow) contactRow.style.display = (phone || email) ? 'flex' : 'none';
       const recognitionParts = [];
-      if(profile.recognition) recognitionParts.push('शाळा मान्यता क्रमांक: ' + profile.recognition);
-      if(profile.udise) recognitionParts.push('यु-डायस क्रमांक : ' + profile.udise);
-      setSchoolText('#pRecognition', recognitionParts.join(' | '));
+      if(rec) recognitionParts.push('शाळा मान्यता क्रमांक: ' + rec);
+      if(udise) recognitionParts.push('यु-डायस क्रमांक : ' + udise);
+      setSchoolText('#pRecognition', recognitionParts.join(' | '), true);
       const indexParts = [];
-      if(profile.sscIndex) indexParts.push('एस.एस.सी. इंडेक्स नंबर : ' + profile.sscIndex);
-      if(profile.hscIndex) indexParts.push('एच.एस.सी. इंडेक्स नंबर : ' + profile.hscIndex);
-      setSchoolText('#pIndexNums', indexParts.join(' | '));
+      if(ssc) indexParts.push('एस.एस.सी. इंडेक्स नंबर : ' + ssc);
+      if(hsc) indexParts.push('एच.एस.सी. इंडेक्स नंबर : ' + hsc);
+      setSchoolText('#pIndexNums', indexParts.join(' | '), true);
 
       let printLogo = root.querySelector('#printLogo');
       const logoForThisSchool = profile.logo || '';
@@ -6668,23 +6702,54 @@ async function deleteSchool(index) {
       const cleanedDepts = cloneDepartmentsList(_editingDepartments);
       _editingDepartments = cleanedDepts;
 
+      const cleanInput = id => String(document.getElementById(id)?.value || '').trim();
       currentSchoolProfile = {
           ...(currentSchoolProfile || {}),
-          inst: document.getElementById('instName').value,
-          school: document.getElementById('schoolName').value,
-          address: document.getElementById('schoolAddress').value,
-          phone: document.getElementById('schoolPhone').value,
-          email: document.getElementById('schoolEmail').value,
-          recognition: document.getElementById('schoolRecognition').value,
-          udise: document.getElementById('schoolUdise').value,
-          medium: document.getElementById('schoolMedium').value,
-          sscIndex: document.getElementById('sscIndex').value,
-          hscIndex: document.getElementById('hscIndex').value,
+          inst: cleanInput('instName'),
+          school: cleanInput('schoolName'),
+          address: cleanInput('schoolAddress'),
+          phone: cleanInput('schoolPhone'),
+          email: cleanInput('schoolEmail'),
+          recognition: cleanInput('schoolRecognition'),
+          udise: cleanInput('schoolUdise'),
+          medium: cleanInput('schoolMedium'),
+          sscIndex: cleanInput('sscIndex'),
+          hscIndex: cleanInput('hscIndex'),
           logo: schoolLogoBase64,
           departments: cleanedDepts
       };
       await db.collection("portalData").doc("profile_" + targetUser).set({ info: currentSchoolProfile, excel: JSON.stringify(excelData) }, { merge: true });
       if(window.syncLocalProfileCache) await window.syncLocalProfileCache(targetUser, true);
+
+      // Sync school name, institution name, UDISE & mobile to registeredSchools so Admin login sees the update immediately.
+      if(targetUser && targetUser !== 'admin') {
+          try {
+              if(!Array.isArray(registeredSchoolsList) || !registeredSchoolsList.length) {
+                  const sDoc = await db.collection("portalData").doc("registeredSchools").get();
+                  if(sDoc.exists) registeredSchoolsList = sDoc.data().list || [];
+              }
+              const sIdx = registeredSchoolsList.findIndex(s => s && s.username === targetUser);
+              if(sIdx >= 0) {
+                  if(currentSchoolProfile.school) registeredSchoolsList[sIdx].name = currentSchoolProfile.school;
+                  registeredSchoolsList[sIdx].inst = currentSchoolProfile.inst || '';
+                  if(currentSchoolProfile.udise) registeredSchoolsList[sIdx].udise = currentSchoolProfile.udise;
+                  if(currentSchoolProfile.phone) registeredSchoolsList[sIdx].mobile = currentSchoolProfile.phone;
+                  await db.collection("portalData").doc("registeredSchools").set({ list: registeredSchoolsList }, { merge: true });
+                  if(window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
+              }
+          } catch(err) { console.warn("registeredSchools sync warning:", err); }
+          if(currentSchoolProfile.school) {
+              sessionStorage.setItem('currentSchoolName', currentSchoolProfile.school);
+              if(role !== 'master') {
+                  const sub = document.getElementById('roleSubTitle');
+                  if(sub) sub.innerText = 'शाळा लॉगिन : ' + currentSchoolProfile.school;
+              }
+          }
+          if(role === 'master') {
+              if(typeof loadSchoolTable === 'function') loadSchoolTable();
+              if(typeof populateMasterWorkspaceSchoolSelect === 'function') populateMasterWorkspaceSchoolSelect();
+          }
+      }
       refreshEntryDepartmentAndClassOptions();
       alert("✅ सेटिंग यशस्वीरित्या Save झाल्या!");
   }
@@ -6694,16 +6759,18 @@ async function deleteSchool(index) {
           const el = document.getElementById(id);
           if(el) el.disabled = false;
       });
-      document.getElementById('instName').value = currentSchoolProfile.inst || "रयत शिक्षण संस्था, सातारा.";
-      document.getElementById('schoolName').value = currentSchoolProfile.school || "स्वामी रामानंद विद्यालय व ज्युनिअर कॉलेज, रामानंदनगर (बुर्ली)";
-      document.getElementById('schoolAddress').value = currentSchoolProfile.address || "रामानंदनगर (बुर्ली), तालुका : पलूस, जिल्हा : सांगली";
-      document.getElementById('schoolPhone').value = currentSchoolProfile.phone || "०२३४६-२२६१६१";
-      document.getElementById('schoolEmail').value = currentSchoolProfile.email || "ramanandnagar.srvsr@gmail.com";
-      document.getElementById('schoolRecognition').value = currentSchoolProfile.recognition || "S-४८ (B), Poone, 21 May 1949";
-      document.getElementById('schoolUdise').value = currentSchoolProfile.udise || "27350804005";
+      const schoolRec = (Array.isArray(registeredSchoolsList) ? registeredSchoolsList.find(s => s && s.username === user) : null) || null;
+      const isMasterProfile = !user || user === 'admin';
+      document.getElementById('instName').value = currentSchoolProfile.inst || (schoolRec && schoolRec.inst) || (isMasterProfile ? "रयत शिक्षण संस्था, सातारा." : "");
+      document.getElementById('schoolName').value = currentSchoolProfile.school || (schoolRec && schoolRec.name) || (isMasterProfile ? "स्वामी रामानंद विद्यालय व ज्युनिअर कॉलेज, रामानंदनगर (बुर्ली)" : "");
+      document.getElementById('schoolAddress').value = currentSchoolProfile.address || (isMasterProfile ? "रामानंदनगर (बुर्ली), तालुका : पलूस, जिल्हा : सांगली" : "");
+      document.getElementById('schoolPhone').value = currentSchoolProfile.phone || (schoolRec && schoolRec.mobile) || (isMasterProfile ? "०२३४६-२२६१६१" : "");
+      document.getElementById('schoolEmail').value = currentSchoolProfile.email || (isMasterProfile ? "ramanandnagar.srvsr@gmail.com" : "");
+      document.getElementById('schoolRecognition').value = currentSchoolProfile.recognition || (isMasterProfile ? "S-४८ (B), Poone, 21 May 1949" : "");
+      document.getElementById('schoolUdise').value = currentSchoolProfile.udise || (schoolRec && schoolRec.udise) || (isMasterProfile ? "27350804005" : "");
       document.getElementById('schoolMedium').value = currentSchoolProfile.medium || "मराठी";
-      document.getElementById('sscIndex').value = currentSchoolProfile.sscIndex || "--";
-      document.getElementById('hscIndex').value = currentSchoolProfile.hscIndex || "--";
+      document.getElementById('sscIndex').value = cleanSchoolFieldVal(currentSchoolProfile.sscIndex);
+      document.getElementById('hscIndex').value = cleanSchoolFieldVal(currentSchoolProfile.hscIndex);
       
       schoolLogoBase64 = currentSchoolProfile.logo || "";
       let prev = document.getElementById('logoPreview');
@@ -7173,19 +7240,20 @@ function validateDakhalaPrintFields(){
       const profile = currentSchoolProfile || {};
       const logo=profile.logo || '';
       const photoHtml=photo ? `<img class="bona-photo" src="${photo}" alt="">` : '';
-      const inst=escBona(profile.inst||'');
-      const school=escBona(profile.school||'');
-      const address=escBona(profile.address||'');
-      const phone=escBona(profile.phone||'');
-      const email=escBona(profile.email||'');
-      const recognition=escBona(profile.recognition||'');
-      const udise=escBona(profile.udise||'');
-      const sscIndex=escBona(profile.sscIndex||'');
-      const hscIndex=escBona(profile.hscIndex||'');
+      const inst=escBona(cleanSchoolFieldVal(profile.inst));
+      const school=escBona(cleanSchoolFieldVal(profile.school));
+      const address=escBona(cleanSchoolFieldVal(profile.address));
+      const phone=escBona(cleanSchoolFieldVal(profile.phone));
+      const email=escBona(cleanSchoolFieldVal(profile.email));
+      const recognition=escBona(cleanSchoolFieldVal(profile.recognition));
+      const udise=escBona(cleanSchoolFieldVal(profile.udise));
+      const sscIndex=escBona(cleanSchoolFieldVal(profile.sscIndex));
+      const hscIndex=escBona(cleanSchoolFieldVal(profile.hscIndex));
       const academic=escBona(document.getElementById('bonaAcademicYear').value||currentAcademicYearMarathi());
       const issueDate=escBona(getIssueDateMarathi());
       const admissionDate=escBona(toMarathiDigits(formatExcelDate(r[17] || '')) || '-');
       const serialNo=escBona(document.getElementById('bonaSerialNo')?.value || '');
+      const penNo=escBona(String(r[2] || '').trim() || '-');
       const gender=String(r[20]||'').trim().toLowerCase();
       const isFemale=['female','स्त्री','मुलगी','girl'].includes(gender);
       const studentWord=isFemale ? 'विद्यार्थिनी' : 'विद्यार्थी';
@@ -7198,13 +7266,14 @@ function validateDakhalaPrintFields(){
           ${logo ? `<img class="bona-logo" src="${logo}" alt="">` : ''}
           ${photoHtml}
           ${inst ? `<div class="bona-inst">${inst}</div>` : ''}
-          <h2 class="bona-school-name">${school}</h2>
-          <h3>${address}</h3>
+          ${school ? `<h2 class="bona-school-name">${school}</h2>` : ''}
+          ${address ? `<h3>${address}</h3>` : ''}
           <div class="bona-title">बोनाफाईड सर्टिफिकेट</div>
         </div>
         <div class="bona-body">
           <div class="bona-serial">
             <div class="bona-serial-date"><span class="bona-fixed">दिनांक :</span> <span class="bona-field">${issueDate}</span></div>
+            <div class="bona-serial-pen"><span class="bona-fixed">PEN नंबर :</span> <span class="bona-field">${penNo}</span></div>
             <div class="bona-serial-no"><span class="bona-fixed">अ.क्र. :</span> <span class="bona-field">${serialNo}</span></div>
           </div>
           <div class="bona-line bona-justify"><span class="bona-fixed">दाखला देण्यात येतो की,</span> <span class="bona-field">${escBona(r[4])}</span> <span class="bona-fixed">${isFemale ? "ही या शाळेची" : "हा या शाळेचा"} ${studentWord} आहे. ${isFemale ? "ती" : "तो"} सन</span> <span class="bona-field">${academic}</span> <span class="bona-fixed">या शैक्षणिक वर्षात इयत्ता</span> <span class="bona-field">${escBona(r[18])}</span> <span class="bona-fixed">मध्ये ${studyingWord}. शाळेच्या जनरल रजिस्टरमधील रजिस्टर नंबर</span> <span class="bona-field">${escBona(r[0])}</span> <span class="bona-fixed">नुसार ${genderPronoun} माहिती खालीलप्रमाणे आहे.</span></div>
@@ -7751,9 +7820,6 @@ function validateDakhalaPrintFields(){
     try{const role=getActiveRole(),user=(role==='master'&&window.adminEditingTarget)?window.adminEditingTarget:(getActiveUser()||'admin'),ref=db.collection('portalData').doc('profile_'+user);await ref.set({info:currentSchoolProfile||{},excel:JSON.stringify(excelData)},{merge:true});if(window.syncLocalProfileCache) await window.syncLocalProfileCache(user,true);fillTeacherClassSelect();filterTeacherStudents();filterGenTable();alert('✅ '+changes.length+' विद्यार्थ्यांच्या वर्गांची नावे एकसारखी करून Cloud वर सेव्ह केली.');}
     catch(e){changes.forEach(x=>excelData[x.i][18]=x.old);fillTeacherClassSelect();filterTeacherStudents();alert('❌ वर्गांची नावे सेव्ह करताना त्रुटी: '+e.message);}
   };
-  document.addEventListener('DOMContentLoaded',function(){
-    const sel=document.getElementById('teacherClassSelect');if(sel&&!document.getElementById('standardizeClassBtn')){const b=document.createElement('button');b.id='standardizeClassBtn';b.type='button';b.className='no-print';b.style.cssText='background:#8e44ad;margin:0 0 10px 0;';b.textContent='🧹 वर्गांची नावे एकसारखी / दुरुस्त करा';b.onclick=standardizeAllStudentClasses;sel.parentElement.parentElement.insertAdjacentElement('afterend',b);}
-  });
 })();
 </script>
 <script id="dakhala-local-cache-and-gen-print">
