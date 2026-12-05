@@ -3532,33 +3532,11 @@ table.gr-table tbody tr {
 
     <!-- Tab: Data Completeness Review -->
     <div id="tabDataCompleteness" class="tab-content">
-        <h3>🧹 अपूर्ण विद्यार्थी माहिती तपासणी</h3>
-        <p style="font-size:13px;color:#666;">विद्यार्थ्यांच्या नोंदी तपासून ज्या ठिकाणी माहिती रिकामी आहे ती येथे दिसेल. मोबाईल नंबर ऐच्छिक असल्याने तो रिकामा असणे ही त्रुटी मानली जाणार नाही. येथे माहिती फक्त तपासली जाते; मूळ नोंदी आपोआप बदलल्या जात नाहीत.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;">
-            <select id="incompleteDepartmentFilter" onchange="renderIncompleteStudents()" style="max-width:220px;">
-                <option value="all">सर्व विभाग</option>
-                <option value="__empty__">विभाग रिकामा</option>
-            </select>
-            <select id="incompleteFilter" onchange="renderIncompleteStudents()" style="max-width:260px;">
-                <option value="all">सर्व अपूर्ण नोंदी</option>
-                <option value="department">विभाग रिकामा</option>
-                <option value="gender">लिंग रिकामे</option>
-                <option value="dob">जन्मदिनांक रिकामा</option>
-                <option value="caste">जात रिकामी</option>
-                <option value="currentClass">चालू इयत्ता रिकामी</option>
-                <option value="admissionClass">प्रवेश इयत्ता रिकामी</option>
-                <option value="name">विद्यार्थ्याचे नाव रिकामे</option>
-                <option value="reg">जनरल रजिस्टर क्रमांक रिकामा</option>
-            </select>
-            <button type="button" onclick="renderIncompleteStudents()" style="width:auto;background:#1769aa;">🔄 पुन्हा तपासा</button>
-            <button type="button" onclick="saveGenTableToFirebase()" style="width:auto;background:#27ae60;">💾 बदल सेव्ह करा</button>
-        </div>
+        <h3>🧹 डेटा तपासणी व दुरुस्ती</h3>
+        <p style="font-size:13px;color:#666;">फक्त त्रुटी असलेल्या विद्यार्थ्यांची आणि फक्त त्रुटी असलेल्या माहितीची नोंद येथे दिसेल. दुरुस्ती येथेच करून सेव्ह केल्यास जनरल रजिस्टरमध्ये थेट अपडेट होईल.</p>
         <div id="incompleteSummary" style="padding:10px;background:#f4f7fb;border-radius:8px;margin-bottom:10px;">माहिती तपासत आहे...</div>
-        <div style="max-height:520px;overflow:auto;border:1px solid #d7dce2;background:white;border-radius:8px;">
-            <table class="data-table" style="margin-top:0;min-width:780px;">
-                <thead><tr><th>अ.क्र.</th><th>जनरल रजिस्टर नं.</th><th>विद्यार्थ्याचे नाव</th><th>विभाग</th><th>अपूर्ण माहिती</th><th>कृती</th></tr></thead>
-                <tbody id="incompleteStudentsBody"><tr><td colspan="6" style="text-align:center;padding:20px;">विद्यार्थी डेटा लोड झाल्यावर येथे यादी दिसेल.</td></tr></tbody>
-            </table>
+        <div id="incompleteStudentsBody" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="text-align:center;padding:20px;">विद्यार्थी डेटा लोड झाल्यावर येथे यादी दिसेल.</div>
         </div>
     </div>
 
@@ -5176,61 +5154,107 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       }
   }
 
-  // ===== Incomplete Student Data Review =====
+  // ===== Inline Incomplete Student Data Review & Direct Save =====
   window.renderIncompleteStudents=function(){
-      const body=document.getElementById('incompleteStudentsBody'),summary=document.getElementById('incompleteSummary'),filter=document.getElementById('incompleteFilter'),deptFilter=document.getElementById('incompleteDepartmentFilter');
+      const body=document.getElementById('incompleteStudentsBody'),summary=document.getElementById('incompleteSummary');
       if(!body||!summary)return;
-      if(deptFilter){
-          const prevDept=deptFilter.value||'all';
-          const depts=typeof getAllKnownDepartmentNames==='function'?getAllKnownDepartmentNames():[];
-          deptFilter.innerHTML='<option value="all">सर्व विभाग</option><option value="__empty__">विभाग रिकामा</option>'+depts.map(d=>'<option value="'+escBona(d)+'">'+escBona(d)+'</option>').join('');
-          if([...deptFilter.options].some(o=>o.value===prevDept)) deptFilter.value=prevDept;
+      if(!Array.isArray(excelData)||excelData.length<=1){
+          summary.textContent='विद्यार्थी डेटा उपलब्ध नाही.';
+          body.innerHTML='<div style="text-align:center;padding:18px;">विद्यार्थी नोंदी उपलब्ध नाहीत.</div>';
+          return;
       }
-      if(!Array.isArray(excelData)||excelData.length<=1){summary.textContent='विद्यार्थी डेटा उपलब्ध नाही. आधी योग्य शाळेचा डेटा लोड झाला आहे याची खात्री करा.';body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:18px;">विद्यार्थी नोंदी उपलब्ध नाहीत.</td></tr>';return;}
       upgradeStudentRows(excelData);
       const checks=[
-          {key:'reg',label:'जनरल रजिस्टर क्रमांक',index:0},
-          {key:'name',label:'विद्यार्थ्याचे नाव',index:4},
-          {key:'dob',label:'जन्मदिनांक',index:14},
-          {key:'caste',label:'जात',index:9},
-          {key:'gender',label:'लिंग',index:20},
-          {key:'admissionClass',label:'प्रवेश इयत्ता',index:18},
-          {key:'currentClass',label:'चालू इयत्ता',index:21},
-          {key:'department',label:'विभाग',index:24}
+          {key:'reg',label:'जनरल रजिस्टर क्रमांक',index:0,type:'text'},
+          {key:'name',label:'विद्यार्थ्याचे नाव',index:4,type:'text'},
+          {key:'dob',label:'जन्मदिनांक',index:14,type:'date'},
+          {key:'caste',label:'जात',index:9,type:'text'},
+          {key:'gender',label:'लिंग',index:20,type:'gender'},
+          {key:'admissionClass',label:'प्रवेश इयत्ता',index:18,type:'class'},
+          {key:'currentClass',label:'चालू इयत्ता',index:21,type:'class'},
+          {key:'department',label:'विभाग',index:24,type:'department'}
       ];
-      const missing=[];
+      const issues=[];
       for(let i=1;i<excelData.length;i++){
-          const row=excelData[i]||[],fields=checks.filter(c=>!String(row[c.index]??'').trim());
-          if(fields.length)missing.push({rowIndex:i,row,fields});
+          const row=excelData[i]||[];
+          const fields=checks.filter(c=>!String(row[c.index]??'').trim());
+          if(fields.length)issues.push({rowIndex:i,row,fields});
       }
-      const chosen=filter?filter.value:'all';
-      const chosenDept=deptFilter?deptFilter.value:'all';
-      let shown=chosen==='all'?missing:missing.filter(x=>x.fields.some(f=>f.key===chosen));
-      if(chosenDept==='__empty__'){
-          shown=shown.filter(x=>!String((x.row||[])[24]??'').trim());
-      } else if(chosenDept!=='all'){
-          shown=shown.filter(x=>String((x.row||[])[24]??'').trim()===chosenDept);
+      summary.innerHTML='<strong>एकूण त्रुटी असलेले विद्यार्थी:</strong> '+issues.length;
+      if(!issues.length){
+          body.innerHTML='<div style="text-align:center;padding:22px;color:#16803d;font-weight:700;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;">✅ सर्व विद्यार्थ्यांची तपासणी पूर्ण. कोणतीही त्रुटी शिल्लक नाही.</div>';
+          return;
       }
-      summary.innerHTML='<strong>एकूण विद्यार्थी:</strong> '+(excelData.length-1)+' &nbsp; | &nbsp; <strong>अपूर्ण नोंदी:</strong> '+missing.length+' &nbsp; | &nbsp; <strong>या फिल्टरमध्ये:</strong> '+shown.length;
-      if(!shown.length){body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:20px;color:#16803d;">✅ निवडीनुसार अपूर्ण नोंदी नाहीत.</td></tr>';return;}
       const knownDepts=typeof getAllKnownDepartmentNames==='function'?getAllKnownDepartmentNames():[];
-      body.innerHTML=shown.map((x,n)=>{
-          const reg=String(x.row[0]??'').trim(),name=String(x.row[4]??'').trim(),dept=String(x.row[24]??'').trim();
-          const deptOpts=(dept && !knownDepts.includes(dept)) ? [dept, ...knownDepts] : knownDepts;
-          const deptSelect='<select onchange="updateIncompleteDepartment('+x.rowIndex+', this.value)" style="min-width:130px;padding:4px 6px;"><option value="">-- विभाग निवडा --</option>'+deptOpts.map(d=>'<option value="'+escBona(d)+'"'+(d===dept?' selected':'')+'>'+escBona(d)+'</option>').join('')+'</select>';
-          return '<tr><td>'+(n+1)+'</td><td>'+escBona(reg||'—')+'</td><td>'+escBona(name||'—')+'</td><td>'+deptSelect+'</td><td style="color:#a33;">'+x.fields.map(f=>escBona(f.label)).join(', ')+'</td><td><button type="button" style="width:auto;padding:6px 10px;background:#1769aa;" onclick="editIncompleteStudent('+x.rowIndex+')">✏️ तपासा / दुरुस्त करा</button></td></tr>';
+      body.innerHTML=issues.map(x=>{
+          const rowIndex=x.rowIndex;
+          const name=String(x.row[4]??'').trim()||'नाव उपलब्ध नाही';
+          const reg=String(x.row[0]??'').trim();
+          const fieldsHtml=x.fields.map(f=>{
+              let control='';
+              if(f.type==='gender'){
+                  control='<select data-error-field="'+f.index+'" style="width:100%;"><option value="">-- लिंग निवडा --</option><option value="Male">पुरुष</option><option value="Female">स्त्री</option></select>';
+              }else if(f.type==='department'){
+                  control='<select data-error-field="'+f.index+'" style="width:100%;"><option value="">-- विभाग निवडा --</option>'+knownDepts.map(d=>'<option value="'+escBona(d)+'">'+escBona(d)+'</option>').join('')+'</select>';
+              }else{
+                  const placeholder=f.type==='date'?'DD-MM-YYYY':(f.type==='class'?'उदा. १ ली':'माहिती भरा');
+                  control='<input data-error-field="'+f.index+'" type="text" value="" placeholder="'+placeholder+'" style="width:100%;min-width:0;">';
+              }
+              return '<label style="display:block;margin:0 0 4px;font-weight:700;color:#a33;">'+escBona(f.label)+'</label>'+control;
+          }).join('<div style="height:9px;"></div>');
+          return '<section data-incomplete-row="'+rowIndex+'" style="border:1px solid #e2e8f0;border-left:4px solid #dc6b45;border-radius:10px;padding:12px;background:#fff;">'+
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">'+
+              '<strong style="font-size:15px;">'+escBona(name)+'</strong><span style="font-size:11px;color:#64748b;">'+(reg?'र.नं. '+escBona(reg):'रजिस्टर क्रमांक उपलब्ध नाही')+' · '+x.fields.length+' त्रुटी</span></div>'+
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">'+fieldsHtml+'</div>'+
+              '<button type="button" onclick="saveIncompleteStudent('+rowIndex+')" style="margin-top:12px;background:#16803d;width:auto;padding:8px 16px;">💾 दुरुस्ती सेव्ह करा</button>'+
+              '<span data-save-status="'+rowIndex+'" style="margin-left:8px;font-size:12px;color:#64748b;"></span></section>';
       }).join('');
   };
-  window.updateIncompleteDepartment=function(rowIndex, val){
-      upgradeStudentRows(excelData);
-      if(excelData[rowIndex]) excelData[rowIndex][24] = String(val||'').trim();
-  };
-  window.editIncompleteStudent=function(rowIndex){
-      const row=excelData[rowIndex]||[],reg=String(row[0]??'').trim();
-      openTab('tabGenRegister');
-      const search=document.getElementById('genSearchBox');
-      if(search){search.value=reg||String(row[4]??'').trim();filterGenTable();}
-      alert('जनरल रजिस्टरमध्ये विद्यार्थ्याची नोंद उघडली आहे. आवश्यक माहिती भरा आणि “सर्व बदल क्लाउडवर सेव्ह करा” दाबा.');
+
+  window.saveIncompleteStudent=async function(rowIndex){
+      const card=document.querySelector('[data-incomplete-row="'+rowIndex+'"]');
+      if(!card||!excelData[rowIndex])return;
+      const controls=[...card.querySelectorAll('[data-error-field]')];
+      const changes=[];
+      for(const el of controls){
+          const col=Number(el.getAttribute('data-error-field'));
+          let val=String(el.value||'').trim();
+          if(!val){alert('कृपया दाखवलेल्या सर्व त्रुटींची माहिती भरा.');el.focus();return;}
+          if(col===14){
+              val=normalizeStudentDate(val);
+              if(!/^\d{2}-\d{2}-\d{4}$/.test(val)||!isValidStudentDate(val)){
+                  alert('जन्मदिनांक DD-MM-YYYY या स्वरूपात वैध भरा.');el.focus();return;
+              }
+          }
+          if(col===18||col===21)val=canonicalClassName(val);
+          if(col===0&&hasDuplicateReg(val,rowIndex)){
+              alert('हा जनरल रजिस्टर क्रमांक दुसऱ्या विद्यार्थ्याला दिलेला आहे.');el.focus();return;
+          }
+          changes.push({col,val});
+      }
+      const status=card.querySelector('[data-save-status="'+rowIndex+'"]');
+      const button=card.querySelector('button');
+      if(button){button.disabled=true;button.textContent='सेव्ह होत आहे...';}
+      if(status)status.textContent='क्लाउडमध्ये सेव्ह होत आहे...';
+      const backup=excelData[rowIndex].slice();
+      changes.forEach(c=>excelData[rowIndex][c.col]=c.val);
+      const role=getActiveRole();
+      const user=(role==='master'&&window.adminEditingTarget)?window.adminEditingTarget:(getActiveUser()||'admin');
+      try{
+          const ref=db.collection('portalData').doc('profile_'+user);
+          await ref.set({info:currentSchoolProfile||{},excel:JSON.stringify(excelData)},{merge:true});
+          const snap=await ref.get(),data=snap.data()||{};
+          const saved=typeof data.excel==='string'?JSON.parse(data.excel):(data.excel||[]);
+          if(!snap.exists||!saved[rowIndex]||JSON.stringify(saved[rowIndex])!==JSON.stringify(excelData[rowIndex])){
+              throw new Error('सेव्ह केलेली नोंद पडताळता आली नाही.');
+          }
+          renderIncompleteStudents();
+      }catch(e){
+          excelData[rowIndex]=backup;
+          if(button){button.disabled=false;button.textContent='💾 दुरुस्ती सेव्ह करा';}
+          if(status)status.textContent='';
+          alert('❌ दुरुस्ती सेव्ह झाली नाही: '+(e.message||e));
+      }
   };
 
   // ===== Class ALL PASS Functions =====
