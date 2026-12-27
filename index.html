@@ -3353,7 +3353,16 @@ thead th.gr-vert-cell .gr-vert-text {
             <div id="dkCasteFeatureSavedStatus" aria-live="polite" style="margin-top:10px;padding:9px 11px;border-radius:8px;background:#fff;border:1px solid #dbe4ee;color:#334155;font-size:12px;font-weight:700;">शाळा निवडा.</div>
         </section>
         
-        <h4>नोंदणीकृत शाळांची यादी व नियंत्रण पॅनल</h4>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px;">
+            <h4 style="margin:0;">नोंदणीकृत शाळांची यादी व नियंत्रण पॅनल</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" onclick="loadAuthUsersMap(true)" style="background:#475569;color:#fff;padding:6px 12px;font-size:12px;font-weight:700;border:none;border-radius:7px;cursor:pointer;width:auto;">🔄 Login स्थिती रिफ्रेश</button>
+                <button type="button" onclick="createAllMissingSchoolLogins()" style="background:#0f766e;color:#fff;padding:6px 14px;font-size:12px;font-weight:700;border:none;border-radius:7px;cursor:pointer;width:auto;">🔐 सर्व बाकी शाळांचे Login तयार करा</button>
+            </div>
+        </div>
+        <div style="font-size:12px;color:#334155;background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:8px 11px;margin-bottom:8px;">
+            <strong>सोपी पद्धत:</strong> आता Firebase Console मध्ये जाण्याची गरज नाही! प्रत्येक शाळेसाठी पासवर्ड <strong>किमान 6 अक्षरांचा</strong> ठेवून <strong>🔐 Login तयार करा</strong> दाबा (किंवा वरील <strong>सर्व बाकी शाळांचे Login तयार करा</strong> बटण दाबा). Admin लॉगिन बाहेर पडत नाही.
+        </div>
         <table class="data-table">
             <thead>
                 <tr>
@@ -6190,6 +6199,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       let pass = document.getElementById('newSchoolPass').value.trim();
 
       if(!name || !user || !pass) { alert("Please fill required fields!"); return; }
+      if(pass.length < 6) { alert("⚠️ Firebase Login साठी पासवर्ड किमान 6 अक्षरांचा असावा!"); return; }
 
       registeredSchoolsList.push({name, udise, mobile, username: user, password: pass, casteReportEnabled: true});
       try {
@@ -6210,7 +6220,15 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
               },
               excel: []
           }, { merge: true });
-          alert("New school registered successfully!");
+          let authNote = '';
+          try {
+              const res = await ensureSchoolAuthAccount(user, pass, name);
+              if(res && res.status === 'created') authNote = '\n🔐 Firebase Login खातेही तयार झाले!';
+              else if(res && res.status === 'exists') authNote = '\nℹ️ हे Firebase Login खाते आधीच तयार होते.';
+          } catch(authErr) {
+              authNote = '\n⚠️ शाळा सेव्ह झाली, पण Firebase Login तयार करताना त्रुटी: ' + (authErr && authErr.message ? authErr.message : authErr);
+          }
+          alert("✅ New school registered successfully!" + authNote);
           loadSchoolTable();
           populateMasterWorkspaceSchoolSelect();
           populateCasteFeatureSchoolSelect();
@@ -6341,6 +6359,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       tbody.innerHTML = '';
       updateSchoolSummary();
       if(!dkAdminStatsLoaded) loadAdminStudentStats();
+      if(!dkAuthUsersLoaded && typeof loadAuthUsersMap === 'function') loadAuthUsersMap();
       const query = String(document.getElementById('dkSchoolSearch')?.value || '').trim().toLowerCase();
       const matched = registeredSchoolsList.map((school, originalIndex)=>({school, originalIndex})).filter(({school:s}) =>
           !query || [s.name,s.username,s.udise,s.mobile].some(v=>String(v||'').toLowerCase().includes(query))
@@ -6369,6 +6388,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
                       Password: <input type="password" id="editPass_${index}" value="${escCell(forceEnglishCredentialValue(s.password))}" inputmode="latin" autocomplete="off" oninput="forceEnglishCredential(this)" style="width:115px;display:inline-block;padding:2px 5px;margin-top:3px;">
                   </td>
                   <td style="white-space:nowrap;">
+                      <div style="margin-bottom:4px;">${!dkAuthUsersLoaded ? '<span style="font-size:11px;color:#64748b;">⏳ Login तपासत आहे...</span>' : (dkAuthUsersByUsername[String(s.username||'').trim()] ? '<span style="display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;">✅ Login तयार</span>' : '<button type="button" onclick="createSingleSchoolLogin(${index})" style="background:#0f766e;color:#fff;padding:4px 9px;font-size:11px;font-weight:700;border:none;border-radius:6px;cursor:pointer;width:auto;">🔐 Login तयार करा</button>')}</div>
                       <button onclick="updateSchoolCredentials(${index})" style="background:#2980b9;padding:5px 9px;font-size:11px;width:auto;margin-right:4px;">💾 सेव्ह करा</button>
                       <button onclick="deleteSchool(${index})" style="background:#c0392b;padding:5px 9px;font-size:11px;width:auto;">Delete</button>
                   </td>
@@ -6558,6 +6578,145 @@ async function deleteSchool(index) {
           if(window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
           loadSchoolTable();
       }
+  }
+
+  let dkAuthUsersByUsername = {};
+  let dkAuthUsersLoaded = false;
+  let dkAuthUsersLoading = false;
+
+  async function loadAuthUsersMap(forceRefresh) {
+      if (getActiveRole() !== 'master') return;
+      if (dkAuthUsersLoading) return;
+      if (dkAuthUsersLoaded && !forceRefresh) return;
+      dkAuthUsersLoading = true;
+      try {
+          const snap = await db.collection('users').get();
+          const map = {};
+          snap.forEach(doc => {
+              const d = doc.data() || {};
+              if (d.username) map[String(d.username).trim()] = { uid: doc.id, role: d.role || 'school', active: d.active === true, schoolName: d.schoolName || '' };
+          });
+          dkAuthUsersByUsername = map;
+          dkAuthUsersLoaded = true;
+      } catch (e) {
+          console.warn('loadAuthUsersMap warning:', e);
+      } finally {
+          dkAuthUsersLoading = false;
+          if (typeof loadSchoolTable === 'function') loadSchoolTable();
+      }
+  }
+
+  async function ensureSchoolAuthAccount(username, password, schoolName) {
+      if (getActiveRole() !== 'master') throw new Error('ही सुविधा फक्त Master Admin साठी आहे.');
+      const cleanUser = forceEnglishCredentialValue(String(username || '').trim());
+      const cleanPass = forceEnglishCredentialValue(String(password || ''));
+      const cleanName = String(schoolName || cleanUser).trim().slice(0, 200);
+      if (!cleanUser || cleanUser.indexOf('/') !== -1 || cleanUser === '.' || cleanUser === '..') {
+          throw new Error('Username अवैध आहे.');
+      }
+      if (cleanPass.length < 6) {
+          throw new Error('Firebase पासवर्ड किमान 6 अक्षरांचा असावा!');
+      }
+      const secName = 'dkAdminUserCreator_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const secApp = firebase.initializeApp(firebaseConfig, secName);
+      const secAuth = secApp.auth();
+      let uid = '';
+      try {
+          await secAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+          const cred = await secAuth.createUserWithEmailAndPassword(toAuthEmail(cleanUser), cleanPass);
+          uid = cred.user.uid;
+      } catch (err) {
+          if (err && err.code === 'auth/email-already-in-use') {
+              return { status: 'exists', username: cleanUser };
+          }
+          throw err;
+      } finally {
+          try { await secAuth.signOut(); } catch (_) {}
+          try { await secApp.delete(); } catch (_) {}
+      }
+      await db.collection('users').doc(uid).set({
+          active: true,
+          role: 'school',
+          schoolName: cleanName,
+          username: cleanUser
+      });
+      dkAuthUsersByUsername[cleanUser] = { uid: uid, role: 'school', active: true, schoolName: cleanName };
+      dkAuthUsersLoaded = true;
+      return { status: 'created', uid: uid, username: cleanUser };
+  }
+
+  async function createSingleSchoolLogin(index) {
+      const target = registeredSchoolsList[index];
+      if (!target) return;
+      const nameVal = (document.getElementById('editSchoolName_' + index)?.value || target.name || '').trim();
+      const udiseVal = (document.getElementById('editSchoolUdise_' + index)?.value || target.udise || '').trim();
+      let userVal = forceEnglishCredentialValue((document.getElementById('editUser_' + index)?.value || target.username || '').trim());
+      let passVal = forceEnglishCredentialValue((document.getElementById('editPass_' + index)?.value || target.password || '').trim());
+      if (!userVal) { alert('कृपया आधी Username भरा.'); return; }
+      if (udiseVal && udiseVal !== userVal) {
+          const ok = confirm('⚠️ सूचना: या शाळेचा UDISE (' + udiseVal + ') आणि Username (' + userVal + ') वेगळे आहेत!\n\nजुन्या Firestore/portalData मधील profile_<number> प्रमाणेच Username वापरा.\n\n' + userVal + ' साठीच Login तयार करायचे का?');
+          if (!ok) return;
+      }
+      if (passVal.length < 6) {
+          const entered = prompt('"' + (nameVal || userVal) + '" (' + userVal + ') साठी किमान 6 अक्षरांचा नवीन Password टाका:');
+          if (!entered) return;
+          passVal = forceEnglishCredentialValue(entered.trim());
+          if (passVal.length < 6) { alert('⚠️ पासवर्ड किमान 6 अक्षरांचा असावा!'); return; }
+          const passEl = document.getElementById('editPass_' + index);
+          if (passEl) passEl.value = passVal;
+      }
+      try {
+          const res = await ensureSchoolAuthAccount(userVal, passVal, nameVal || userVal);
+          if (res.status === 'created') {
+              target.username = userVal;
+              target.password = passVal;
+              if (nameVal) target.name = nameVal;
+              if (udiseVal) target.udise = udiseVal;
+              try {
+                  await db.collection('portalData').doc('registeredSchools').set({ list: registeredSchoolsList });
+                  if (window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
+              } catch (saveErr) { console.warn('registeredSchools sync warning:', saveErr); }
+              alert('✅ Login यशस्वीरित्या तयार झाले!\n\nशाळा: ' + (nameVal || userVal) + '\nUsername: ' + userVal + '\n(तुम्ही ठेवलेला Password वापरून शाळा लॉगिन करू शकते!)');
+          } else {
+              alert('ℹ️ ' + userVal + ' चे Login खाते Firebase Authentication मध्ये आधीच अस्तित्वात आहे.\nजर users मध्ये नोंद नसेल तर Firebase Console मधून UID जोडा.');
+          }
+          await loadAuthUsersMap(true);
+      } catch (e) {
+          alert('❌ Login तयार करताना त्रुटी: ' + (e && e.message ? e.message : e));
+      }
+  }
+
+  async function createAllMissingSchoolLogins() {
+      if (getActiveRole() !== 'master') { alert('ही सुविधा फक्त Master Admin साठी आहे.'); return; }
+      if (!dkAuthUsersLoaded) await loadAuthUsersMap(true);
+      const missing = registeredSchoolsList
+          .map((school, index) => ({ school, index }))
+          .filter(({ school }) => school && school.username && !dkAuthUsersByUsername[String(school.username).trim()]);
+      if (!missing.length) { alert('✅ सर्व नोंदणीकृत शाळांचे Login आधीच तयार आहे!'); return; }
+      if (!confirm('एकूण ' + missing.length + ' शाळांचे Login बाकी आहे.\n\nज्या शाळांचा पासवर्ड किमान 6 अक्षरांचा आहे आणि UDISE व Username सारखे आहेत, त्यांचे Login आत्ता तयार करायचे का?\n(वेगळा UDISE किंवा लहान पासवर्ड असलेल्या शाळा वगळल्या जातील.)')) return;
+      const created = [], already = [], skipped = [], failed = [];
+      for (const { school, index } of missing) {
+          const u = forceEnglishCredentialValue(String(document.getElementById('editUser_' + index)?.value || school.username || '').trim());
+          const p = forceEnglishCredentialValue(String(document.getElementById('editPass_' + index)?.value || school.password || '').trim());
+          const n = String(document.getElementById('editSchoolName_' + index)?.value || school.name || u).trim();
+          const ud = String(document.getElementById('editSchoolUdise_' + index)?.value || school.udise || '').trim();
+          if (ud && ud !== u) { skipped.push(u + ' (UDISE ≠ Username — स्वतंत्रपणे तपासा)'); continue; }
+          if (p.length < 6) { skipped.push(u + ' (पासवर्ड 6 अक्षरांपेक्षा लहान)'); continue; }
+          try {
+              const res = await ensureSchoolAuthAccount(u, p, n);
+              if (res.status === 'created') created.push(u);
+              else already.push(u);
+          } catch (e) {
+              failed.push(u + ': ' + (e && e.message ? e.message : e));
+          }
+      }
+      await loadAuthUsersMap(true);
+      const lines = ['प्रक्रिया पूर्ण झाली!'];
+      if (created.length) lines.push('✅ तयार झाली (' + created.length + '): ' + created.join(', '));
+      if (already.length) lines.push('ℹ️ आधीच होती (' + already.length + '): ' + already.join(', '));
+      if (skipped.length) lines.push('⏭️ वगळली (' + skipped.length + '):\n  - ' + skipped.join('\n  - '));
+      if (failed.length) lines.push('❌ त्रुटी (' + failed.length + '):\n  - ' + failed.join('\n  - '));
+      alert(lines.join('\n\n'));
   }
 
   const DEFAULT_SCHOOL_DEPARTMENTS = [
