@@ -6237,25 +6237,33 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       if(!name || !user || !pass) { alert("Please fill required fields!"); return; }
       if(pass.length < 6) { alert("⚠️ Firebase Login साठी पासवर्ड किमान 6 अक्षरांचा असावा!"); return; }
 
+      if (registeredSchoolsList.some(s => s && String(s.username||'').trim() === user)) {
+          alert("⚠️ या Username (" + user + ") ची शाळा आधीच यादीत आहे!");
+          return;
+      }
       registeredSchoolsList.push({name, udise, mobile, username: user, password: pass, casteReportEnabled: true});
       try {
           await db.collection("portalData").doc("registeredSchools").set({ list: registeredSchoolsList });
-          await db.collection("portalData").doc("profile_" + user).set({
-              info: {
-                  inst: "रयत शिक्षण संस्था, सातारा.",
-                  school: name,
-                  address: "रामानंदनगर (बुर्ली), तालुका : पलूस, जिल्हा : सांगली",
-                  phone: "०२३४६-२२६१६१",
-                  email: "ramanandnagar.srvsr@gmail.com",
-                  recognition: "S-४८ (B), Poone, 21 May 1949",
-                  udise: udise || "27350804005",
-                  medium: "मराठी",
-                  sscIndex: "--",
-                  hscIndex: "--",
-                  logo: ""
-              },
-              excel: []
-          }, { merge: true });
+          const pRefNew = db.collection("portalData").doc("profile_" + user);
+          const pSnapNew = await pRefNew.get();
+          if (!pSnapNew.exists) {
+              await pRefNew.set({
+                  info: {
+                      inst: "रयत शिक्षण संस्था, सातारा.",
+                      school: name,
+                      address: "",
+                      phone: mobile || "",
+                      email: "",
+                      recognition: "",
+                      udise: udise || user,
+                      medium: "मराठी",
+                      sscIndex: "--",
+                      hscIndex: "--",
+                      logo: ""
+                  },
+                  excel: []
+              });
+          }
           let authNote = '';
           try {
               const res = await ensureSchoolAuthAccount(user, pass, name);
