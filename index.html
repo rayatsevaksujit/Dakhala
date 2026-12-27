@@ -2713,6 +2713,10 @@ thead th.gr-vert-cell .gr-vert-text {
                 <option value="">शाळा निवडा</option>
             </select>
             <div id="dkMasterSchoolStatus" aria-live="polite" style="margin-top:8px;font-size:12px;color:#1e40af;font-weight:700;">शाळा निवडल्यानंतर तिचे सर्व पर्याय वापरता येतील.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                <button type="button" onclick="openTab('tabSchoolMgmt')" style="background:#1e3a8a;color:#fff;padding:7px 13px;font-size:12px;font-weight:700;border:none;border-radius:8px;cursor:pointer;width:auto;">⚙️ शाळा व्यवस्थापन / Login / Reset</button>
+                <button type="button" onclick="openTab('tabSchoolRegistration')" style="background:#0f766e;color:#fff;padding:7px 13px;font-size:12px;font-weight:700;border:none;border-radius:8px;cursor:pointer;width:auto;">➕ नवीन शाळा नोंदणी</button>
+            </div>
         </section>
         <section id="schoolMainHub" class="school-hub-wrap" aria-label="शाळा लॉगिन मुख्य प्रणाली">
             <div class="school-hub-head">
@@ -2726,7 +2730,7 @@ thead th.gr-vert-cell .gr-vert-text {
                     <span class="hub-ico">📜</span>
                     <span class="hub-ttl">दाखला प्रणाली</span>
                     <span class="hub-desc">शाळा सोडल्याचा दाखला, इंग्रजी LC, जनरल रजिस्टर, Bonafide, जातीनुसार अहवाल व पोषण आहार.</span>
-                    <span class="hub-btn">दाखला विभाग पहा ↓</span>
+                    <span class="hub-btn">दाखला प्रणाली उघडा →</span>
                 </button>
                 <button type="button" class="hub-card tds" onclick="openLinkedSchoolApp('tds')">
                     <span class="hub-ico">📊</span>
@@ -2742,6 +2746,11 @@ thead th.gr-vert-cell .gr-vert-text {
                 </button>
             </div>
         </section>
+        <div id="dakhalaModulePanel" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 12px;">
+            <button type="button" onclick="showSchoolMainHub()" style="background:#1e293b;color:#fff;padding:8px 15px;font-size:13px;font-weight:700;border:none;border-radius:9px;cursor:pointer;width:auto;">← मुख्य पोर्टलवर परत जा (3 कार्ड्स)</button>
+            <span style="font-size:12px;color:#475569;font-weight:700;">📜 दाखला प्रणाली — सर्व पर्याय</span>
+        </div>
         <div class="hub-sub-hdr" id="dakhalaModuleHeading">
             <h4>📜 दाखला प्रणाली — सर्व पर्याय</h4>
         </div>
@@ -2880,6 +2889,7 @@ thead th.gr-vert-cell .gr-vert-text {
                 </div>
             </div>
         </section>
+        </div><!-- /#dakhalaModulePanel -->
     </div>
 
     <div class="back-bar no-print" id="backBar">
@@ -4632,6 +4642,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
   }
 
   function handleLogout() {
+      window._dkInDakhalaPanel = false;
       try { if (typeof auth !== 'undefined' && auth) auth.signOut().catch(function(){}); } catch (e) {}
       sessionStorage.clear();
       document.getElementById('mainAppContainer').style.display = 'none';
@@ -6203,6 +6214,17 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       for(let c of contents) c.classList.remove('active');
       document.getElementById('homeDashboard').style.display = 'block';
       document.getElementById('backBar').style.display = 'none';
+      const hub = document.getElementById('schoolMainHub');
+      const panel = document.getElementById('dakhalaModulePanel');
+      if (hub && panel) {
+          if (window._dkInDakhalaPanel) {
+              hub.style.display = 'none';
+              panel.style.display = 'block';
+          } else {
+              panel.style.display = 'none';
+              hub.style.display = 'block';
+          }
+      }
   }
 
   async function registerNewSchool() {
@@ -8775,9 +8797,22 @@ function getHubTargetSchool() {
   if (!name) name = sessionStorage.getItem('currentSchoolName') || (typeof currentSchoolProfile !== 'undefined' && currentSchoolProfile.school) || user;
   return { username: user, name: String(name || user) };
 }
+window._dkInDakhalaPanel = false;
 function focusDakhalaModule() {
-  var el = document.getElementById('dakhalaModuleHeading');
-  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  var hub = document.getElementById('schoolMainHub');
+  var panel = document.getElementById('dakhalaModulePanel');
+  if (hub) hub.style.display = 'none';
+  if (panel) panel.style.display = 'block';
+  window._dkInDakhalaPanel = true;
+  if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showSchoolMainHub() {
+  var hub = document.getElementById('schoolMainHub');
+  var panel = document.getElementById('dakhalaModulePanel');
+  if (panel) panel.style.display = 'none';
+  if (hub) hub.style.display = 'block';
+  window._dkInDakhalaPanel = false;
+  if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function openLinkedSchoolApp(kind) {
   var info = getHubTargetSchool();
