@@ -4358,9 +4358,11 @@ thead th.gr-vert-cell .gr-vert-text {
       let targetUser = (role === 'master') ? 'admin' : username;
       try {
           if (!forceCloud && window.DakhalaLocalDB) {
-              const cachedSchools = await window.DakhalaLocalDB.getRegisteredSchools();
-              if (Array.isArray(cachedSchools) && cachedSchools.length) {
-                  registeredSchoolsList = cachedSchools;
+              if (role === 'master') {
+                  const cachedSchools = await window.DakhalaLocalDB.getRegisteredSchools();
+                  if (Array.isArray(cachedSchools) && cachedSchools.length) {
+                      registeredSchoolsList = cachedSchools;
+                  }
               }
               const cachedProfile = await window.DakhalaLocalDB.getProfile(targetUser);
               if (cachedProfile) {
@@ -4373,21 +4375,30 @@ thead th.gr-vert-cell .gr-vert-text {
                   if (typeof updateDkCacheStatusUI === 'function') {
                       updateDkCacheStatusUI('local', cachedProfile.syncedAt || cachedProfile.updatedAt || '', targetUser);
                   }
-                  if (!registeredSchoolsList.length && typeof db !== 'undefined' && db) {
-                      let schoolsDoc = await db.collection("portalData").doc("registeredSchools").get();
-                      if (schoolsDoc.exists) {
-                          registeredSchoolsList = schoolsDoc.data().list || [];
-                          await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
-                      }
+                  if (role === 'master' && !registeredSchoolsList.length && typeof db !== 'undefined' && db) {
+                      try {
+                          let schoolsDoc = await db.collection("portalData").doc("registeredSchools").get();
+                          if (schoolsDoc.exists) {
+                              registeredSchoolsList = schoolsDoc.data().list || [];
+                              await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
+                          }
+                      } catch (regErr) { console.warn('registeredSchools load skipped:', regErr); }
                   }
-                  return;
+                  // If local cache has 0 students for a school, fall through to Firestore once so real data always appears.
+                  if (role === 'master' || (Array.isArray(excelData) && excelData.length > 0)) {
+                      return;
+                  }
               }
           }
 
-          let schoolsDoc = await db.collection("portalData").doc("registeredSchools").get();
-          if(schoolsDoc.exists) {
-              registeredSchoolsList = schoolsDoc.data().list || [];
-              if (window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
+          if (role === 'master') {
+              try {
+                  let schoolsDoc = await db.collection("portalData").doc("registeredSchools").get();
+                  if(schoolsDoc.exists) {
+                      registeredSchoolsList = schoolsDoc.data().list || [];
+                      if (window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
+                  }
+              } catch (regErr) { console.warn('registeredSchools cloud read skipped:', regErr); }
           }
 
           let profileDoc = await db.collection("portalData").doc("profile_" + targetUser).get();
@@ -6921,7 +6932,7 @@ async function deleteSchool(index) {
       if(window.syncLocalProfileCache) await window.syncLocalProfileCache(targetUser, true);
 
       // Sync school name, institution name, UDISE & mobile to registeredSchools so Admin login sees the update immediately.
-      if(targetUser && targetUser !== 'admin') {
+      if(role === 'master' && targetUser && targetUser !== 'admin') {
           try {
               if(!Array.isArray(registeredSchoolsList) || !registeredSchoolsList.length) {
                   const sDoc = await db.collection("portalData").doc("registeredSchools").get();
