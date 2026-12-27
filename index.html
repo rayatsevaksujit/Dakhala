@@ -2690,7 +2690,10 @@ thead th.gr-vert-cell .gr-vert-text {
             </div>
         </div>
         <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" onclick="openChangePasswordModal()" style="background: #0f766e; color: white; padding: 6px 12px; font-size: 12px; font-weight: 700; border-radius: 4px; border: none; cursor: pointer; width: auto;">🔑 पासवर्ड बदला</button>
             <button onclick="handleLogout()" style="background: #c0392b; color: white; padding: 6px 12px; font-size: 12px; border-radius: 4px; border: none; cursor: pointer; width: auto;">🚪 Logout</button>
+        </div>
         </div>
     </div>
 
@@ -8726,6 +8729,154 @@ function openLinkedSchoolApp(kind) {
   var url = base + '?school=' + encodeURIComponent(info.username) + '&name=' + encodeURIComponent(info.name);
   window.location.href = url;
 }
+</script>
+
+<style>
+.dk-cp-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.62);display:none;align-items:center;justify-content:center;z-index:99999;padding:16px;}
+.dk-cp-backdrop.open{display:flex;}
+.dk-cp-card{width:100%;max-width:420px;background:#fff;color:#0f172a;border-radius:14px;box-shadow:0 20px 45px rgba(15,23,42,.35);padding:20px 22px;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;}
+.dk-cp-card h3{margin:0 0 6px;font-size:18px;color:#0f172a;}
+.dk-cp-card p.dk-cp-sub{margin:0 0 14px;font-size:12.5px;color:#475569;}
+.dk-cp-field{margin-bottom:11px;}
+.dk-cp-field label{display:block;font-size:12.5px;font-weight:700;color:#1e293b;margin-bottom:4px;}
+.dk-cp-input-row{display:flex;gap:6px;align-items:center;}
+.dk-cp-input-row input{flex:1;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;color:#0f172a;background:#f8fafc;width:100%;box-sizing:border-box;}
+.dk-cp-input-row input:focus{outline:2px solid #0f766e;background:#fff;border-color:#0f766e;}
+.dk-cp-eye{background:#e2e8f0;color:#1e293b;border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:14px;width:auto;min-width:40px;}
+.dk-cp-msg{display:none;margin:8px 0 10px;padding:8px 10px;border-radius:8px;font-size:12.5px;font-weight:700;}
+.dk-cp-msg.err{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}
+.dk-cp-msg.ok{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac;}
+.dk-cp-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;}
+.dk-cp-cancel{background:#e2e8f0;color:#1e293b;border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;width:auto;}
+.dk-cp-submit{background:#0f766e;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;width:auto;}
+.dk-cp-submit:disabled{opacity:.65;cursor:not-allowed;}
+</style>
+<div id="dkChangePassModal" class="dk-cp-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="dkChangePassTitle" onclick="if(event.target===this)closeChangePasswordModal()">
+  <div class="dk-cp-card">
+    <h3 id="dkChangePassTitle">🔑 पासवर्ड बदला</h3>
+    <p class="dk-cp-sub" id="dkChangePassUserInfo">तुमच्या खात्याचा नवीन पासवर्ड सेट करा (किमान 6 अक्षरे, English मध्ये).</p>
+    <div id="dkCpMsg" class="dk-cp-msg" aria-live="polite"></div>
+    <form id="dkChangePassForm" onsubmit="submitChangePassword(event)" autocomplete="off">
+      <div class="dk-cp-field">
+        <label for="dkCpOld">सध्याचा (जुना) पासवर्ड</label>
+        <div class="dk-cp-input-row">
+          <input type="password" id="dkCpOld" required autocomplete="current-password" inputmode="latin" placeholder="जुना पासवर्ड" oninput="if(typeof forceEnglishCredential==='function')forceEnglishCredential(this)">
+          <button type="button" class="dk-cp-eye" onclick="toggleChangePassVis('dkCpOld', this)" aria-label="Show or hide password">👁</button>
+        </div>
+      </div>
+      <div class="dk-cp-field">
+        <label for="dkCpNew">नवीन पासवर्ड (किमान 6 अक्षरे)</label>
+        <div class="dk-cp-input-row">
+          <input type="password" id="dkCpNew" required minlength="6" autocomplete="new-password" inputmode="latin" placeholder="नवीन पासवर्ड" oninput="if(typeof forceEnglishCredential==='function')forceEnglishCredential(this)">
+          <button type="button" class="dk-cp-eye" onclick="toggleChangePassVis('dkCpNew', this)" aria-label="Show or hide password">👁</button>
+        </div>
+      </div>
+      <div class="dk-cp-field">
+        <label for="dkCpConfirm">नवीन पासवर्ड पुन्हा टाका</label>
+        <div class="dk-cp-input-row">
+          <input type="password" id="dkCpConfirm" required minlength="6" autocomplete="new-password" inputmode="latin" placeholder="पुन्हा नवीन पासवर्ड" oninput="if(typeof forceEnglishCredential==='function')forceEnglishCredential(this)">
+          <button type="button" class="dk-cp-eye" onclick="toggleChangePassVis('dkCpConfirm', this)" aria-label="Show or hide password">👁</button>
+        </div>
+      </div>
+      <div class="dk-cp-actions">
+        <button type="button" class="dk-cp-cancel" onclick="closeChangePasswordModal()">रद्द करा</button>
+        <button type="submit" id="dkCpSubmitBtn" class="dk-cp-submit">💾 पासवर्ड बदला</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+function setChangePassMsg(text, kind) {
+  var el = document.getElementById('dkCpMsg');
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'dk-cp-msg' + (kind ? ' ' + kind : '');
+}
+function openChangePasswordModal() {
+  var user = (typeof auth !== 'undefined' && auth) ? auth.currentUser : null;
+  if (!user) {
+    alert('कृपया आधी लॉगिन करा.');
+    return;
+  }
+  var modal = document.getElementById('dkChangePassModal');
+  if (!modal) return;
+  var info = document.getElementById('dkChangePassUserInfo');
+  var uName = (typeof getActiveUser === 'function' ? getActiveUser() : '') || (user.email || '').split('@')[0];
+  if (info) info.textContent = 'खाते: ' + uName + ' — नवीन पासवर्ड किमान 6 अक्षरांचा (English मध्ये) ठेवा.';
+  ['dkCpOld', 'dkCpNew', 'dkCpConfirm'].forEach(function(id) {
+    var inp = document.getElementById(id);
+    if (inp) { inp.value = ''; inp.type = 'password'; }
+  });
+  setChangePassMsg('', '');
+  modal.classList.add('open');
+  var oldEl = document.getElementById('dkCpOld');
+  if (oldEl) setTimeout(function(){ oldEl.focus(); }, 60);
+}
+function closeChangePasswordModal() {
+  var modal = document.getElementById('dkChangePassModal');
+  if (modal) modal.classList.remove('open');
+}
+function toggleChangePassVis(id, btn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var show = el.type === 'password';
+  el.type = show ? 'text' : 'password';
+  if (btn) btn.textContent = show ? '🙈' : '👁';
+}
+async function submitChangePassword(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var user = (typeof auth !== 'undefined' && auth) ? auth.currentUser : null;
+  if (!user || !user.email) {
+    setChangePassMsg('❌ कृपया आधी पुन्हा लॉगिन करा.', 'err');
+    return;
+  }
+  var oldPass = (document.getElementById('dkCpOld')?.value || '');
+  var newPass = (document.getElementById('dkCpNew')?.value || '');
+  var confPass = (document.getElementById('dkCpConfirm')?.value || '');
+  if (typeof forceEnglishCredentialValue === 'function') {
+    oldPass = forceEnglishCredentialValue(oldPass);
+    newPass = forceEnglishCredentialValue(newPass);
+    confPass = forceEnglishCredentialValue(confPass);
+  }
+  if (!oldPass) { setChangePassMsg('⚠️ कृपया जुना पासवर्ड टाका.', 'err'); return; }
+  if (newPass.length < 6) { setChangePassMsg('⚠️ नवीन पासवर्ड किमान 6 अक्षरांचा असावा.', 'err'); return; }
+  if (newPass !== confPass) { setChangePassMsg('⚠️ दोन्ही नवीन पासवर्ड जुळत नाहीत.', 'err'); return; }
+  if (newPass === oldPass) { setChangePassMsg('⚠️ नवीन पासवर्ड जुन्यापेक्षा वेगळा ठेवा.', 'err'); return; }
+
+  var btn = document.getElementById('dkCpSubmitBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ बदलत आहे...'; }
+  setChangePassMsg('', '');
+  try {
+    var cred = firebase.auth.EmailAuthProvider.credential(user.email, oldPass);
+    await user.reauthenticateWithCredential(cred);
+    await user.updatePassword(newPass);
+    setChangePassMsg('✅ पासवर्ड यशस्वीरित्या बदलला आहे! नवीन पासवर्ड सुरक्षित लिहून ठेवा.', 'ok');
+    ['dkCpOld', 'dkCpNew', 'dkCpConfirm'].forEach(function(id) {
+      var inp = document.getElementById(id);
+      if (inp) inp.value = '';
+    });
+    setTimeout(function(){ closeChangePasswordModal(); }, 1800);
+  } catch (err) {
+    var code = (err && err.code) || '';
+    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') {
+      setChangePassMsg('❌ जुना पासवर्ड चुकीचा आहे.', 'err');
+    } else if (code === 'auth/weak-password') {
+      setChangePassMsg('⚠️ पासवर्ड खूप सोपा आहे; किमान 6 अक्षरे/अंक वापरा.', 'err');
+    } else if (code === 'auth/too-many-requests') {
+      setChangePassMsg('⚠️ खूप वेळा चुकीचे प्रयत्न झाले. काही मिनिटांनी पुन्हा प्रयत्न करा.', 'err');
+    } else {
+      setChangePassMsg('❌ त्रुटी: ' + ((err && err.message) || err), 'err');
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '💾 पासवर्ड बदला'; }
+  }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    var m = document.getElementById('dkChangePassModal');
+    if (m && m.classList.contains('open')) closeChangePasswordModal();
+  }
+});
 </script>
 </body>
 </html>
