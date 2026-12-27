@@ -4385,7 +4385,7 @@ thead th.gr-vert-cell .gr-vert-text {
                   if (typeof updateDkCacheStatusUI === 'function') {
                       updateDkCacheStatusUI('local', cachedProfile.syncedAt || cachedProfile.updatedAt || '', targetUser);
                   }
-                  if (role === 'master' && !registeredSchoolsList.length && typeof db !== 'undefined' && db) {
+                  if (role === 'master' && typeof db !== 'undefined' && db) {
                       try {
                           let schoolsDoc = await db.collection("portalData").doc("registeredSchools").get();
                           if (schoolsDoc.exists) {
@@ -6231,19 +6231,39 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       let name = document.getElementById('newSchoolName').value.trim();
       let udise = document.getElementById('newSchoolUdise').value.trim();
       let mobile = document.getElementById('newSchoolMobile').value.trim();
-      let user = document.getElementById('newSchoolUser').value.trim();
-      let pass = document.getElementById('newSchoolPass').value.trim();
+      let user = forceEnglishCredentialValue(document.getElementById('newSchoolUser').value.trim());
+      let pass = forceEnglishCredentialValue(document.getElementById('newSchoolPass').value.trim());
 
       if(!name || !user || !pass) { alert("Please fill required fields!"); return; }
       if(pass.length < 6) { alert("⚠️ Firebase Login साठी पासवर्ड किमान 6 अक्षरांचा असावा!"); return; }
 
-      if (registeredSchoolsList.some(s => s && String(s.username||'').trim() === user)) {
-          alert("⚠️ या Username (" + user + ") ची शाळा आधीच यादीत आहे!");
-          return;
-      }
-      registeredSchoolsList.push({name, udise, mobile, username: user, password: pass, casteReportEnabled: true});
       try {
-          await db.collection("portalData").doc("registeredSchools").set({ list: registeredSchoolsList });
+          // Always pull latest registeredSchools from Firestore first so a stale cache never drops another school!
+          let latestList = Array.isArray(registeredSchoolsList) ? registeredSchoolsList.slice() : [];
+          try {
+              const latestDoc = await db.collection("portalData").doc("registeredSchools").get();
+              if (latestDoc.exists && Array.isArray(latestDoc.data().list)) {
+                  latestList = latestDoc.data().list.slice();
+              }
+          } catch (readErr) {
+              console.warn('Could not pre-read registeredSchools:', readErr);
+          }
+
+          if (latestList.some(sc => sc && String(sc.username||'').trim() === user)) {
+              registeredSchoolsList = latestList;
+              if (window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
+              loadSchoolTable();
+              alert("⚠️ या Username (" + user + ") ची शाळा आधीच Firebase यादीत आहे!");
+              return;
+          }
+
+          const nextList = latestList.concat([{name, udise, mobile, username: user, password: pass, casteReportEnabled: true}]);
+          await db.collection("portalData").doc("registeredSchools").set({ list: nextList });
+          registeredSchoolsList = nextList;
+          if (window.DakhalaLocalDB) {
+              await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
+          }
+
           const pRefNew = db.collection("portalData").doc("profile_" + user);
           const pSnapNew = await pRefNew.get();
           if (!pSnapNew.exists) {
@@ -6272,7 +6292,10 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
           } catch(authErr) {
               authNote = '\n⚠️ शाळा सेव्ह झाली, पण Firebase Login तयार करताना त्रुटी: ' + (authErr && authErr.message ? authErr.message : authErr);
           }
-          alert("✅ New school registered successfully!" + authNote);
+          ['newSchoolName','newSchoolUdise','newSchoolMobile','newSchoolUser','newSchoolPass'].forEach(id => {
+              const el = document.getElementById(id); if (el) el.value = '';
+          });
+          alert("✅ शाळा Firebase आणि लोकल कॅशेमध्ये कायमची सेव्ह झाली!" + authNote);
           loadSchoolTable();
           populateMasterWorkspaceSchoolSelect();
           populateCasteFeatureSchoolSelect();
