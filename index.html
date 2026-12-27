@@ -2780,6 +2780,11 @@ thead th.gr-vert-cell .gr-vert-text {
                 <div class="tool-desc">जुना डेटा न पुसता नवीन विद्यार्थी Excel मधून जोडा व नमुना मिळवा.</div>
                 <a class="tool-link" style="color:#15803d;">Excel Upload करा &rarr;</a>
             </div>
+            <div class="tool-card" id="cardTeacherEntryLink" onclick="openTeacherEntryAdminTab()" style="background:#f0fdfa;border-color:#5eead4;">
+                <div class="tool-icon">📱</div>
+                <div class="tool-title">शिक्षक मोबाईल एन्ट्री लिंक</div>
+                <div class="tool-desc">2–3 शिक्षकांना स्वतंत्र सुरक्षित लॉगिन देऊन मोबाईलवरून विद्यार्थी माहिती भरून घ्या व 1 क्लिकने मंजूर करा.</div>
+            </div>
             <div class="tool-card" id="cardEntry" onclick="openTab('tabEntry')">
                 <div class="tool-icon">📝</div>
                 <div class="tool-title">विद्यार्थी डेटा एन्ट्री फॉर्म</div>
@@ -3306,6 +3311,43 @@ thead th.gr-vert-cell .gr-vert-text {
             <div style="font-size:12px;color:#666;margin:4px 0;">ही लिंक वर्गशिक्षकांना देता येईल. लिंक उघडल्यानंतर शाळेच्या लॉगिनने प्रवेश करून फोटो Upload करता येईल.</div>
             <input id="teacherPhotoShareLink" readonly onclick="this.select()">
             <button onclick="copyTeacherPhotoLink()" style="margin-top:6px;width:auto;">🔗 लिंक Copy करा</button>
+        </div>
+    </div>
+
+    <!-- Tab: Teacher Mobile Student Entry Link & Approval -->
+    <div id="tabTeacherEntry" class="tab-content">
+        <h3>📱 शिक्षक मोबाईल डेटा एन्ट्री लिंक व मंजुरी</h3>
+        <p style="font-size:13px;color:#475569;margin-bottom:12px;">2–3 शिक्षक एकाच वेळी मोबाईलवरून विद्यार्थी भरू शकतात. त्यांना <b>फक्त विद्यार्थी फॉर्म</b> दिसतो — TDS, पगार कपात, दाखले Print किंवा Delete अजिबात दिसत नाही!</p>
+
+        <div style="background:#f0fdfa;border:1px solid #5eead4;border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+            <div style="font-weight:700;color:#0f766e;margin-bottom:6px;">🔗 शिक्षकांना पाठवायची सुरक्षित लिंक</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <input id="teShareUrl" readonly value="https://rayatsevaksujit.github.io/Dakhala/student-entry.html" onclick="this.select()" style="flex:1;min-width:240px;padding:8px 10px;border:1px solid #99f6e4;border-radius:8px;background:#fff;font-size:13px;">
+                <button type="button" onclick="copyTeacherEntryUrl()" style="background:#0f766e;color:#fff;padding:8px 14px;border:none;border-radius:8px;font-weight:700;cursor:pointer;width:auto;">📋 लिंक कॉपी करा</button>
+                <button type="button" onclick="shareTeacherEntryWhatsapp()" style="background:#16a34a;color:#fff;padding:8px 14px;border:none;border-radius:8px;font-weight:700;cursor:pointer;width:auto;">WhatsApp शेअर</button>
+            </div>
+        </div>
+
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+            <h4 style="margin:0 0 8px;color:#1e3a8a;">👩‍🏫 नवीन शिक्षक (Data Entry) लॉगिन तयार करा</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;">
+                <label style="font-size:12px;font-weight:700;">Username (English):<br><input id="teNewUser" type="text" placeholder="उदा. t1_27350803204" oninput="if(typeof forceEnglishCredential==='function')forceEnglishCredential(this)" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;width:190px;margin-top:3px;"></label>
+                <label style="font-size:12px;font-weight:700;">Password (6+ अक्षरे):<br><input id="teNewPass" type="text" placeholder="किमान 6 अक्षरे" oninput="if(typeof forceEnglishCredential==='function')forceEnglishCredential(this)" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;width:170px;margin-top:3px;"></label>
+                <label style="font-size:12px;font-weight:700;">शिक्षकाचे नाव (ऐच्छिक):<br><input id="teNewName" type="text" placeholder="उदा. पाटील सर" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;width:170px;margin-top:3px;"></label>
+                <button type="button" onclick="createTeacherEntryAccount()" style="background:#1d4ed8;color:#fff;padding:8px 14px;border:none;border-radius:8px;font-weight:700;cursor:pointer;width:auto;">➕ लॉगिन तयार करा</button>
+            </div>
+            <div id="teAccountsList" style="margin-top:10px;font-size:13px;"></div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h4 style="margin:0;color:#0f172a;">📥 शिक्षकांकडून आलेल्या नोंदी (मंजुरीसाठी)</h4>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" onclick="loadTeacherEntryInbox()" style="background:#475569;color:#fff;padding:6px 12px;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;width:auto;">🔄 रिफ्रेश</button>
+                    <button type="button" onclick="importAllPendingTeacherEntries()" style="background:#15803d;color:#fff;padding:6px 14px;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;width:auto;">✅ सर्व बाकी मुख्य यादीत घ्या</button>
+                </div>
+            </div>
+            <div id="teInboxBox" style="overflow-x:auto;font-size:13px;"></div>
         </div>
     </div>
 
@@ -4604,7 +4646,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
 
   function setupDashboard(role, username) {
       const dashboardCards = [
-          'cardSchoolRegistration','cardSchoolMgmt','cardSchoolInfo','cardSafeExcelUpload','cardEntry','cardDakhala','cardEnglishLC','cardGenRegister',
+          'cardSchoolRegistration','cardSchoolMgmt','cardSchoolInfo','cardSafeExcelUpload','cardTeacherEntryLink','cardEntry','cardDakhala','cardEnglishLC','cardGenRegister',
           'cardBonafide','cardTeacherPhoto','cardDataCompleteness','cardPrintReport','cardIdCard','cardCasteReport','cardNutrition'
       ];
       const upcomingSection = document.querySelector('#homeDashboard .dk-upcoming-section');
@@ -9005,6 +9047,192 @@ document.addEventListener('keydown', function(e) {
     if (m && m.classList.contains('open')) closeChangePasswordModal();
   }
 });
+</script>
+
+<script>
+let _tePendingRows = [];
+function getTeacherEntrySchoolSlug() {
+  const role = (typeof getActiveRole === 'function') ? getActiveRole() : '';
+  const u = (role === 'master' && window.adminEditingTarget) ? window.adminEditingTarget : ((typeof getActiveUser === 'function') ? getActiveUser() : '');
+  return String(u || '').trim();
+}
+function openTeacherEntryAdminTab() {
+  const slug = getTeacherEntrySchoolSlug();
+  if (!slug || slug === 'admin') { alert('कृपया आधी वरून शाळा निवडा.'); return; }
+  const uEl = document.getElementById('teNewUser');
+  if (uEl && !uEl.value) uEl.placeholder = 'उदा. t1_' + slug;
+  openTab('tabTeacherEntry');
+  loadTeacherEntryAccounts();
+  loadTeacherEntryInbox();
+}
+function copyTeacherEntryUrl() {
+  const el = document.getElementById('teShareUrl');
+  if (!el) return;
+  el.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(el.value).then(() => alert('✅ लिंक कॉपी झाली! आता शिक्षकांना WhatsApp वर पाठवा.'));
+  } else {
+    document.execCommand('copy'); alert('✅ लिंक कॉपी झाली!');
+  }
+}
+function shareTeacherEntryWhatsapp() {
+  const slug = getTeacherEntrySchoolSlug();
+  const sName = sessionStorage.getItem('currentSchoolName') || (typeof currentSchoolProfile !== 'undefined' && currentSchoolProfile.school) || slug;
+  const msg = 'नमस्कार, ' + sName + ' — विद्यार्थी माहिती भरण्यासाठी सुरक्षित मोबाईल लिंक:\nhttps://rayatsevaksujit.github.io/Dakhala/student-entry.html\n\n(तुम्हाला दिलेल्या शिक्षक Username व Password ने लॉगिन करून माहिती भरा.)';
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+}
+async function loadTeacherEntryAccounts() {
+  const box = document.getElementById('teAccountsList');
+  if (!box) return;
+  const slug = getTeacherEntrySchoolSlug();
+  if (!slug) { box.innerHTML = ''; return; }
+  box.innerHTML = '⏳ लोड होत आहे...';
+  try {
+    // Query matches firestore.rules for both master and school role!
+    const snap = await db.collection('users').where('role', '==', 'entry').where('username', '==', slug).get();
+    const list = [];
+    snap.forEach(doc => list.push({ uid: doc.id, ...doc.data() }));
+    if (!list.length) {
+      box.innerHTML = '<div style="color:#64748b;font-size:12.5px;">अद्याप या शाळेसाठी कोणतेही शिक्षक (Data Entry) लॉगिन तयार नाही.</div>';
+      return;
+    }
+    const escT = v => String(v==null?'':v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    box.innerHTML = '<table class="data-table" style="margin-top:6px;"><thead><tr><th>शिक्षक नाव</th><th>स्थिती</th><th>कृती</th></tr></thead><tbody>'
+      + list.map(a => `<tr><td><b>${escT(a.schoolName||slug)}</b></td><td>${a.active?'<span style="color:#166534;font-weight:700;">✅ सक्रिय</span>':'<span style="color:#b91c1c;font-weight:700;">⛔ बंद</span>'}</td><td><button type="button" onclick="toggleTeacherEntryActive('${escT(a.uid)}',${a.active?'false':'true'})" style="background:${a.active?'#b45309':'#15803d'};color:#fff;padding:4px 10px;border:none;border-radius:6px;font-size:11.5px;cursor:pointer;width:auto;">${a.active?'बंद करा':'सुरू करा'}</button></td></tr>`).join('')
+      + '</tbody></table>';
+  } catch (e) {
+    box.innerHTML = '<div style="color:#b91c1c;">त्रुटी: ' + ((e && e.message) || e) + '</div>';
+  }
+}
+async function createTeacherEntryAccount() {
+  const slug = getTeacherEntrySchoolSlug();
+  if (!slug || slug === 'admin') { alert('कृपया आधी शाळा निवडा.'); return; }
+  const uRaw = (document.getElementById('teNewUser')?.value || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  const pRaw = (document.getElementById('teNewPass')?.value || '').trim();
+  const nRaw = (document.getElementById('teNewName')?.value || '').trim();
+  if (!uRaw) { alert('कृपया शिक्षक Username टाका (उदा. t1_' + slug + ').'); return; }
+  if (pRaw.length < 6) { alert('पासवर्ड किमान 6 अक्षरांचा असावा!'); return; }
+  const email = uRaw + '@schoolportal.local';
+  const secApp = firebase.initializeApp(firebaseConfig, 'teCreate_' + Date.now());
+  const secAuth = secApp.auth();
+  let uid = '';
+  try {
+    await secAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+    const cred = await secAuth.createUserWithEmailAndPassword(email, pRaw);
+    uid = cred.user.uid;
+  } catch (err) {
+    alert('❌ खाते तयार करताना त्रुटी: ' + ((err && err.message) || err));
+    return;
+  } finally {
+    try { await secAuth.signOut(); } catch (_) {}
+    try { await secApp.delete(); } catch (_) {}
+  }
+  try {
+    const sName = sessionStorage.getItem('currentSchoolName') || (typeof currentSchoolProfile !== 'undefined' && currentSchoolProfile.school) || slug;
+    const label = (nRaw ? (nRaw + ' — ') : '') + sName;
+    await db.collection('users').doc(uid).set({
+      active: true,
+      role: 'entry',
+      schoolName: label.slice(0, 200),
+      username: slug
+    });
+    document.getElementById('teNewUser').value = '';
+    document.getElementById('teNewPass').value = '';
+    document.getElementById('teNewName').value = '';
+    alert('✅ शिक्षक लॉगिन तयार झाले!\n\nलिंक: https://rayatsevaksujit.github.io/Dakhala/student-entry.html\nUsername: ' + uRaw + '\nPassword: (तुम्ही ठेवलेला पासवर्ड)');
+    loadTeacherEntryAccounts();
+  } catch (e) {
+    alert('❌ users नोंद करताना त्रुटी: ' + ((e && e.message) || e));
+  }
+}
+async function toggleTeacherEntryActive(uid, active) {
+  try {
+    const ref = db.collection('users').doc(uid);
+    const snap = await ref.get();
+    if (!snap.exists) return;
+    const d = snap.data();
+    await ref.set({ role: 'entry', username: d.username, schoolName: d.schoolName, active: !!active });
+    loadTeacherEntryAccounts();
+  } catch (e) { alert('त्रुटी: ' + ((e && e.message) || e)); }
+}
+async function loadTeacherEntryInbox() {
+  const box = document.getElementById('teInboxBox');
+  if (!box) return;
+  const slug = getTeacherEntrySchoolSlug();
+  if (!slug) { box.innerHTML = ''; return; }
+  box.innerHTML = '⏳ लोड होत आहे...';
+  try {
+    const snap = await db.collection('portalData').doc('studentEntries_' + slug).collection('entries').get();
+    const arr = [];
+    snap.forEach(doc => arr.push({ id: doc.id, ...doc.data() }));
+    arr.sort((a,b) => ((b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0) - (a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0)));
+    _tePendingRows = arr;
+    if (!arr.length) {
+      box.innerHTML = '<div style="color:#64748b;padding:8px 0;">अद्याप शिक्षकांनी कोणताही विद्यार्थी भरलेला नाही.</div>';
+      return;
+    }
+    const escT = v => String(v==null?'':v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    box.innerHTML = '<table class="data-table"><thead><tr><th>अ.क्र.</th><th>र.नं.</th><th>विद्यार्थ्याचे नाव</th><th>इयत्ता</th><th>जन्मदिनांक</th><th>शिक्षक</th><th>स्थिती</th><th>कृती</th></tr></thead><tbody>'
+      + arr.map((x,i) => {
+        const r = Array.isArray(x.row) ? x.row : [];
+        const pend = x.status === 'pending';
+        return `<tr><td>${i+1}</td><td>${escT(x.regNo)}</td><td style="text-align:left"><b>${escT(x.studentName)}</b></td><td>${escT(r[21]||'-')} ${escT(r[22]||'')}</td><td>${escT(r[14]||'-')}</td><td>${escT(x.submittedByName||'')}</td><td>${pend?'<span style="color:#b45309;font-weight:700;">⏳ बाकी</span>':'<span style="color:#166534;font-weight:700;">✅ मंजूर</span>'}</td><td style="white-space:nowrap;">${pend?`<button type="button" onclick="importSingleTeacherEntry('${escT(x.id)}')" style="background:#15803d;color:#fff;padding:4px 9px;border:none;border-radius:6px;font-size:11.5px;cursor:pointer;width:auto;margin-right:4px;">✅ घ्या</button>`:''}<button type="button" onclick="deleteTeacherEntry('${escT(x.id)}')" style="background:#dc2626;color:#fff;padding:4px 9px;border:none;border-radius:6px;font-size:11.5px;cursor:pointer;width:auto;">🗑</button></td></tr>`;
+      }).join('')
+      + '</tbody></table>';
+  } catch (e) {
+    box.innerHTML = '<div style="color:#b91c1c;">त्रुटी: ' + ((e && e.message) || e) + '</div>';
+  }
+}
+async function importTeacherEntriesList(items) {
+  const slug = getTeacherEntrySchoolSlug();
+  if (!slug || !items.length) return;
+  const pRef = db.collection('portalData').doc('profile_' + slug);
+  const pSnap = await pRef.get();
+  const pData = pSnap.exists ? (pSnap.data() || {}) : { info: { school: sessionStorage.getItem('currentSchoolName') || slug }, excel: [] };
+  let rows = typeof pData.excel === 'string' ? JSON.parse(pData.excel) : (Array.isArray(pData.excel) ? pData.excel.slice() : []);
+  if (typeof upgradeStudentRows === 'function') rows = upgradeStudentRows(rows);
+  const headers = typeof getExpectedExcelHeaders === 'function' ? getExpectedExcelHeaders() : [];
+  if (!rows.length && headers.length) rows.push(headers.slice());
+  let added = 0, skipped = 0;
+  const entryCol = db.collection('portalData').doc('studentEntries_' + slug).collection('entries');
+  for (const it of items) {
+    const reg = String(it.regNo || '').trim();
+    const dup = rows.slice(1).some(r => Array.isArray(r) && String(r[0] || '').trim() === reg);
+    if (dup) { skipped++; continue; }
+    rows.push(Array.isArray(it.row) ? it.row.slice(0, 25) : []);
+    await entryCol.doc(it.id).update({ status: 'imported', updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    added++;
+  }
+  if (added > 0) {
+    const payload = { info: pData.info || { school: slug }, excel: JSON.stringify(rows) };
+    if (pData.registerMeta) payload.registerMeta = pData.registerMeta;
+    await pRef.set(payload, { merge: true });
+    if (getActiveUser() === slug || window.adminEditingTarget === slug) {
+      excelData = rows;
+      if (window.DakhalaLocalDB) await window.DakhalaLocalDB.saveProfile(slug, { info: payload.info, excel: rows, registerMeta: pData.registerMeta || {}, syncedAt: new Date().toISOString() });
+    }
+  }
+  alert('✅ मुख्य यादीत जोडले: ' + added + (skipped ? '\n⏭️ आधीच असलेले (र.नं. डुप्लिकेट): ' + skipped : ''));
+  loadTeacherEntryInbox();
+}
+function importSingleTeacherEntry(id) {
+  const it = _tePendingRows.find(x => x.id === id && x.status === 'pending');
+  if (it) importTeacherEntriesList([it]);
+}
+function importAllPendingTeacherEntries() {
+  const pend = _tePendingRows.filter(x => x.status === 'pending');
+  if (!pend.length) { alert('मंजुरीसाठी कोणतीही नवीन नोंद बाकी नाही.'); return; }
+  if (!confirm('एकूण ' + pend.length + ' बाकी विद्यार्थ्यांच्या नोंदी मुख्य यादीत घ्यायच्या का?')) return;
+  importTeacherEntriesList(pend);
+}
+async function deleteTeacherEntry(id) {
+  const slug = getTeacherEntrySchoolSlug();
+  if (!slug || !confirm('ही नोंद काढून टाकायची का?')) return;
+  try {
+    await db.collection('portalData').doc('studentEntries_' + slug).collection('entries').doc(id).delete();
+    loadTeacherEntryInbox();
+  } catch (e) { alert('त्रुटी: ' + ((e && e.message) || e)); }
+}
 </script>
 </body>
 </html>
