@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d7a">
+<title>विद्यार्थी डेटा एन्ट्री — शिक्षक मोबाईल फॉर्म</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<style>
+  :root{--bg:#f1f5f9;--card:#fff;--pri:#0f3d7a;--acc:#0f766e;--ok:#15803d;--warn:#b45309;--err:#b91c1c;--bd:#cbd5e1;--tx:#0f172a;--mut:#475569;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Devanagari",system-ui,-apple-system,sans-serif;font-size:15px;padding-bottom:84px;}
+  .top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#0b2e5e,#0f3d7a 60%,#0f766e);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 3px 12px rgba(15,23,42,.2);}
+  .top h1{margin:0;font-size:15.5px;line-height:1.25;}
+  .top .sub{font-size:11.5px;opacity:.9;margin-top:2px;}
+  .top-btns{display:flex;gap:6px;flex-shrink:0;}
+  .tbtn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;}
+  .wrap{max-width:720px;margin:0 auto;padding:12px;}
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(160deg,#0b2e5e,#1e3a8a 55%,#0f766e);}
+  .login-card{width:100%;max-width:400px;background:#fff;border-radius:16px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+  .login-card h2{margin:6px 0 4px;font-size:20px;text-align:center;color:var(--pri);}
+  .login-card p{margin:0 0 16px;text-align:center;font-size:13px;color:var(--mut);}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+  .tab{padding:11px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--tx);font-weight:700;font-size:14px;cursor:pointer;}
+  .tab.act{background:var(--pri);color:#fff;border-color:var(--pri);}
+  .card{background:var(--card);border:1px solid #e2e8f0;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(15,23,42,.04);margin-bottom:12px;}
+  .sec-t{font-size:13px;font-weight:700;color:var(--pri);border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin:4px 0 10px;}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px;}
+  @media(min-width:560px){.grid.g2{grid-template-columns:1fr 1fr;}}
+  .fld label{display:block;font-size:12.5px;font-weight:700;color:#1e293b;margin-bottom:4px;}
+  .fld label .req{color:var(--err);}
+  .fld input,.fld select{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;color:var(--tx);background:#f8fafc;font-family:inherit;}
+  .fld input:focus,.fld select:focus{outline:none;border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.15);}
+  .en{font-family:system-ui,-apple-system,Arial,sans-serif;}
+  .msg{display:none;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:700;margin-bottom:10px;}
+  .msg.ok{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac;}
+  .msg.err{display:block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}
+  .msg.warn{display:block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;}
+  .btn{width:100%;min-height:46px;border:none;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .btn-pri{background:var(--acc);color:#fff;}
+  .btn-blue{background:var(--pri);color:#fff;}
+  .btn-sec{background:#e2e8f0;color:#1e293b;}
+  .btn:disabled{opacity:.6;cursor:not-allowed;}
+  .sticky-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--bd);padding:10px 12px;display:flex;gap:8px;justify-content:center;z-index:25;}
+  .sticky-inner{width:100%;max-width:720px;display:grid;grid-template-columns:1fr 2fr;gap:8px;}
+  .entry-item{border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff;}
+  .entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  .entry-name{font-weight:700;font-size:15px;color:#0f172a;}
+  .entry-meta{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.45;}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;}
+  .pill.pending{background:#fef3c7;color:#92400e;}
+  .pill.imported{background:#dcfce7;color:#166534;}
+  .entry-actions{display:flex;gap:8px;margin-top:8px;}
+  .entry-actions button{min-height:36px;padding:6px 12px;border-radius:8px;border:none;font-weight:700;font-size:12.5px;cursor:pointer;}
+  .search-box{width:100%;min-height:42px;padding:8px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;margin-bottom:10px;background:#fff;}
+  .hint{font-size:11.5px;color:var(--mut);margin-top:3px;}
+  .date-row{display:flex;gap:6px;align-items:center;}
+  .date-row input[type="date"]{width:48px;min-width:48px;padding:6px;flex-shrink:0;}
+  .hide{display:none!important;}
+  .toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:99;display:none;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+  .toast.show{display:block;}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- LOGIN SCREEN -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div style="text-align:center;font-size:40px;">📝</div>
+    <h2>विद्यार्थी डेटा एन्ट्री</h2>
+    <p>शिक्षक सुरक्षित मोबाईल फॉर्म<br>लॉगिन केल्याशिवाय हा फॉर्म उघडत नाही.</p>
+    <div id="loginMsg" class="msg" aria-live="polite"></div>
+    <form onsubmit="doLogin(event)" autocomplete="off">
+      <div class="fld" style="margin-bottom:10px;">
+        <label for="lUser">Username (शाळेकडून मिळालेले)</label>
+        <input id="lUser" class="en" type="text" required placeholder="उदा. t1_27350803204" inputmode="latin" autocapitalize="none">
+      </div>
+      <div class="fld" style="margin-bottom:14px;">
+        <label for="lPass">Password</label>
+        <div style="display:flex;gap:6px;">
+          <input id="lPass" class="en" type="password" required placeholder="पासवर्ड" inputmode="latin">
+          <button type="button" class="tbtn" style="background:#e2e8f0;color:#0f172a;border:none;" onclick="togPwd('lPass',this)">👁</button>
+        </div>
+      </div>
+      <button id="loginBtn" type="submit" class="btn btn-blue">🔐 सुरक्षित लॉगिन करा</button>
+    </form>
+    <p style="margin-top:14px;font-size:11.5px;color:#64748b;">हा फॉर्म फक्त विद्यार्थी माहिती भरण्यासाठी आहे. येथे TDS, पगार कपात किंवा इतर गोपनीय माहिती दिसत नाही.</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appView" class="hide">
+  <header class="top">
+    <div>
+      <h1 id="hdrSchool">विद्यार्थी डेटा एन्ट्री</h1>
+      <div class="sub" id="hdrUser">शिक्षक लॉगिन</div>
+    </div>
+    <div class="top-btns">
+      <button type="button" class="tbtn" onclick="openPwdModal()" aria-label="पासवर्ड बदला">🔑</button>
+      <button type="button" class="tbtn" onclick="doLogout()">बाहेर पडा</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs">
+      <button type="button" id="tabBtnForm" class="tab act" onclick="switchTab('form')">➕ नवीन नोंदणी</button>
+      <button type="button" id="tabBtnList" class="tab" onclick="switchTab('list')">📋 मी भरलेले (<span id="listCount">0</span>)</button>
+    </div>
+
+    <div id="formMsg" class="msg" aria-live="polite"></div>
+
+    <!-- TAB 1: FORM -->
+    <div id="tabForm">
+      <form id="entryForm" onsubmit="saveStudent(event)" autocomplete="off">
+        <div id="editBanner" class="msg warn" style="display:none;">
+          ✏️ तुम्ही सध्या जुनी नोंद दुरुस्त (Edit) करत आहात.
+          <button type="button" onclick="cancelEdit()" style="margin-left:8px;padding:3px 9px;border-radius:6px;border:none;background:#92400e;color:#fff;font-weight:700;cursor:pointer;">रद्द करा</button>
+        </div>
+
+        <div class="card">
+          <div class="sec-t">१. मूलभूत ओळख</div>
+          <div class="grid g2">
+            <div class="fld">
+              <label>रजिस्टर नंबर <span class="req">*</span></label>
+              <input id="fReg" class="en" type="text" required placeholder="उदा. 12718" onblur="checkDupReg()">
+            </div>
+            <div class="fld">
+              <label>लिंग <span class="req">*</span></label>
+              <select id="fGender" required>
+                <option value="">-- निवडा --</option>
+                <option value="Male">मुलगा (Male)</option>
+                <option value="Female">मुलगी (Female)</option>
+              </select>
+            </div>
+            <div class="fld" style="grid-column:1/-1;">
+              <label>विद्यार्थ्याचे पूर्ण नाव <span class="req">*</span></label>
+              <input id="fName" type="text" required placeholder="उदा. आवटी शुभम परशुराम">
+            </div>
+            <div class="fld">
+              <label>आईचे नाव</label>
+              <input id="fMother" type="text" placeholder="उदा. भाग्यश्री">
+            </div>
+            <div class="fld">
+              <label>मोबाईल नंबर (ऐच्छिक)</label>
+              <input id="fMobile" class="en" type="tel" maxlength="10" inputmode="numeric" placeholder="10 अंकी मोबाईल">
+            </div>
+            <div class="fld">
+              <label>PEN आयडी (Student ID)</label>
+              <input id="fPen" class="en" type="text" placeholder="PEN ID">
+            </div>
+            <div class="fld">
+              <label>आधार क्रमांक</label>
+              <input id="fAadhaar" class="en" type="tel" maxlength="12" inputmode="numeric" placeholder="12 अंकी आधार">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-t">२. इयत्ता व प्रवेश माहिती</div>
+          <div class="grid g2">
+            <div class="fld">
+              <label>विभाग</label>
+              <select id="fDept">
+                <option value="प्राथमिक">प्राथमिक</option>
+                <option value="माध्यमिक" selected>माध्यमिक</option>
+                <option value="उच्च माध्यमिक">उच्च माध्यमिक</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label>माध्यम</label>
+              <input id="fMed" type="text" value="मराठी">
+            </div>
+            <div class="fld">
+              <label>चालू इयत्ता</label>
+              <input id="fCurClass" type="text" placeholder="उदा. 8 वी">
+            </div>
+            <div class="fld">
+              <label>चालू तुकडी</label>
+              <input id="fDiv" type="text" placeholder="उदा. अ / ब">
+            </div>
+            <div class="fld">
+              <label>प्रवेश दिनांक (DD-MM-YYYY)</label>
+              <div class="date-row">
+                <input id="fAdm" class="en" type="text" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="fmtDateTyping(this)">
+                <input type="date" aria-label="Pick admission date" onchange="pickDateToText(this,'fAdm')">
+              </div>
+            </div>
+            <div class="fld">
+              <label>प्रवेश इयत्ता</label>
+              <input id="fAdmClass" type="text" placeholder="उदा. 5 वी">
+            </div>
+            <div class="fld" style="grid-column:1/-1;">
+              <label>यापूर्वीची शाळा</label>
+              <input id="fPrevSchool" type="text" placeholder="शाळेचे नाव (असल्यास)">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-t">३. जन्म व इतर तपशील</div>
+          <div class="grid g2">
+            <div class="fld">
+              <label>जन्मदिनांक (DD-MM-YYYY)</label>
+              <div class="date-row">
+                <input id="fDob" class="en" type="text" placeholder="DD-MM-YYYY" maxlength="10" inputmode="numeric" oninput="fmtDateTyping(this)">
+                <input type="date" aria-label="Pick birth date" onchange="pickDateToText(this,'fDob')">
+              </div>
+            </div>
+            <div class="fld">
+              <label>जन्मस्थळ (गाव, ता., जि.)</label>
+              <input id="fBirthPlace" type="text" placeholder="उदा. सावळज, ता. तासगाव, जि. सांगली">
+            </div>
+            <div class="fld" style="grid-column:1/-1;">
+              <label>जन्मदिनांक (अक्षरी — ऐच्छिक)</label>
+              <input id="fDobWords" type="text" placeholder="रिकामे ठेवल्यास दाखला काढताना आपोआप तयार होते">
+            </div>
+            <div class="fld">
+              <label>धर्म</label>
+              <input id="fRel" type="text" value="हिंदू">
+            </div>
+            <div class="fld">
+              <label>जात</label>
+              <input id="fCaste" type="text" placeholder="उदा. मराठा / लिंगायत">
+            </div>
+            <div class="fld">
+              <label>पोटजात</label>
+              <input id="fSubCaste" type="text" placeholder="असल्यास">
+            </div>
+            <div class="fld">
+              <label>राष्ट्रीयत्व</label>
+              <input id="fNat" type="text" value="भारतीय">
+            </div>
+            <div class="fld">
+              <label>मातृभाषा</label>
+              <input id="fLang" type="text" value="मराठी">
+            </div>
+            <div class="fld">
+              <label>राज्य</label>
+              <input id="fState" type="text" value="महाराष्ट्र">
+            </div>
+            <div class="fld">
+              <label>देश</label>
+              <input id="fCountry" type="text" value="भारत">
+            </div>
+          </div>
+          <div class="hint" style="margin-top:8px;">सेव्ह केल्यावर वर्ग, तुकडी, विभाग, माध्यम, धर्म, राज्य व देश कायम राहतील — म्हणजे एका वर्गातील सर्व मुले भरा-भर नोंदवता येतील!</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- TAB 2: LIST -->
+    <div id="tabList" class="hide">
+      <input id="listSearch" class="search-box" type="search" placeholder="नाव किंवा रजिस्टर नंबर शोधा..." oninput="renderList()">
+      <div id="listBox"></div>
+    </div>
+  </main>
+
+  <div id="stickyBar" class="sticky-bar">
+    <div class="sticky-inner">
+      <button type="button" class="btn btn-sec" onclick="clearForm(true)">साफ करा</button>
+      <button type="button" id="saveBtn" class="btn btn-pri" onclick="document.getElementById('entryForm').requestSubmit()">💾 सेव्ह करा</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<div id="pwdModal" class="hide" style="position:fixed;inset:0;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:90;" onclick="if(event.target===this)closePwdModal()">
+  <div class="login-card" style="max-width:380px;">
+    <h2 style="font-size:18px;">🔑 पासवर्ड बदला</h2>
+    <div id="pwdMsg" class="msg" style="margin-top:10px;"></div>
+    <form onsubmit="changeOwnPwd(event)" autocomplete="off">
+      <div class="fld" style="margin-bottom:8px;"><label>जुना पासवर्ड</label><input id="pOld" class="en" type="password" required></div>
+      <div class="fld" style="margin-bottom:8px;"><label>नवीन पासवर्ड (किमान 6 अक्षरे)</label><input id="pNew" class="en" type="password" required minlength="6"></div>
+      <div class="fld" style="margin-bottom:12px;"><label>पुन्हा नवीन पासवर्ड</label><input id="pConf" class="en" type="password" required minlength="6"></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-sec" onclick="closePwdModal()">रद्द करा</button>
+        <button type="submit" id="pBtn" class="btn btn-pri">बदला</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCN27OjqcwG3Jiv2AnGev2Sq3O5c6ifKGw",
+    authDomain: "schoolportal-da564.firebaseapp.com",
+    projectId: "schoolportal-da564",
+    storageBucket: "schoolportal-da564.firebasestorage.app",
+    messagingSenderId: "133664185292",
+    appId: "1:133664185292:web:9b8a0296ec45ba50c0db69",
+    measurementId: "G-EN95HD2G5P"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+
+  const AUTH_DOMAIN = 'schoolportal.local';
+  let CUR_USER = null;
+  let CUR_PROFILE = null;
+  let SCHOOL_SLUG = '';
+  let MY_ENTRIES = [];
+  let EDIT_ID = '';
+  let UNSUB = null;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function toEmail(raw) {
+    const s = String(raw||'').trim().toLowerCase();
+    return s.includes('@') ? s : s.replace(/[^a-z0-9._-]/g,'') + '@' + AUTH_DOMAIN;
+  }
+  function toast(txt) {
+    const t = $('toast'); if (!t) return;
+    t.textContent = txt; t.classList.add('show');
+    clearTimeout(window._tTmr); window._tTmr = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function setMsg(id, txt, kind) {
+    const el = $(id); if (!el) return;
+    el.textContent = txt || ''; el.className = 'msg' + (kind ? ' ' + kind : '');
+  }
+  function togPwd(id, btn) {
+    const el = $(id); if (!el) return;
+    el.type = el.type === 'password' ? 'text' : 'password';
+    btn.textContent = el.type === 'password' ? '👁' : '🙈';
+  }
+  function fmtDateTyping(el) {
+    const d = el.value.replace(/\D/g,'').slice(0,8);
+    let out = d;
+    if (d.length > 4) out = d.slice(0,2) + '-' + d.slice(2,4) + '-' + d.slice(4);
+    else if (d.length > 2) out = d.slice(0,2) + '-' + d.slice(2);
+    el.value = out;
+  }
+  function pickDateToText(picker, targetId) {
+    const v = picker.value;
+    if (!v) return;
+    const p = v.split('-');
+    $(targetId).value = p[2] + '-' + p[1] + '-' + p[0];
+  }
+  function validDateOrEmpty(v) {
+    if (!v) return true;
+    const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(v);
+    if (!m) return false;
+    const d = +m[1], mo = +m[2], y = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31 || y < 1990 || y > 2040) return false;
+    const dt = new Date(y, mo - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;
+  }
+
+  async function doLogin(ev) {
+    ev.preventDefault();
+    const u = $('lUser').value.trim();
+    const p = $('lPass').value;
+    if (!u || !p) return;
+    $('loginBtn').disabled = true; $('loginBtn').textContent = '⏳ तपासत आहे...';
+    setMsg('loginMsg', '', '');
+    try {
+      await auth.signInWithEmailAndPassword(toEmail(u), p);
+    } catch (err) {
+      const c = (err && err.code) || '';
+      if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found') {
+        setMsg('loginMsg', '❌ Username किंवा Password चुकीचा आहे.', 'err');
+      } else {
+        setMsg('loginMsg', '❌ ' + ((err && err.message) || err), 'err');
+      }
+    } finally {
+      $('loginBtn').disabled = false; $('loginBtn').textContent = '🔐 सुरक्षित लॉगिन करा';
+    }
+  }
+
+  async function doLogout() {
+    if (UNSUB) { try { UNSUB(); } catch (_) {} UNSUB = null; }
+    await auth.signOut();
+  }
+
+  auth.onAuthStateChanged(async user => {
+    if (!user) {
+      CUR_USER = null; CUR_PROFILE = null; SCHOOL_SLUG = ''; MY_ENTRIES = [];
+      $('appView').classList.add('hide'); $('loginView').classList.remove('hide');
+      return;
+    }
+    try {
+      const snap = await db.collection('users').doc(user.uid).get();
+      if (!snap.exists || snap.data().active !== true) {
+        setMsg('loginMsg', '⛔ हे खाते सक्रिय नाही. शाळा Admin कडून तपासा.', 'err');
+        await auth.signOut(); return;
+      }
+      const d = snap.data();
+      if (!['entry', 'school', 'master'].includes(d.role)) {
+        setMsg('loginMsg', '⛔ या खात्याला प्रवेशाची परवानगी नाही.', 'err');
+        await auth.signOut(); return;
+      }
+      CUR_USER = user; CUR_PROFILE = d;
+      const qp = new URLSearchParams(location.search);
+      SCHOOL_SLUG = (d.role === 'master' && qp.get('school')) ? qp.get('school').trim() : String(d.username || '').trim();
+      if (!SCHOOL_SLUG) {
+        setMsg('loginMsg', '⚠️ शाळेचा Username सापडला नाही.', 'err');
+        await auth.signOut(); return;
+      }
+      $('hdrSchool').textContent = d.schoolName || SCHOOL_SLUG;
+      const roleLbl = d.role === 'entry' ? 'शिक्षक (डेटा एन्ट्री)' : (d.role === 'school' ? 'शाळा लॉगिन' : 'Master Admin');
+      $('hdrUser').textContent = roleLbl + ' • ' + (user.email || '').split('@')[0];
+      $('loginView').classList.add('hide'); $('appView').classList.remove('hide');
+      startListening();
+    } catch (e) {
+      setMsg('loginMsg', '❌ ' + ((e && e.message) || e), 'err');
+    }
+  });
+
+  function startListening() {
+    if (UNSUB) { try { UNSUB(); } catch (_) {} }
+    const col = db.collection('portalData').doc('studentEntries_' + SCHOOL_SLUG).collection('entries');
+    const q = (CUR_PROFILE.role === 'entry')
+      ? col.where('submittedByUid', '==', CUR_USER.uid)
+      : col;
+    UNSUB = q.onSnapshot(snap => {
+      const arr = [];
+      snap.forEach(doc => arr.push({ id: doc.id, ...doc.data() }));
+      arr.sort((a,b) => {
+        const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+        const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+        return tb - ta;
+      });
+      MY_ENTRIES = arr;
+      $('listCount').textContent = arr.length;
+      renderList();
+    }, err => {
+      setMsg('formMsg', '⚠️ यादी लोड करताना त्रुटी: ' + ((err && err.message) || err), 'err');
+    });
+  }
+
+  function switchTab(t) {
+    const isForm = t === 'form';
+    $('tabForm').classList.toggle('hide', !isForm);
+    $('tabList').classList.toggle('hide', isForm);
+    $('stickyBar').classList.toggle('hide', !isForm);
+    $('tabBtnForm').classList.toggle('act', isForm);
+    $('tabBtnList').classList.toggle('act', !isForm);
+    if (!isForm) renderList();
+  }
+
+  function checkDupReg() {
+    const reg = $('fReg').value.trim();
+    if (!reg) return;
+    const hit = MY_ENTRIES.find(x => x.id !== EDIT_ID && String(x.regNo||'').trim() === reg);
+    if (hit) setMsg('formMsg', '⚠️ रजिस्टर नंबर ' + reg + ' आधीच नोंदवला आहे (' + (hit.studentName||'') + ').', 'warn');
+  }
+
+  function buildRow25() {
+    return [
+      $('fReg').value.trim(),        // 0: जनरल रजिस्टर क्रमांक
+      $('fMed').value.trim(),        // 1: माध्यम
+      $('fPen').value.trim(),        // 2: PEN आयडी
+      $('fAadhaar').value.trim(),    // 3: आधार क्रमांक
+      $('fName').value.trim(),       // 4: विद्यार्थ्याचे पूर्ण नाव
+      $('fMother').value.trim(),     // 5: आईचे नाव
+      $('fNat').value.trim(),        // 6: राष्ट्रीयत्व
+      $('fLang').value.trim(),       // 7: मातृभाषा
+      $('fRel').value.trim(),        // 8: धर्म
+      $('fCaste').value.trim(),      // 9: जात
+      $('fSubCaste').value.trim(),   // 10: पोटजात
+      $('fBirthPlace').value.trim(), // 11: जन्मस्थळ
+      $('fState').value.trim(),      // 12: राज्य
+      $('fCountry').value.trim(),    // 13: देश
+      $('fDob').value.trim(),        // 14: जन्मदिनांक
+      $('fDobWords').value.trim(),   // 15: जन्मदिनांक (अक्षरी)
+      $('fPrevSchool').value.trim(), // 16: यापूर्वीची शाळा
+      $('fAdm').value.trim(),        // 17: प्रवेश दिनांक
+      $('fAdmClass').value.trim(),   // 18: प्रवेश इयत्ता
+      '',                            // 19: शाळा सोडल्याचा दिनांक
+      $('fGender').value.trim(),     // 20: लिंग
+      $('fCurClass').value.trim(),   // 21: चालू इयत्ता
+      $('fDiv').value.trim(),        // 22: चालू तुकडी
+      $('fMobile').value.trim(),     // 23: मोबाईल नंबर
+      $('fDept').value.trim()        // 24: विभाग
+    ];
+  }
+
+  function fillFormFromRow(row) {
+    const r = Array.isArray(row) ? row : [];
+    const ids = ['fReg','fMed','fPen','fAadhaar','fName','fMother','fNat','fLang','fRel','fCaste','fSubCaste','fBirthPlace','fState','fCountry','fDob','fDobWords','fPrevSchool','fAdm','fAdmClass',null,'fGender','fCurClass','fDiv','fMobile','fDept'];
+    ids.forEach((id, i) => { if (id && $(id)) $(id).value = r[i] == null ? '' : String(r[i]); });
+  }
+
+  function clearForm(keepClassDefaults) {
+    const keep = keepClassDefaults ? {
+      med: $('fMed').value, nat: $('fNat').value, lang: $('fLang').value, rel: $('fRel').value,
+      state: $('fState').value, country: $('fCountry').value, dept: $('fDept').value,
+      cur: $('fCurClass').value, div: $('fDiv').value, admCls: $('fAdmClass').value
+    } : null;
+    $('entryForm').reset();
+    if (keep) {
+      $('fMed').value = keep.med || 'मराठी';
+      $('fNat').value = keep.nat || 'भारतीय';
+      $('fLang').value = keep.lang || 'मराठी';
+      $('fRel').value = keep.rel || 'हिंदू';
+      $('fState').value = keep.state || 'महाराष्ट्र';
+      $('fCountry').value = keep.country || 'भारत';
+      $('fDept').value = keep.dept || 'माध्यमिक';
+      $('fCurClass').value = keep.cur || '';
+      $('fDiv').value = keep.div || '';
+      $('fAdmClass').value = keep.admCls || '';
+    }
+    EDIT_ID = '';
+    $('editBanner').style.display = 'none';
+    $('saveBtn').textContent = '💾 सेव्ह करा';
+    setTimeout(() => { $('fReg').focus(); }, 60);
+  }
+
+  function cancelEdit() {
+    clearForm(true);
+    setMsg('formMsg', '', '');
+  }
+
+  async function saveStudent(ev) {
+    ev.preventDefault();
+    if (!CUR_USER || !SCHOOL_SLUG) return;
+    const regNo = $('fReg').value.trim();
+    const studentName = $('fName').value.trim();
+    const gender = $('fGender').value.trim();
+    const dob = $('fDob').value.trim();
+    const adm = $('fAdm').value.trim();
+    const mob = $('fMobile').value.trim();
+    const aad = $('fAadhaar').value.trim();
+    if (!regNo || !studentName || !gender) { setMsg('formMsg', '⚠️ रजिस्टर नंबर, नाव आणि लिंग आवश्यक आहे.', 'err'); return; }
+    if (!validDateOrEmpty(dob)) { setMsg('formMsg', '⚠️ जन्मदिनांक DD-MM-YYYY मध्ये वैध टाका.', 'err'); return; }
+    if (!validDateOrEmpty(adm)) { setMsg('formMsg', '⚠️ प्रवेश दिनांक DD-MM-YYYY मध्ये वैध टाका.', 'err'); return; }
+    if (mob && !/^\d{10}$/.test(mob)) { setMsg('formMsg', '⚠️ मोबाईल नंबर 10 अंकी असावा.', 'err'); return; }
+    if (aad && !/^\d{12}$/.test(aad)) { setMsg('formMsg', '⚠️ आधार क्रमांक 12 अंकी असावा.', 'err'); return; }
+
+    const row = buildRow25();
+    const col = db.collection('portalData').doc('studentEntries_' + SCHOOL_SLUG).collection('entries');
+    const submittedByName = ((CUR_USER.email || '').split('@')[0] || 'teacher').slice(0, 100);
+    $('saveBtn').disabled = true; $('saveBtn').textContent = '⏳ सेव्ह होत आहे...';
+    try {
+      if (EDIT_ID) {
+        await col.doc(EDIT_ID).update({
+          regNo: regNo.slice(0, 50),
+          studentName: studentName.slice(0, 200),
+          row,
+          submittedByName,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        toast('✅ बदल सेव्ह झाला!');
+        setMsg('formMsg', '✅ "' + studentName + '" ची माहिती अद्ययावत झाली!', 'ok');
+      } else {
+        await col.add({
+          schoolUsername: SCHOOL_SLUG,
+          regNo: regNo.slice(0, 50),
+          studentName: studentName.slice(0, 200),
+          row,
+          status: 'pending',
+          submittedByUid: CUR_USER.uid,
+          submittedByName,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        toast('✅ सेव्ह झाले!');
+        setMsg('formMsg', '✅ "' + studentName + '" (र.नं. ' + regNo + ') सेव्ह झाला! पुढील विद्यार्थी भरा.', 'ok');
+      }
+      clearForm(true);
+    } catch (e) {
+      setMsg('formMsg', '❌ सेव्ह करताना त्रुटी: ' + ((e && e.message) || e), 'err');
+    } finally {
+      $('saveBtn').disabled = false; $('saveBtn').textContent = EDIT_ID ? '💾 बदल सेव्ह करा' : '💾 सेव्ह करा';
+    }
+  }
+
+  function startEdit(id) {
+    const it = MY_ENTRIES.find(x => x.id === id);
+    if (!it || it.status !== 'pending') return;
+    EDIT_ID = id;
+    fillFormFromRow(it.row);
+    $('editBanner').style.display = 'block';
+    $('saveBtn').textContent = '💾 बदल सेव्ह करा';
+    setMsg('formMsg', '', '');
+    switchTab('form');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function delEntry(id) {
+    const it = MY_ENTRIES.find(x => x.id === id);
+    if (!it || it.status !== 'pending') return;
+    if (!confirm('"' + it.studentName + '" (' + it.regNo + ') ही नोंद काढून टाकायची का?')) return;
+    try {
+      await db.collection('portalData').doc('studentEntries_' + SCHOOL_SLUG).collection('entries').doc(id).delete();
+      toast('🗑 नोंद काढली');
+    } catch (e) {
+      alert('त्रुटी: ' + ((e && e.message) || e));
+    }
+  }
+
+  function renderList() {
+    const box = $('listBox'); if (!box) return;
+    const q = ($('listSearch')?.value || '').trim().toLowerCase();
+    const list = MY_ENTRIES.filter(x => !q || String(x.studentName||'').toLowerCase().includes(q) || String(x.regNo||'').toLowerCase().includes(q));
+    if (!list.length) {
+      box.innerHTML = '<div class="card" style="text-align:center;color:#64748b;">अद्याप कोणताही विद्यार्थी नोंदवलेला नाही.</div>';
+      return;
+    }
+    box.innerHTML = list.map(x => {
+      const r = Array.isArray(x.row) ? x.row : [];
+      const pending = x.status === 'pending';
+      return `<div class="entry-item">
+        <div class="entry-top">
+          <div>
+            <div class="entry-name">${esc(x.studentName)}</div>
+            <div class="entry-meta">र.नं.: <b class="en">${esc(x.regNo)}</b> | ${esc(r[21]||'-')} ${esc(r[22]||'')} | जन्म: <span class="en">${esc(r[14]||'-')}</span><br>आई: ${esc(r[5]||'-')} | जात: ${esc(r[9]||'-')} | ${CUR_PROFILE.role!=='entry'?'शिक्षक: '+esc(x.submittedByName||'')+' | ':''}लिंग: ${esc(r[20]||'-')}</div>
+          </div>
+          <span class="pill ${pending?'pending':'imported'}">${pending?'⏳ मंजुरी बाकी':'✅ मुख्य यादीत'}</span>
+        </div>
+        ${pending ? `<div class="entry-actions">
+          <button type="button" style="background:#dbeafe;color:#1e40af;" onclick="startEdit('${esc(x.id)}')">✏️ दुरुस्त करा</button>
+          <button type="button" style="background:#fee2e2;color:#991b1b;" onclick="delEntry('${esc(x.id)}')">🗑 डिलीट</button>
+        </div>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  function openPwdModal() {
+    $('pOld').value = ''; $('pNew').value = ''; $('pConf').value = '';
+    setMsg('pwdMsg', '', ''); $('pwdModal').classList.remove('hide');
+  }
+  function closePwdModal() { $('pwdModal').classList.add('hide'); }
+  async function changeOwnPwd(ev) {
+    ev.preventDefault();
+    const o = $('pOld').value, n = $('pNew').value, c = $('pConf').value;
+    if (n.length < 6) { setMsg('pwdMsg', 'किमान 6 अक्षरे टाका.', 'err'); return; }
+    if (n !== c) { setMsg('pwdMsg', 'नवीन पासवर्ड जुळत नाहीत.', 'err'); return; }
+    $('pBtn').disabled = true;
+    try {
+      const cred = firebase.auth.EmailAuthProvider.credential(CUR_USER.email, o);
+      await CUR_USER.reauthenticateWithCredential(cred);
+      await CUR_USER.updatePassword(n);
+      setMsg('pwdMsg', '✅ पासवर्ड बदलला!', 'ok');
+      setTimeout(closePwdModal, 1200);
+    } catch (e) {
+      setMsg('pwdMsg', '❌ जुना पासवर्ड चुकीचा आहे किंवा त्रुटी आली.', 'err');
+    } finally { $('pBtn').disabled = false; }
+  }
+</script>
+</body>
+</html>
