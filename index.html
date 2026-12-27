@@ -48,6 +48,7 @@
     </script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 
     <style>
 
@@ -2613,13 +2614,34 @@ thead th.gr-vert-cell .gr-vert-text {
 }
 </style>
 
+<style>
+.school-hub-wrap{margin:0 0 18px;padding:14px 16px;border:1px solid #bfdbfe;border-radius:16px;background:linear-gradient(135deg,#f8fbff 0%,#eef6ff 100%);box-shadow:0 6px 20px rgba(29,78,216,.07)}
+.school-hub-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.school-hub-head h3{margin:0;font-size:17px;color:#173b72;font-weight:800}
+.school-hub-head p{margin:2px 0 0;font-size:12.5px;color:#475569}
+.school-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.hub-card{display:flex;flex-direction:column;gap:6px;padding:15px 16px;border-radius:14px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s,border-color .15s}
+.hub-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,42,.1)}
+.hub-card.dakhala{border-color:#2563eb;background:linear-gradient(180deg,#fff,#eff6ff)}
+.hub-card.tds{border-color:#059669;background:linear-gradient(180deg,#fff,#ecfdf5)}
+.hub-card.salary{border-color:#d97706;background:linear-gradient(180deg,#fff,#fffbeb)}
+.hub-card .hub-ico{font-size:28px;line-height:1}
+.hub-card .hub-ttl{font-size:16px;font-weight:800;color:#0f172a}
+.hub-card .hub-desc{font-size:12.5px;color:#475569;line-height:1.4}
+.hub-card .hub-btn{margin-top:auto;display:inline-flex;align-items:center;gap:5px;width:fit-content;padding:5px 12px;border-radius:8px;font-size:12.5px;font-weight:700;color:#fff}
+.hub-card.dakhala .hub-btn{background:#2563eb}
+.hub-card.tds .hub-btn{background:#059669}
+.hub-card.salary .hub-btn{background:#d97706}
+.hub-sub-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}
+.hub-sub-hdr h4{margin:0;font-size:15px;color:#173b72;font-weight:800}
+</style>
 </head>
 <body>
 
 <!-- Login Screen -->
 <div id="loginScreen" class="no-print">
     <div class="dk-login-icon">🔐</div>
-    <h2 class="dk-login-title">शाळा व्यवस्थापन व दाखला पोर्टल</h2>
+    <h2 class="dk-login-title">शाळा लॉगिन पोर्टल</h2>
     <p class="dk-login-subtitle">सुरक्षित Login करून पुढे जा</p>
     <a class="dk-login-support" href="https://wa.me/919333411111?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20Dakhala%20%E0%A4%B8%E0%A5%89%E0%A4%AB%E0%A5%8D%E0%A4%9F%E0%A4%B5%E0%A5%87%E0%A4%85%E0%A4%B0%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%B8%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%20%E0%A4%B9%E0%A4%B5%E0%A4%BE%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener noreferrer">💬 WhatsApp सपोर्टला मेसेज करा</a>
 
@@ -2663,7 +2685,7 @@ thead th.gr-vert-cell .gr-vert-text {
         <div style="display: flex; align-items: center; gap: 12px;">
             <div class="app-logo">🏫</div>
             <div class="app-title">
-                <h2>शाळा व्यवस्थापन व दाखला पोर्टल</h2>
+                <h2>शाळा लॉगिन पोर्टल (School Hub)</h2>
                 <p id="roleSubTitle">डिजिटल साथीदार प्रशासकीय प्रणाली (Cloud Connected)</p>
             </div>
         </div>
@@ -2689,6 +2711,37 @@ thead th.gr-vert-cell .gr-vert-text {
             </select>
             <div id="dkMasterSchoolStatus" aria-live="polite" style="margin-top:8px;font-size:12px;color:#1e40af;font-weight:700;">शाळा निवडल्यानंतर तिचे सर्व पर्याय वापरता येतील.</div>
         </section>
+        <section id="schoolMainHub" class="school-hub-wrap" aria-label="शाळा लॉगिन मुख्य प्रणाली">
+            <div class="school-hub-head">
+                <div>
+                    <h3>🏫 शाळा लॉगिन — मुख्य प्रणाली निवडा</h3>
+                    <p>लॉगिन केलेल्या शाळेचा जुना डेटा सर्व प्रणालींमध्ये <b>Firebase Cloud</b> मधून आपोआप येतो व सेव्ह राहतो.</p>
+                </div>
+            </div>
+            <div class="school-hub-grid">
+                <button type="button" class="hub-card dakhala" onclick="focusDakhalaModule()">
+                    <span class="hub-ico">📜</span>
+                    <span class="hub-ttl">दाखला प्रणाली</span>
+                    <span class="hub-desc">शाळा सोडल्याचा दाखला, इंग्रजी LC, जनरल रजिस्टर, Bonafide, जातीनुसार अहवाल व पोषण आहार.</span>
+                    <span class="hub-btn">दाखला विभाग पहा ↓</span>
+                </button>
+                <button type="button" class="hub-card tds" onclick="openLinkedSchoolApp('tds')">
+                    <span class="hub-ico">📊</span>
+                    <span class="hub-ttl">TDS / Income Tax प्रणाली</span>
+                    <span class="hub-desc">१ ते १२ महिने शालार्थ Import, तिमाही Q1–Q4, Form-12BB आणि Form 16 (Cloud सेव्हसह).</span>
+                    <span class="hub-btn">TDS प्रणाली उघडा →</span>
+                </button>
+                <button type="button" class="hub-card salary" onclick="openLinkedSchoolApp('salary')">
+                    <span class="hub-ico">💰</span>
+                    <span class="hub-ttl">पगार कपात प्रणाली</span>
+                    <span class="hub-desc">मासिक वेतन कपात यादी, संस्था कपात व्यवस्थापन व अहवाल (Cloud सेव्हसह).</span>
+                    <span class="hub-btn">कपात प्रणाली उघडा →</span>
+                </button>
+            </div>
+        </section>
+        <div class="hub-sub-hdr" id="dakhalaModuleHeading">
+            <h4>📜 दाखला प्रणाली — सर्व पर्याय</h4>
+        </div>
         <div class="dashboard-grid">
             <div class="tool-card" id="cardSchoolRegistration" onclick="openTab('tabSchoolRegistration')" style="display:none; background: #fef9e7; border-color: #f39c12;">
                 <div class="tool-icon">🏫</div>
@@ -4145,6 +4198,23 @@ thead th.gr-vert-cell .gr-vert-text {
 
   firebase.initializeApp(firebaseConfig);
   const db = firebase.firestore();
+  const auth = firebase.auth();
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(e){ console.warn('Auth persistence:', e); });
+  const AUTH_EMAIL_DOMAIN = 'schoolportal.local';
+  function toAuthEmail(raw) {
+      var s = String(raw || '').trim().toLowerCase();
+      if (s.indexOf('@') !== -1) return s;
+      return s.replace(/[^a-z0-9._-]/g, '') + '@' + AUTH_EMAIL_DOMAIN;
+  }
+  function authErrorMarathi(err) {
+      var c = (err && err.code) || '';
+      if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found') return '❌ Username किंवा Password चुकीचा आहे (किंवा Firebase Authentication मध्ये हे खाते अद्याप तयार नाही).';
+      if (c === 'auth/too-many-requests') return '⚠ खूप चुकीचे प्रयत्न झाले आहेत. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.';
+      if (c === 'auth/user-disabled') return '⛔ हे खाते तात्पुरते बंद केले आहे. Admin शी संपर्क साधा.';
+      if (c === 'auth/network-request-failed') return '⚠ इंटरनेट कनेक्शन तपासा.';
+      return '❌ Login त्रुटी: ' + ((err && err.message) || err);
+  }
+
   let _dkNoticeTimer=null;
   function closeDkNotice(){const wrap=document.getElementById('dkNoticeWrap');if(!wrap)return;const box=wrap.querySelector('.dk-notice');if(box)box.style.animation='dkNoticeOut .2s ease both';setTimeout(()=>wrap.remove(),190);}
   function showDkNotice(message,type='ok'){
@@ -4357,126 +4427,92 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
   }
 
   async function handleLogin() {
-      const userEl=document.getElementById('loginUser');
-      const passEl=document.getElementById('loginPass');
-      const u=forceEnglishCredentialValue(userEl ? userEl.value.trim() : '');
-      const p=forceEnglishCredentialValue(passEl ? passEl.value : '');
+      const userEl = document.getElementById('loginUser');
+      const passEl = document.getElementById('loginPass');
+      const u = forceEnglishCredentialValue(userEl ? userEl.value.trim() : '');
+      const p = forceEnglishCredentialValue(passEl ? passEl.value : '');
+      if (!u || !p) { alert('कृपया Username आणि Password भरा.'); return; }
 
-      if(!u || !p){ alert('कृपया Username आणि Password भरा.'); return; }
+      const loginBtn = document.getElementById('loginButton');
+      const oldBtnTxt = loginBtn ? loginBtn.textContent : '';
+      if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = '⏳ तपासत आहे...'; }
 
-      // Master Admin login
-      if(u.toLowerCase()==='admin'){
-          const now=Date.now();
-          if(now < adminLockUntil){
-              // Correct password असल्यास जुन्या lock मुळे कायम अडथळा येऊ नये.
-              if(await verifyMasterPassword(p)){
-                  adminFailedAttempts=0; adminLockUntil=0;
-                  sessionStorage.removeItem('adminFailedAttempts');
-                  sessionStorage.removeItem('adminLockUntil');
-              }else{
-                  const remaining=Math.ceil((adminLockUntil-now)/60000);
-                  alert('सुरक्षेसाठी Admin Login तात्पुरते लॉक आहे. '+remaining+' मिनिटांनी पुन्हा प्रयत्न करा.');
-                  return;
-              }
-          }
-
-          if(await verifyMasterPassword(p)){
-              adminFailedAttempts=0; adminLockUntil=0;
-              sessionStorage.removeItem('adminFailedAttempts');
-              sessionStorage.removeItem('adminLockUntil');
-              sessionStorage.setItem('activeUser','admin');
-              sessionStorage.setItem('activeRole','master');
-              sessionStorage.setItem('loginAt',String(Date.now()));
-              document.getElementById('loginScreen').style.display='none';
-              document.getElementById('mainAppContainer').style.display='block';
-              document.documentElement.classList.add('app-logged-in');
-              document.body.classList.add('app-logged-in');
-              try{
-                  await fetchCloudData('admin','master');
-                  setupDashboard('master','admin');
-                  goHome();
-                  if(new URLSearchParams(window.location.search).get('teacherPhoto')==='1'){
-                      setTimeout(()=>openTab('tabTeacherPhoto'),100);
-                  }
-              }catch(e){
-                  console.error('Admin post-login error:',e);
-                  alert('Login झाले, पण Cloud data load करताना त्रुटी आली: '+(e.message||e));
-              }
+      try {
+          const email = toAuthEmail(u);
+          const cred = await auth.signInWithEmailAndPassword(email, p);
+          const uid = cred.user.uid;
+          const profileSnap = await db.collection('users').doc(uid).get();
+          if (!profileSnap.exists) {
+              await auth.signOut();
+              alert('⚠ हे Login खाते तयार आहे, पण Firestore मधील users/' + uid + ' मध्ये शाळेचा तपशील (role, username, active) जोडलेला नाही. कृपया Admin कडून जोडून घ्या.');
               return;
           }
-
-          adminFailedAttempts++;
-          sessionStorage.setItem('adminFailedAttempts',String(adminFailedAttempts));
-          if(adminFailedAttempts>=5){
-              adminLockUntil=Date.now()+5*60*1000;
-              sessionStorage.setItem('adminLockUntil',String(adminLockUntil));
-              adminFailedAttempts=0;
-              sessionStorage.setItem('adminFailedAttempts','0');
-              alert('५ चुकीच्या प्रयत्नांनंतर Admin Login ५ मिनिटांसाठी लॉक केले आहे.');
-          }else{
-              alert('Admin username किंवा password चुकीचा आहे. उरलेले प्रयत्न: '+(5-adminFailedAttempts));
-          }
-          return;
-      }
-
-      // School login
-      try{
-          let foundSchool = null;
-          if (window.DakhalaLocalDB) {
-              const cachedList = await window.DakhalaLocalDB.getRegisteredSchools();
-              if (Array.isArray(cachedList) && cachedList.length) {
-                  registeredSchoolsList = cachedList;
-                  foundSchool = registeredSchoolsList.find(s => {
-                      const su = String(s && s.username || '').trim();
-                      const sp = String(s && s.password || '');
-                      return su === u && sp === p;
-                  }) || null;
-              }
-          }
-          if (!foundSchool) {
-              const schoolsDoc=await db.collection('portalData').doc('registeredSchools').get();
-              if(!schoolsDoc.exists){
-                  alert('❌ registeredSchools data Firebase मध्ये सापडला नाही.');
-                  return;
-              }
-              const list=schoolsDoc.data().list;
-              registeredSchoolsList=Array.isArray(list)?list:[];
-              if (window.DakhalaLocalDB) await window.DakhalaLocalDB.saveRegisteredSchools(registeredSchoolsList);
-              foundSchool=registeredSchoolsList.find(s=>{
-                  const su=String(s&&s.username||'').trim();
-                  const sp=String(s&&s.password||'');
-                  return su===u && sp===p;
-              });
-          }
-          if(!foundSchool){
-              alert('❌ School Username किंवा Password चुकीचा आहे.');
+          const udata = profileSnap.data() || {};
+          if (udata.active !== true) {
+              await auth.signOut();
+              alert('⛔ हे शाळा खाते सध्या निष्क्रिय (inactive) आहे. Admin शी संपर्क साधा.');
               return;
           }
-          sessionStorage.setItem('activeUser',foundSchool.username);
-          sessionStorage.setItem('activeRole','school');
-          sessionStorage.setItem('currentSchoolName',foundSchool.name||foundSchool.username);
-          sessionStorage.setItem('loginAt',String(Date.now()));
-          document.getElementById('loginScreen').style.display='none';
-          document.getElementById('mainAppContainer').style.display='block';
+          const role = udata.role === 'master' ? 'master' : 'school';
+          const effectiveUser = String(udata.username || u).trim();
+          const schoolName = String(udata.schoolName || effectiveUser);
+
+          sessionStorage.setItem('authUid', uid);
+          sessionStorage.setItem('activeUser', effectiveUser);
+          sessionStorage.setItem('activeRole', role);
+          sessionStorage.setItem('currentSchoolName', schoolName);
+          sessionStorage.setItem('loginAt', String(Date.now()));
+
+          document.getElementById('loginScreen').style.display = 'none';
+          document.getElementById('mainAppContainer').style.display = 'block';
           document.documentElement.classList.add('app-logged-in');
           document.body.classList.add('app-logged-in');
-          try{
-              await fetchCloudData(foundSchool.username,'school');
-              setupDashboard('school',foundSchool.username);
+
+          try {
+              await fetchCloudData(effectiveUser, role);
+              setupDashboard(role, effectiveUser);
               goHome();
-              if(new URLSearchParams(window.location.search).get('teacherPhoto')==='1'){
-                  setTimeout(()=>openTab('tabTeacherPhoto'),100);
+              if (new URLSearchParams(window.location.search).get('teacherPhoto') === '1') {
+                  setTimeout(() => openTab('tabTeacherPhoto'), 100);
               }
-          }catch(e){
-              console.error('School post-login error:',e);
-              alert('Login झाले, पण शाळेचा Cloud data load करताना त्रुटी आली: '+(e.message||e));
+          } catch (e) {
+              console.error('Post-login load error:', e);
+              alert('Login झाले, पण Cloud data लोड करताना त्रुटी आली: ' + (e.message || e));
           }
-      }catch(e){
-          console.error('School login Firebase error:',e);
-          alert('❌ Firebase Login Error: '+(e.message||e));
+      } catch (e) {
+          console.error('Firebase Auth login error:', e);
+          alert(authErrorMarathi(e));
+      } finally {
+          if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = oldBtnTxt || '🔓 Login'; }
       }
   }
 
+
+
+  // Auto-restore dashboard when Firebase Auth session is already active (e.g. returning from TDS/Salary)
+  auth.onAuthStateChanged(async function(user) {
+      if (!user) return;
+      if (document.body.classList.contains('app-logged-in')) return;
+      try {
+          const snap = await db.collection('users').doc(user.uid).get();
+          if (!snap.exists || snap.data().active !== true) return;
+          const udata = snap.data();
+          const role = udata.role === 'master' ? 'master' : 'school';
+          const effectiveUser = String(udata.username || '').trim();
+          if (!effectiveUser) return;
+          sessionStorage.setItem('authUid', user.uid);
+          sessionStorage.setItem('activeUser', effectiveUser);
+          sessionStorage.setItem('activeRole', role);
+          sessionStorage.setItem('currentSchoolName', String(udata.schoolName || effectiveUser));
+          document.getElementById('loginScreen').style.display = 'none';
+          document.getElementById('mainAppContainer').style.display = 'block';
+          document.documentElement.classList.add('app-logged-in');
+          document.body.classList.add('app-logged-in');
+          await fetchCloudData(effectiveUser, role);
+          setupDashboard(role, effectiveUser);
+          goHome();
+      } catch (e) { console.warn('Auth auto-restore skipped:', e); }
+  });
 
   function contactDakhalaSupport() {
       const username=getActiveUser()||'';
@@ -4573,6 +4609,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
   }
 
   function handleLogout() {
+      try { if (typeof auth !== 'undefined' && auth) auth.signOut().catch(function(){}); } catch (e) {}
       sessionStorage.clear();
       document.getElementById('mainAppContainer').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'block';
@@ -8494,5 +8531,43 @@ function validateDakhalaPrintFields(){
   };
 })();
 </script>
+<script>
+function getHubTargetSchool() {
+  var role = (typeof getActiveRole === 'function') ? getActiveRole() : sessionStorage.getItem('activeRole');
+  var user = (role === 'master' && window.adminEditingTarget)
+    ? window.adminEditingTarget
+    : ((typeof getActiveUser === 'function') ? getActiveUser() : sessionStorage.getItem('activeUser'));
+  if (role === 'master' && !user) {
+    var sel = document.getElementById('dkMasterSchoolSelect');
+    user = sel ? sel.value : '';
+  }
+  user = String(user || '').trim();
+  if (!user) return null;
+  var name = '';
+  if (typeof registeredSchoolsList !== 'undefined' && Array.isArray(registeredSchoolsList)) {
+    var found = registeredSchoolsList.find(function(s){ return s && s.username === user; });
+    if (found && found.name) name = found.name;
+  }
+  if (!name) name = sessionStorage.getItem('currentSchoolName') || (typeof currentSchoolProfile !== 'undefined' && currentSchoolProfile.school) || user;
+  return { username: user, name: String(name || user) };
+}
+function focusDakhalaModule() {
+  var el = document.getElementById('dakhalaModuleHeading');
+  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function openLinkedSchoolApp(kind) {
+  var info = getHubTargetSchool();
+  if (!info) {
+    alert('कृपया आधी वरून शाळा निवडा / लॉगिन करा.');
+    return;
+  }
+  var base = (kind === 'tds')
+    ? 'https://rayatsevaksujit.github.io/applications/tds-income-tax.html'
+    : 'https://rayatsevaksujit.github.io/salary-management/';
+  var url = base + '?school=' + encodeURIComponent(info.username) + '&name=' + encodeURIComponent(info.name);
+  window.location.href = url;
+}
+</script>
 </body>
 </html>
+
