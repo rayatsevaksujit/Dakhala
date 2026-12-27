@@ -6402,7 +6402,7 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
                       Password: <input type="password" id="editPass_${index}" value="${escCell(forceEnglishCredentialValue(s.password))}" inputmode="latin" autocomplete="off" oninput="forceEnglishCredential(this)" style="width:115px;display:inline-block;padding:2px 5px;margin-top:3px;">
                   </td>
                   <td style="white-space:nowrap;">
-                      <div style="margin-bottom:4px;">${!dkAuthUsersLoaded ? '<span style="font-size:11px;color:#64748b;">⏳ Login तपासत आहे...</span>' : (dkAuthUsersByUsername[String(s.username||'').trim()] ? '<span style="display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;">✅ Login तयार</span>' : '<button type="button" onclick="createSingleSchoolLogin(${index})" style="background:#0f766e;color:#fff;padding:4px 9px;font-size:11px;font-weight:700;border:none;border-radius:6px;cursor:pointer;width:auto;">🔐 Login तयार करा</button>')}</div>
+                      <div style="margin-bottom:4px;">${!dkAuthUsersLoaded ? '<span style="font-size:11px;color:#64748b;">⏳ Login तपासत आहे...</span>' : (dkAuthUsersByUsername[String(s.username||'').trim()] ? '<span style="display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;">✅ Login तयार</span> <button type="button" onclick="resetSchoolLoginHelper(${index})" title="पासवर्ड विसरल्यास जुना Login रिसेट करा" style="background:#b45309;color:#fff;padding:2px 7px;font-size:10.5px;font-weight:700;border:none;border-radius:6px;cursor:pointer;width:auto;margin-left:2px;">🔄 Reset</button>' : '<button type="button" onclick="createSingleSchoolLogin(${index})" style="background:#0f766e;color:#fff;padding:4px 9px;font-size:11px;font-weight:700;border:none;border-radius:6px;cursor:pointer;width:auto;">🔐 Login तयार करा</button>')}</div>
                       <button onclick="updateSchoolCredentials(${index})" style="background:#2980b9;padding:5px 9px;font-size:11px;width:auto;margin-right:4px;">💾 सेव्ह करा</button>
                       <button onclick="deleteSchool(${index})" style="background:#c0392b;padding:5px 9px;font-size:11px;width:auto;">Delete</button>
                   </td>
@@ -6697,6 +6697,57 @@ async function deleteSchool(index) {
           await loadAuthUsersMap(true);
       } catch (e) {
           alert('❌ Login तयार करताना त्रुटी: ' + (e && e.message ? e.message : e));
+      }
+  }
+
+  async function resetSchoolLoginHelper(index) {
+      if (getActiveRole() !== 'master') { alert('ही सुविधा फक्त Master Admin साठी आहे.'); return; }
+      const target = registeredSchoolsList[index];
+      if (!target) return;
+      const cleanUser = forceEnglishCredentialValue(String(document.getElementById('editUser_' + index)?.value || target.username || '').trim());
+      const schoolName = String(document.getElementById('editSchoolName_' + index)?.value || target.name || cleanUser).trim();
+      const rec = dkAuthUsersByUsername[cleanUser];
+      if (!rec || !rec.uid) {
+          alert('ℹ️ ' + cleanUser + ' साठी users मधील जुनी नोंद आढळली नाही. तुम्ही थेट "🔐 Login तयार करा" वापरू शकता.');
+          await loadAuthUsersMap(true);
+          return;
+      }
+      if (typeof auth !== 'undefined' && auth && auth.currentUser && rec.uid === auth.currentUser.uid) {
+          alert('⚠️ तुम्ही स्वतःच्या Admin खात्यासाठी हे Reset वापरू शकत नाही.');
+          return;
+      }
+      const authEmail = toAuthEmail(cleanUser);
+      const ok = confirm(
+          '🔄 "' + schoolName + '" (' + cleanUser + ') चा पासवर्ड रिसेट करायचा आहे का?\n\n'
+          + '✅ शाळेचा एकही विद्यार्थी, दाखला, TDS किंवा पगार डेटा जाणार नाही!\n\n'
+          + 'आता पुढे 2 सोप्या पायऱ्या होतील:\n'
+          + '1) जुना Firestore users डॉक्युमेंट आपोआप डिलीट होईल आणि "' + authEmail + '" कॉपी होईल.\n'
+          + '2) उघडणाऱ्या Firebase पेजवरून फक्त "' + authEmail + '" चे Delete account करा.\n'
+          + 'नंतर या पेजवर परत येऊन नवीन 6+ अक्षरांचा पासवर्ड टाकून "🔐 Login तयार करा" दाबा!'
+      );
+      if (!ok) return;
+      try {
+          await db.collection('users').doc(rec.uid).delete();
+          delete dkAuthUsersByUsername[cleanUser];
+          try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                  await navigator.clipboard.writeText(authEmail);
+              }
+          } catch (_) {}
+          try {
+              window.open('https://console.firebase.google.com/project/schoolportal-da564/authentication/users', '_blank', 'noopener,noreferrer');
+          } catch (_) {}
+          await loadAuthUsersMap(true);
+          alert(
+              '✅ पहिली पायरी पूर्ण झाली!\n\n'
+              + 'कॉपी झालेला ईमेल: ' + authEmail + '\n\n'
+              + 'आता उघडलेल्या Firebase टॅबमध्ये:\n'
+              + '1) "' + authEmail + '" शोधा (Ctrl + V करून पेस्ट करता येईल).\n'
+              + '2) त्याच्यासमोरील ⋮ → Delete account करा.\n'
+              + '3) इथे परत येऊन नवीन 6+ अक्षरांचा पासवर्ड टाका आणि "🔐 Login तयार करा" दाबा!'
+          );
+      } catch (e) {
+          alert('❌ Reset करताना त्रुटी आली: ' + (e && e.message ? e.message : e));
       }
   }
 
