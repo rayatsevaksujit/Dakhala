@@ -9,7 +9,7 @@ const APP_SHELL = [
   BASE + 'student-data.js',
   BASE + 'school-logo.png',
   BASE + 'fonts/SakalMarathi.ttf',
-  BASE + 'icons/dakhala-icon.svg',
+  BASE + 'icons/edost-icon.svg',
   BASE + 'manifest.webmanifest'
 ];
 const STATIC_HOSTS = new Set([
