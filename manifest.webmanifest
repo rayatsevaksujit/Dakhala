@@ -1,8 +1,8 @@
 {
   "id": "/Dakhala/",
-  "name": "Dakhala Management | Digital Sathidar",
-  "short_name": "Dakhala",
-  "description": "शाळा दाखला व विद्यार्थी व्यवस्थापन प्रणाली",
+  "name": "eDost | Digital Sathidar",
+  "short_name": "eDost",
+  "description": "eDost — शाळा व्यवस्थापन व दाखला प्रणाली",
   "start_url": "/Dakhala/",
   "scope": "/Dakhala/",
   "display": "standalone",
@@ -11,7 +11,7 @@
   "lang": "mr",
   "icons": [
     {
-      "src": "/Dakhala/icons/dakhala-icon.svg",
+      "src": "/Dakhala/icons/edost-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
