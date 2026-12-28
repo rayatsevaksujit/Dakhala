@@ -1,6 +1,6 @@
 /* Dakhala PWA service worker — app shell only; never cache Firebase/API data. */
 const CACHE_PREFIX = 'dakhala-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const BASE = new URL('./', self.location).pathname;
 const APP_SHELL = [
   BASE,
