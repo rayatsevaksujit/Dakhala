@@ -2619,12 +2619,13 @@ thead th.gr-vert-cell .gr-vert-text {
 .school-hub-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .school-hub-head h3{margin:0;font-size:17px;color:#173b72;font-weight:800}
 .school-hub-head p{margin:2px 0 0;font-size:12.5px;color:#475569}
-.school-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.school-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .hub-card{display:flex;flex-direction:column;gap:6px;padding:15px 16px;border-radius:14px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s,border-color .15s}
 .hub-card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,42,.1)}
 .hub-card.dakhala{border-color:#2563eb;background:linear-gradient(180deg,#fff,#eff6ff)}
 .hub-card.tds{border-color:#059669;background:linear-gradient(180deg,#fff,#ecfdf5)}
 .hub-card.salary{border-color:#d97706;background:linear-gradient(180deg,#fff,#fffbeb)}
+.hub-card.fixation{border-color:#7c3aed;background:linear-gradient(180deg,#fff,#f5f3ff)}
 .hub-card .hub-ico{font-size:28px;line-height:1}
 .hub-card .hub-ttl{font-size:16px;font-weight:800;color:#0f172a}
 .hub-card .hub-desc{font-size:12.5px;color:#475569;line-height:1.4}
@@ -2632,6 +2633,7 @@ thead th.gr-vert-cell .gr-vert-text {
 .hub-card.dakhala .hub-btn{background:#2563eb}
 .hub-card.tds .hub-btn{background:#059669}
 .hub-card.salary .hub-btn{background:#d97706}
+.hub-card.fixation .hub-btn{background:#7c3aed}
 .hub-sub-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}
 .hub-sub-hdr h4{margin:0;font-size:15px;color:#173b72;font-weight:800}
 </style>
@@ -2927,6 +2929,7 @@ body:not(.app-logged-in):not(.public-teacher-mode)::after{
         <span>📜 दाखला</span>
         <span>📊 TDS</span>
         <span>💰 पगार कपात</span>
+        <span>📋 Fixation व इतर</span>
     </div>
     <a class="dk-login-support" href="https://wa.me/919333411111?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20Dakhala%20%E0%A4%B8%E0%A5%89%E0%A4%AB%E0%A5%8D%E0%A4%9F%E0%A4%B5%E0%A5%87%E0%A4%85%E0%A4%B0%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%B8%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%20%E0%A4%B9%E0%A4%B5%E0%A4%BE%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener noreferrer">💬 WhatsApp सपोर्टला मेसेज करा</a>
 
@@ -3029,11 +3032,17 @@ body:not(.app-logged-in):not(.public-teacher-mode)::after{
                     <span class="hub-desc">मासिक वेतन कपात यादी, संस्था कपात व्यवस्थापन व अहवाल (Cloud सेव्हसह).</span>
                     <span class="hub-btn">कपात प्रणाली उघडा →</span>
                 </button>
+                <button type="button" class="hub-card fixation" onclick="focusFixationModule()">
+                    <span class="hub-ico">📋</span>
+                    <span class="hub-ttl">Fixation व इतर</span>
+                    <span class="hub-desc">वेतन निश्चिती (७ वा वेतन आयोग) व इतर कार्यालयीन नमुने, जोडपत्रे आणि स्वयंचलित PDF.</span>
+                    <span class="hub-btn">Fixation व इतर उघडा →</span>
+                </button>
             </div>
         </section>
         <div id="dakhalaModulePanel" style="display:none;">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 12px;">
-            <button type="button" onclick="showSchoolMainHub()" style="background:#1e293b;color:#fff;padding:8px 15px;font-size:13px;font-weight:700;border:none;border-radius:9px;cursor:pointer;width:auto;">← मुख्य पोर्टलवर परत जा (3 कार्ड्स)</button>
+            <button type="button" onclick="showSchoolMainHub()" style="background:#1e293b;color:#fff;padding:8px 15px;font-size:13px;font-weight:700;border:none;border-radius:9px;cursor:pointer;width:auto;">← मुख्य पोर्टलवर परत जा (4 कार्ड्स)</button>
             <span style="font-size:12px;color:#475569;font-weight:700;">📜 दाखला प्रणाली — सर्व पर्याय</span>
         </div>
         <div class="hub-sub-hdr" id="dakhalaModuleHeading">
@@ -3180,6 +3189,30 @@ body:not(.app-logged-in):not(.public-teacher-mode)::after{
             </div>
         </section>
         </div><!-- /#dakhalaModulePanel -->
+
+        <div id="fixationOtherPanel" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 12px;">
+                <button type="button" onclick="showSchoolMainHub()" style="background:#1e293b;color:#fff;padding:8px 15px;font-size:13px;font-weight:700;border:none;border-radius:9px;cursor:pointer;width:auto;">← मुख्य पोर्टलवर परत जा (4 कार्ड्स)</button>
+                <span style="font-size:12px;color:#475569;font-weight:700;">📋 Fixation व इतर - सर्व पर्याय</span>
+            </div>
+            <div class="hub-sub-hdr" id="fixationModuleHeading">
+                <h4>📋 Fixation व इतर - सर्व पर्याय</h4>
+            </div>
+            <div class="dashboard-grid">
+                <div class="tool-card" id="cardPayFixation" onclick="openLinkedSchoolApp('fixation')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLinkedSchoolApp('fixation')}" style="cursor:pointer;background:#f5f3ff;border-color:#7c3aed;">
+                    <div class="tool-icon">📋</div>
+                    <div class="tool-title">वेतन निश्चिती (७ वा वेतन आयोग)</div>
+                    <div class="tool-desc">विनंती पत्र (लेटरहेड जागा), जोडपत्र-एक (अ.क्र. १-१७), वचनपत्र व जोडपत्र-चार (विकल्प) स्वयंचलित PDF.</div>
+                    <a class="tool-link" style="color:#6d28d9;">वेतन निश्चिती उघडा &rarr;</a>
+                </div>
+                <div class="tool-card dk-coming-card">
+                    <div class="tool-icon">📁</div>
+                    <div class="tool-title">इतर कार्यालयीन नमुने व जोडपत्रे</div>
+                    <div class="tool-desc">पुढील नवीन Fixation फॉर्म, आदेश व कार्यालयीन नमुने या टॅबमध्ये जोडले जातील.</div>
+                    <span class="dk-coming-label">लवकरच उपलब्ध</span>
+                </div>
+            </div>
+        </div><!-- /#fixationOtherPanel -->
     </div>
 
     <div class="back-bar no-print" id="backBar">
@@ -6543,12 +6576,19 @@ const MASTER_ADMIN_PASSWORD_HASH = '71a06e1e89584d7ecc8c4bdebd797ce08acca530d195
       document.getElementById('backBar').style.display = 'none';
       const hub = document.getElementById('schoolMainHub');
       const panel = document.getElementById('dakhalaModulePanel');
+      const fixPanel = document.getElementById('fixationOtherPanel');
       if (hub && panel) {
-          if (window._dkInDakhalaPanel) {
+          if (window._dkActivePanel === 'fixation' && fixPanel) {
               hub.style.display = 'none';
+              panel.style.display = 'none';
+              fixPanel.style.display = 'block';
+          } else if (window._dkInDakhalaPanel || window._dkActivePanel === 'dakhala') {
+              hub.style.display = 'none';
+              if (fixPanel) fixPanel.style.display = 'none';
               panel.style.display = 'block';
           } else {
               panel.style.display = 'none';
+              if (fixPanel) fixPanel.style.display = 'none';
               hub.style.display = 'block';
           }
       }
@@ -9156,26 +9196,54 @@ function getHubTargetSchool() {
   return { username: user, name: String(name || user) };
 }
 window._dkInDakhalaPanel = false;
+window._dkActivePanel = 'hub';
 function focusDakhalaModule() {
   var hub = document.getElementById('schoolMainHub');
   var panel = document.getElementById('dakhalaModulePanel');
+  var fixPanel = document.getElementById('fixationOtherPanel');
   if (hub) hub.style.display = 'none';
+  if (fixPanel) fixPanel.style.display = 'none';
   if (panel) panel.style.display = 'block';
   window._dkInDakhalaPanel = true;
+  window._dkActivePanel = 'dakhala';
+  if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function focusFixationModule() {
+  var hub = document.getElementById('schoolMainHub');
+  var panel = document.getElementById('dakhalaModulePanel');
+  var fixPanel = document.getElementById('fixationOtherPanel');
+  if (hub) hub.style.display = 'none';
+  if (panel) panel.style.display = 'none';
+  if (fixPanel) fixPanel.style.display = 'block';
+  window._dkInDakhalaPanel = false;
+  window._dkActivePanel = 'fixation';
   if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function showSchoolMainHub() {
   var hub = document.getElementById('schoolMainHub');
   var panel = document.getElementById('dakhalaModulePanel');
+  var fixPanel = document.getElementById('fixationOtherPanel');
   if (panel) panel.style.display = 'none';
+  if (fixPanel) fixPanel.style.display = 'none';
   if (hub) hub.style.display = 'block';
   window._dkInDakhalaPanel = false;
+  window._dkActivePanel = 'hub';
+  if (window.location && window.location.hash === '#fixation' && window.history && window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
   if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+if (window.location && window.location.hash === '#fixation') {
+  window._dkActivePanel = 'fixation';
 }
 function openLinkedSchoolApp(kind) {
   var info = getHubTargetSchool();
   if (!info) {
     alert('कृपया आधी वरून शाळा निवडा / लॉगिन करा.');
+    return;
+  }
+  if (kind === 'fixation') {
+    window.location.href = 'fixation.html?school=' + encodeURIComponent(info.username) + '&name=' + encodeURIComponent(info.name);
     return;
   }
   var base = (kind === 'tds')

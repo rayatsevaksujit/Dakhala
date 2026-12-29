@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>वेतन निश्चिती स्वयंचलित प्रणाली (७ वा वेतन आयोग - महाराष्ट्र)</title>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <style>
+    @font-face {
+      font-family: "Sakal Marathi";
+      src: local("Sakal Marathi"), local("SakalMarathi"), url("fonts/SakalMarathi.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "DVOT-SurekhMR";
+      src: local("DVOT-SurekhMR"), local("DVOT-SurekhMR Normal"), url("fonts/DVOTSurekhMR_N.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "DVOT-SurekhMR";
+      src: local("DVOT-SurekhMR Bold"), url("fonts/DVOTSurekhMR_B.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "DVOT-SurekhMR";
+      src: local("DVOT-SurekhMR Italic"), url("fonts/DVOTSurekhMR_I.ttf") format("truetype");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "DVOT-SurekhMR";
+      src: local("DVOT-SurekhMR BoldItalic"), url("fonts/DVOTSurekhMR_BI.ttf") format("truetype");
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1e40af;
+      --primary-hover: #1e3a8a;
+      --primary-soft: #dbeafe;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      --radius: 10px;
+      --font-ui: "Sakal Marathi", "DVOT-SurekhMR", "Nirmala UI", "Mangal", system-ui, sans-serif;
+      --font-doc: "Sakal Marathi", "DVOT-SurekhMR", "Nirmala UI", "Mangal", serif;
+    }
+
+    body[data-font="surekh"] {
+      --font-ui: "DVOT-SurekhMR", "DVOT-Surekh", "Sakal Marathi", "Nirmala UI", sans-serif;
+      --font-doc: "DVOT-SurekhMR", "DVOT-Surekh", "Sakal Marathi", "Nirmala UI", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    /* Top App Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 17px;
+      color: #fde68a;
+    }
+
+    .topbar-title h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-title p {
+      margin: 0;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-primary:hover {
+      background: #fbbf24;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover {
+      background: #0d9488;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 420px minmax(0, 1fr);
+      min-height: calc(100vh - 58px);
+      align-items: start;
+    }
+
+    /* Left Form Panel */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 58px;
+      max-height: calc(100vh - 58px);
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .preset-bar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preset-bar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .saved-select-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Summary KPI Strip */
+    .calc-summary {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+    }
+
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .summary-item span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .summary-item strong {
+      font-size: 13.5px;
+      line-height: 1.3;
+      color: #1e3a8a;
+      overflow-wrap: anywhere;
+    }
+
+    .summary-item.total strong {
+      color: #0f766e;
+    }
+
+    /* Form Tabs */
+    .form-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .form-tab {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .form-tab.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .form-pane {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .form-pane.active {
+      display: flex;
+    }
+
+    .section-card {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .section-card h3 {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 5px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .field-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .inc-remarks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inc-remark-row {
+      display: grid;
+      grid-template-columns: 95px minmax(0, 1fr);
+      gap: 6px;
+      align-items: center;
+    }
+
+    .inc-remark-row span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .storage-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+    }
+
+    .status-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Right Preview Area */
+    .preview-area {
+      padding: 16px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .preview-toolbar {
+      width: 100%;
+      max-width: 210mm;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .page-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .page-pill {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .page-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .numeral-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .numeral-toggle button {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .numeral-toggle button.active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    .font-toggle button.active {
+      background: #1e40af;
+      color: #ffffff;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Printable A4 Pages */
+    .pages-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #000000;
+      font-family: var(--font-doc);
+      box-shadow: var(--shadow);
+      border: 1px solid #cbd5e1;
+      padding: 15mm 16mm 14mm 19mm;
+      position: relative;
+      font-size: 10.5pt;
+      line-height: 1.44;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .a4-page:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    .a4-page.hidden-view {
+      display: none !important;
+    }
+
+    .page-tag {
+      position: absolute;
+      top: 5mm;
+      right: 14mm;
+      font-family: var(--font-ui);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.3px;
+    }
+
+    /* Official GR Header */
+    .gr-header {
+      text-align: center;
+      margin-bottom: 10px;
+      line-height: 1.38;
+    }
+
+    .gr-header .gr-line1 {
+      font-size: 10.8pt;
+      font-weight: 700;
+    }
+
+    .gr-header .gr-line2 {
+      font-size: 9.6pt;
+      font-weight: 600;
+    }
+
+    .doc-title-center {
+      text-align: center;
+      font-weight: 800;
+      font-size: 13pt;
+      margin: 6px 0 8px;
+    }
+
+    .doc-subtitle-center {
+      text-align: center;
+      font-weight: 700;
+      font-size: 10.8pt;
+      margin: 0 0 4px;
+    }
+
+    /* Page 1: Covering Letter */
+    .letter-wrapper {
+      padding: 6mm 8mm 4mm;
+      font-size: 12pt;
+      line-height: 1.85;
+    }
+
+    .letterhead {
+      text-align: center;
+      border-bottom: 2px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .letterhead .lh-school {
+      font-size: 15.5pt;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .letterhead .lh-meta {
+      font-size: 10pt;
+      margin-top: 2px;
+    }
+
+    .letterhead-spacer {
+      width: 100%;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      background: #f8fafc;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .letter-ref-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 11pt;
+      font-weight: 600;
+    }
+
+    .letter-to {
+      margin-bottom: 18px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .letter-subject {
+      margin: 0 0 18px 26px;
+      font-weight: 700;
+    }
+
+    .letter-salutation {
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .letter-body {
+      text-indent: 52px;
+      text-align: justify;
+      margin-bottom: 16px;
+    }
+
+    .letter-close {
+      margin-left: 52px;
+      margin-bottom: 48px;
+    }
+
+    .letter-enclosures {
+      margin-top: 12px;
+      font-size: 10.5pt;
+      line-height: 1.6;
+    }
+
+    .letter-sign {
+      margin-top: 30px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .letter-sign-box {
+      text-align: center;
+      min-width: 190px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .letter-sign-gap {
+      height: 46px;
+    }
+
+    /* Official Bordered Tables (Annexure I, Undertaking, Annexure IV) */
+    table.gov-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 9.5pt;
+      line-height: 1.32;
+      color: #000000;
+    }
+
+    table.gov-table th,
+    table.gov-table td {
+      border: 1px solid #000000;
+      padding: 4.5px 7px;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    table.gov-table td.name-cell {
+      font-weight: 700;
+      text-align: left;
+      font-size: 10.2pt;
+      padding: 7px 8px;
+      line-height: 1.4;
+    }
+
+    /* Seamless continuation block on screen; clean page break before Item 15 in print */
+    table.gov-table.ann1-part2 {
+      margin-top: -1px;
+    }
+
+    table.gov-table.ann1-part2 tbody tr:first-child td {
+      border-top: none;
+    }
+
+    table.gov-table td.sr {
+      text-align: center;
+      font-weight: 700;
+      vertical-align: top;
+    }
+
+    table.gov-table td.val {
+      font-weight: 700;
+      text-align: center;
+    }
+
+    table.gov-table td.val-left {
+      font-weight: 700;
+      text-align: left;
+    }
+
+    table.gov-table td.num {
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    table.gov-table .sub-indent {
+      padding-left: 14px;
+    }
+
+    table.gov-table tr.spacer-row td {
+      height: 4px;
+      padding: 0;
+      border-left: 1px solid #000;
+      border-right: 1px solid #000;
+      border-top: none;
+      border-bottom: none;
+    }
+
+    table.inc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.2pt;
+      margin-top: 4px;
+    }
+
+    table.inc-table th,
+    table.inc-table td {
+      border: 1px solid #000000;
+      padding: 6.5px 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.inc-table th {
+      font-weight: 700;
+      background: #f3f4f6;
+      line-height: 1.25;
+    }
+
+    .ann1-sign-row {
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 28px;
+      font-weight: 700;
+      font-size: 11pt;
+    }
+
+    .ann1-sign-box {
+      text-align: center;
+      min-width: 150px;
+    }
+
+    .ann1-sign-line {
+      height: 36px;
+    }
+
+    /* Page 3: Undertaking */
+    .undertaking-box {
+      margin-top: 22px;
+      font-size: 11.8pt;
+      line-height: 1.95;
+      padding: 0 8mm;
+    }
+
+    .undertaking-box .u-name-line {
+      font-size: 12pt;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .undertaking-box .u-body {
+      text-align: justify;
+      margin-bottom: 42px;
+    }
+
+    .u-sign-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 34px;
+      font-size: 11.2pt;
+      line-height: 1.9;
+    }
+
+    .u-sign-right {
+      min-width: 240px;
+    }
+
+    .u-sign-space {
+      height: 36px;
+    }
+
+    .u-office-footer {
+      margin-top: 52px;
+      font-weight: 700;
+      font-size: 11.5pt;
+      padding-top: 10px;
+      text-align: center;
+    }
+
+    /* Page 4: Annexure IV (Option Form) */
+    .opt-body {
+      margin-top: 12px;
+      font-size: 10.6pt;
+      line-height: 1.62;
+    }
+
+    .opt-para {
+      margin: 8px 0;
+    }
+
+    .opt-choice {
+      margin: 6px 0 6px 18px;
+      padding: 5px 8px;
+      border-left: 2.5px solid transparent;
+    }
+
+    .opt-choice.selected-choice {
+      font-weight: 600;
+    }
+
+    .opt-choice.struck-choice {
+      text-decoration: line-through;
+      color: #4b5563;
+    }
+
+    .opt-bullets {
+      margin: 4px 0 4px 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .opt-bullets li {
+      margin: 3px 0;
+    }
+
+    .opt-sign-grid {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      margin-bottom: 22px;
+      padding: 0 8px;
+      font-size: 10.6pt;
+      line-height: 1.85;
+    }
+
+    .office-only-box {
+      border: 1.5px solid #000000;
+      padding: 12px 16px 14px;
+      margin-top: 14px;
+      font-size: 10.6pt;
+      line-height: 1.75;
+    }
+
+    .office-only-title {
+      text-align: center;
+      font-weight: 800;
+      font-size: 11.2pt;
+      text-decoration: underline;
+      margin-bottom: 10px;
+    }
+
+    .office-only-sign {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 32px;
+      font-weight: 600;
+    }
+
+    .blank-fill {
+      display: inline-block;
+      min-width: 115px;
+      border-bottom: 1px dotted #000;
+    }
+
+    .blank-fill.wide {
+      min-width: 170px;
+    }
+
+    .highlight-val {
+      font-weight: 700;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1220px) {
+      .workspace {
+        grid-template-columns: 380px minmax(0, 1fr);
+      }
+      .a4-page {
+        transform-origin: top center;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .preview-area {
+        overflow-x: auto;
+        align-items: flex-start;
+      }
+    }
+
+    /* Print Styles — Exact A4 Output */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 13mm 10mm 15mm;
+    }
+
+    .app-footer {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #e2e8f0;
+      text-align: center;
+      padding: 12px 18px;
+      font-size: 13px;
+      letter-spacing: 0.25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
+    }
+
+    .app-footer .footer-brand {
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .app-footer .footer-sep {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .app-footer .footer-dev strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .topbar,
+      .portal-bar,
+      .auth-gate,
+      .sidebar,
+      .preview-toolbar,
+      .page-tag,
+      .app-footer,
+      .status-toast {
+        display: none !important;
+      }
+
+      .workspace {
+        display: block !important;
+        min-height: 0 !important;
+      }
+
+      .preview-area {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+
+      .pages-stack {
+        display: block !important;
+        gap: 0 !important;
+      }
+
+      .a4-page {
+        width: 100% !important;
+        min-height: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .a4-page:not(.hidden-view) {
+        display: block !important;
+      }
+
+      .print-break-before {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      table.gov-table.ann1-part2 {
+        margin-top: 0 !important;
+      }
+
+      table.gov-table.ann1-part2 tbody tr:first-child td {
+        border-top: 1px solid #000000 !important;
+      }
+
+      .letterhead-spacer {
+        border: none !important;
+        background: transparent !important;
+        color: transparent !important;
+        font-size: 0 !important;
+      }
+
+      table.inc-table th {
+        background: #ececec !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    /* Dakhala Portal Integration Bar & Login Gate */
+    .portal-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 6px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .portal-back {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 11px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .portal-back:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .portal-school {
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-gate.open {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-card .auth-ico {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .auth-card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: #1e3a8a;
+    }
+
+    .auth-card p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .auth-card a.auth-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #1e40af;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .auth-card a.auth-btn:hover {
+      background: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+  <!-- Auth Gate Overlay (shown when opened online without Dakhala login) -->
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+    <div class="auth-card">
+      <div class="auth-ico" id="authGateIcon">⏳</div>
+      <h2 id="authGateTitle">लॉगिन तपासत आहे...</h2>
+      <p id="authGateMsg">कृपया प्रतीक्षा करा, दाखला पोर्टलचे सुरक्षित सत्र तपासले जात आहे.</p>
+      <a id="authGateBtn" class="auth-btn" href="index.html" style="display:none;">← दाखला लॉगिन पेजवर जा</a>
+    </div>
+  </div>
+
+  <!-- Dakhala Portal Bar -->
+  <div class="portal-bar">
+    <a class="portal-back" href="index.html#fixation">← Fixation व इतर (डॅशबोर्डवर परत जा)</a>
+    <div class="portal-school" id="portalSchoolBadge">🏫 दाखला पोर्टल - वेतन निश्चिती</div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-badge">वे</div>
+      <div class="topbar-title">
+        <h1>वेतन निश्चिती स्वयंचलित प्रणाली</h1>
+        <p>७ वा वेतन आयोग - विनंती पत्र • जोडपत्र-एक • वचनपत्र • जोडपत्र-चार (विकल्प)</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost" id="btnPrintCurrent" title="सध्या दिसणारे पान प्रिंट करा">प्रिंट (निवडलेले पान)</button>
+      <button type="button" class="btn btn-primary" id="btnPrintAll" title="सर्व पाने एकत्र प्रिंट किंवा PDF सेव्ह करा">🖨️ सर्व पाने प्रिंट / PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Controls -->
+    <aside class="sidebar" aria-label="माहिती भरण्याचा फॉर्म">
+      <!-- Saved Records -->
+      <div class="preset-bar">
+        <div class="preset-bar-label">
+          <span>जतन केलेले कर्मचारी</span>
+          <span id="savedCountBadge">० जतन</span>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="btn btn-outline btn-sm" id="btnNewBlank">+ नवीन / फॉर्म क्लिअर करा</button>
+        </div>
+        <div class="saved-select-row">
+          <select id="savedRecordsSelect" aria-label="जतन केलेला कर्मचारी निवडा">
+            <option value="">- जतन केलेला कर्मचारी निवडा -</option>
+          </select>
+          <button type="button" class="btn btn-accent btn-sm" id="btnSaveRecord">जतन करा</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnDeleteRecord" title="निवडलेली नोंद हटवा">हटवा</button>
+        </div>
+      </div>
+
+      <!-- Live Calculation Summary -->
+      <div class="calc-summary" aria-live="polite">
+        <div class="summary-item">
+          <span>वेतन स्तर / श्रेणी</span>
+          <strong id="sumLevel">S-१० (२९२०० - ९२३००)</strong>
+        </div>
+        <div class="summary-item">
+          <span>सुधारित मूळ वेतन (अ.क्र. १०)</span>
+          <strong id="sumBasic">₹ २९,२००</strong>
+        </div>
+        <div class="summary-item">
+          <span>महागाई भत्ता (अ.क्र. १६ ब)</span>
+          <strong id="sumDA">₹ ० (०.००%)</strong>
+        </div>
+        <div class="summary-item total">
+          <span>एकूण वित्तलब्धी / पुढील वाढ</span>
+          <strong id="sumTotal">₹ २९,२०० • ०१.०१.२०२६</strong>
+        </div>
+      </div>
+
+      <!-- Section Tabs -->
+      <nav class="form-tabs" role="tablist" aria-label="फॉर्म विभाग">
+        <button type="button" class="form-tab active" data-tab="tab-basic" role="tab" aria-selected="true">कर्मचारी</button>
+        <button type="button" class="form-tab" data-tab="tab-pay" role="tab" aria-selected="false">वेतन व DA</button>
+        <button type="button" class="form-tab" data-tab="tab-rules" role="tab" aria-selected="false">अ.क्र. ११-१५</button>
+        <button type="button" class="form-tab" data-tab="tab-letter" role="tab" aria-selected="false">पत्र व विकल्प</button>
+      </nav>
+
+      <!-- Tab 1: Office & Employee -->
+      <section class="form-pane active" id="tab-basic">
+        <div class="section-card">
+          <h3>१) कार्यालय व शासन निर्णय</h3>
+          <div class="field">
+            <label for="officeName">कार्यालयाचे / शाळेचे नाव</label>
+            <input type="text" id="officeName" placeholder="कार्यालयाचे / शाळेचे संपूर्ण नाव लिहा" />
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="officePlace">ठिकाण (वचनपत्र/विकल्प)</label>
+              <input type="text" id="officePlace" placeholder="ठिकाण लिहा" />
+            </div>
+            <div class="field">
+              <label for="formDate">सहीचा दिनांक (ऐच्छिक)</label>
+              <input type="date" id="formDate" />
+            </div>
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="headLabel">प्रमुख पदनाम (सही)</label>
+              <input type="text" id="headLabel" value="मुख्याध्यापक" />
+            </div>
+            <div class="field">
+              <label for="accountantLabel">लेखाधिकारी पदनाम</label>
+              <input type="text" id="accountantLabel" value="लेखाधिकारी" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>२) कर्मचाऱ्याचा तपशील</h3>
+          <div class="field">
+            <label for="employeeName">शासकीय कर्मचाऱ्याचे संपूर्ण नाव</label>
+            <input type="text" id="employeeName" placeholder="कर्मचाऱ्याचे संपूर्ण नाव लिहा" />
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="designation">पदनाम (अ.क्र. ३ अ)</label>
+              <input type="text" id="designation" placeholder="उदा. उपशिक्षक / शिपाई / लिपिक" />
+            </div>
+            <div class="field">
+              <label for="gender">लिंग (व्याकरणासाठी)</label>
+              <select id="gender">
+                <option value="M">पुरुष (देतो / करतो / यांचा)</option>
+                <option value="F">महिला (देते / करते / यांची)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="postStatus">कायम / स्थानापन्न (३ ब)</label>
+              <select id="postStatus">
+                <option value="कायम">कायम</option>
+                <option value="स्थानापन्न">स्थानापन्न</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="postDate">पदाचा दिनांक (अ.क्र. ३ अ)</label>
+              <input type="date" id="postDate" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="effectiveDate">वेतन निश्चितीचा / लागू दिनांक (अ.क्र. ५, १६ व विकल्प)</label>
+            <input type="date" id="effectiveDate" />
+            <span class="field-hint">हाच दिनांक अ.क्र. ५, अ.क्र. १६, अ.क्र. १७ (पंक्ती १) आणि जोडपत्र-चार मध्ये आपोआप येतो.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Pay Matrix & DA -->
+      <section class="form-pane" id="tab-pay">
+        <div class="section-card">
+          <h3>४-१०) वेतन स्तर व ७ वा वेतन आयोग गणना</h3>
+          <div class="field">
+            <label for="payLevel">वेतन स्तर (Pay Matrix Level S-1 ते S-30)</label>
+            <select id="payLevel"></select>
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="scaleMin">वेतनश्रेणी किमान (₹)</label>
+              <input type="number" id="scaleMin" min="0" step="100" />
+            </div>
+            <div class="field">
+              <label for="scaleMax">वेतनश्रेणी कमाल (₹)</label>
+              <input type="number" id="scaleMax" min="0" step="100" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="oldGrade">विद्यमान वेतन ग्रेड (अ.क्र. ४ - ऐच्छिक)</label>
+            <input type="text" id="oldGrade" placeholder="उदा. ५२००-२०२०० + २८०० ग्रेड वेतन (नसल्यास रिक्त ठेवा)" />
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="existingBasic">अ.क्र. ५ अ) विद्यमान मूळ वेतन</label>
+              <input type="number" id="existingBasic" min="0" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="existingDA">अ.क्र. ५ ब) विद्यमान महागाई भत्ता</label>
+              <input type="number" id="existingDA" min="0" step="1" value="0" />
+            </div>
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="pre2016Basic">अ.क्र. ६) दि. ०१.०१.२०१६ पूर्वीचे मूळ वेतन</label>
+              <input type="number" id="pre2016Basic" min="0" step="1" value="0" />
+              <span class="field-hint">शिक्षण सेवक / नवीन नियमिती असल्यास ० ठेवा.</span>
+            </div>
+            <div class="field">
+              <label for="fitmentFactor">गुणांक (अ.क्र. ८)</label>
+              <input type="number" id="fitmentFactor" min="1" step="0.01" value="2.57" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cellSelect">अ.क्र. ९) मॅट्रिक्स सेल निवडा (स्वयंचलित किंवा बदल करा)</label>
+            <select id="cellSelect"></select>
+            <span class="field-hint" id="fitmentInfo">अ.क्र. ६ = ० असल्याने स्तर प्रारंभिक सेल १ आपोआप घेतला आहे.</span>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>१६-१७) महागाई भत्ता (DA) व पुढील वेतनवाढ</h3>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="daPercent">सुधारित DA दर (% - अ.क्र. १६ ब)</label>
+              <input type="number" id="daPercent" min="0" max="200" step="0.01" value="0" />
+              <span class="field-hint">उदा. ५३, ५५ किंवा ० (रिकामे नको असल्यास ०)</span>
+            </div>
+            <div class="field">
+              <label for="incCycle">पुढील वेतनवाढ दिनांक (नियम १०)</label>
+              <select id="incCycle">
+                <option value="auto">स्वयंचलित (नियम १० नुसार)</option>
+                <option value="jan">नेहमी ०१ जानेवारी</option>
+                <option value="jul">नेहमी ०१ जुलै</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="incCount">एकूण ओळी (अ.क्र. १७)</label>
+              <select id="incCount">
+                <option value="3" selected>३ ओळी (मानक)</option>
+                <option value="4">४ ओळी</option>
+                <option value="5">५ ओळी</option>
+                <option value="6">६ ओळी</option>
+                <option value="7">७ ओळी</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="incManualDate">पहिले वाढ वर्ष/दिनांक (ऐच्छिक)</label>
+              <input type="date" id="incManualDate" />
+            </div>
+          </div>
+          <div class="field">
+            <label>ओळीनुसार शेरा (ऐच्छिक)</label>
+            <div class="inc-remarks-list" id="incRemarksList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Items 11 to 15 -->
+      <section class="form-pane" id="tab-rules">
+        <div class="section-card">
+          <h3>अ.क्र. ११ ते १५ (लागू नसल्यास 'निरंक' ठेवा)</h3>
+          <div class="field">
+            <label for="item11">११) वेतन एकवटण्याच्या परिणामी मंजूर वेतनवाढ (नियम ७(अ) पहिले परंतुक)</label>
+            <input type="text" id="item11" value="निरंक" />
+          </div>
+          <div class="field">
+            <label for="item12">१२) नियम ७(अ) दुसऱ्या परंतुकान्वये कुंठीतेमुळे मंजूर वेतनवाढ</label>
+            <input type="text" id="item12" value="निरंक" />
+          </div>
+          <div class="field">
+            <label for="item13">१३) कनिष्ठ कर्मचाऱ्याइतके उंचावून दिलेले वेतन (कनिष्ठ कर्मचाऱ्याचे नाव व वेतन)</label>
+            <textarea id="item13" rows="2">निरंक</textarea>
+          </div>
+          <div class="field">
+            <label for="item14">१४) स्थानापन्न पदाचे वेतन कायम पदापेक्षा कमी असल्यास सुधारित वेतन (नियम ७(२))</label>
+            <input type="text" id="item14" value="निरंक" />
+          </div>
+          <div class="field">
+            <label for="item15">१५) वैयक्तिक वेतन, असल्यास (नियम ७ खालील टीप ४ व ६)</label>
+            <input type="text" id="item15" value="निरंक" />
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>शासन निर्णय संदर्भ (हेडर)</h3>
+          <div class="field">
+            <label for="grLine1">शासन निर्णय ओळ १</label>
+            <input type="text" id="grLine1" value="शालेय शिक्षण व क्रीडा विभाग शा.नि.क्र. वेतन १२१९/प्र.क्र. १९/१९/टीएनटी-३ दि. २२ फेब्रुवारी २०१९" />
+          </div>
+          <div class="field">
+            <label for="grLine2">शासन निर्णय ओळ २</label>
+            <input type="text" id="grLine2" value="(शासन परिपत्रक/वित्त विभाग क्र. वेपुर - २०१९/प्र.क्र.८/सेवा-९ मंत्रालय, मुंबई ३२ दि. २० फेब्रुवारी २०१९ चे जोडपत्र)" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Letter & Option Form -->
+      <section class="form-pane" id="tab-letter">
+        <div class="section-card">
+          <h3>पृष्ठ १: विनंती पत्र (लेखा परीक्षण पथक)</h3>
+          <label class="checkbox-row">
+            <input type="checkbox" id="showLetterhead" />
+            <span>पत्रावर शाळेचे लेटरहेड (शीर्षक) दाखवा</span>
+          </label>
+          <div class="field" id="letterheadGapField">
+            <label for="letterheadGapMm">लेटरहेडसाठी वरची कोरी जागा (mm)</label>
+            <input type="number" id="letterheadGapMm" min="0" max="90" step="1" value="45" />
+            <span class="field-hint">प्री-प्रिंटेड लेटरहेडवर प्रिंट काढण्यासाठी वरून राखीव जागा (प्रिंटमध्ये कोरी दिसेल).</span>
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="letterRefNo">जावक क्रमांक (ऐच्छिक)</label>
+              <input type="text" id="letterRefNo" placeholder="जावक क्रमांक लिहा" />
+            </div>
+            <div class="field">
+              <label for="letterDate">पत्र दिनांक (ऐच्छिक)</label>
+              <input type="date" id="letterDate" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="recipientLines">प्रति (पत्ता - प्रत्येक ओळ नवीन रेषेत)</label>
+            <textarea id="recipientLines" rows="3" placeholder="पदाधिकारी / कार्यालय / जिल्हा लिहा">लेखाधिकारीसो,
+लेखा परीक्षण पथक (शिक्षण),</textarea>
+          </div>
+          <div class="field">
+            <label for="letterSubject">विषय</label>
+            <input type="text" id="letterSubject" value="नियमित वेतन श्रेणी वेतन निश्चिती करून मिळणेबाबत." />
+          </div>
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="probationLabel">कालावधीचा प्रकार</label>
+              <input type="text" id="probationLabel" value="शिक्षण सेवक" />
+            </div>
+            <div class="field">
+              <label for="probationYears">कालावधी (वर्षे)</label>
+              <input type="text" id="probationYears" value="३ वर्षांचा" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="sanctionAuthority">मान्यता देणारे अधिकारी</label>
+            <input type="text" id="sanctionAuthority" placeholder="अधिकाऱ्याचे पदनाम व जिल्हा लिहा" value="मा. शिक्षणाधिकारीसो" />
+          </div>
+          <div class="field">
+            <label for="sanctionOrder">मान्यता आदेश क्र. व दिनांक (ऐच्छिक)</label>
+            <input type="text" id="sanctionOrder" placeholder="उदा. आदेश क्र. ... दि. ..." />
+          </div>
+          <div class="field">
+            <label for="letterBodyCustom">पत्राचा मजकूर (रिक्त ठेवल्यास आपोआप तयार होईल)</label>
+            <textarea id="letterBodyCustom" rows="4" placeholder="आपोआप तयार होणारा मजकूर बदलण्यासाठी येथे टाईप करा..."></textarea>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="showEnclosures" />
+            <span>पत्राच्या शेवटी 'सोबत' (जोडपत्रे यादी) दाखवा</span>
+          </label>
+        </div>
+
+        <div class="section-card">
+          <h3>पृष्ठ ४: जोडपत्र-चार (विकल्प निवड)</h3>
+          <div class="field">
+            <label for="optionChoice">निवडलेला विकल्प</label>
+            <select id="optionChoice">
+              <option value="1">विकल्प १: लागू दिनांकापासून सुधारित वेतन संरचना स्वीकारतो</option>
+              <option value="2">विकल्प २: विद्यमान वेतनश्रेणी पुढे चालू ठेवतो</option>
+              <option value="none">दोन्ही खुले ठेवा (हाताने खूण करण्यासाठी)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="optionPayRs">पर्याय २ मधील 'माझे वेतन रुपये' (लागू असल्यास)</label>
+            <input type="text" id="optionPayRs" placeholder="उदा. २९२००/-" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Backup / Export -->
+      <div class="storage-row">
+        <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">JSON बॅकअप</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnImportJson">बॅकअप रिस्टोअर</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
+      </div>
+    </aside>
+
+    <!-- Right Preview Area -->
+    <section class="preview-area" aria-label="प्रिंट प्रिव्ह्यू">
+      <div class="preview-toolbar">
+        <div class="page-switcher" role="tablist" aria-label="पाने निवडा">
+          <button type="button" class="page-pill active" data-page="all">सर्व पाने</button>
+          <button type="button" class="page-pill" data-page="page1">१. विनंती पत्र</button>
+          <button type="button" class="page-pill" data-page="page2">२. जोडपत्र-एक</button>
+          <button type="button" class="page-pill" data-page="page3">३. वचनपत्र</button>
+          <button type="button" class="page-pill" data-page="page4">४. जोडपत्र-चार</button>
+        </div>
+        <div class="toolbar-controls">
+          <div class="numeral-toggle font-toggle" role="group" aria-label="फॉन्ट निवडा">
+            <button type="button" class="active" data-font="sakal" id="btnFontSakal">Sakal Marathi</button>
+            <button type="button" data-font="surekh" id="btnFontSurekh">DVOT-SurekhMR</button>
+          </div>
+          <div class="numeral-toggle" role="group" aria-label="अंक पद्धत">
+            <button type="button" class="active" data-num="mr" id="btnNumMr">देवनागरी (१२३)</button>
+            <button type="button" data-num="en" id="btnNumEn">इंग्रजी (123)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pages-stack" id="pagesStack">
+        <!-- PAGE 1: COVERING LETTER -->
+        <article class="a4-page" id="page1" aria-label="पृष्ठ १ - विनंती पत्र"></article>
+
+        <!-- PAGE 2: ANNEXURE I (Continuous view; auto-breaks before item 15 in print) -->
+        <article class="a4-page" id="page2" aria-label="पृष्ठ २ - जोडपत्र एक"></article>
+
+        <!-- PAGE 3: UNDERTAKING -->
+        <article class="a4-page" id="page3" aria-label="पृष्ठ ३ - वचनपत्र"></article>
+
+        <!-- PAGE 4: ANNEXURE IV (OPTION FORM) -->
+        <article class="a4-page" id="page4" aria-label="पृष्ठ ४ - जोडपत्र चार (विकल्प)"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer" aria-label="क्रेडिट्स">
+    <span class="footer-brand">Digital Sathidar</span>
+    <span class="footer-sep" aria-hidden="true">|</span>
+    <span class="footer-dev">Developed by <strong>Sujit Patil (Rayat Sevak)</strong></span>
+  </footer>
+
+  <div class="status-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ---------------------------------------------------------------
+         Official Maharashtra 7th Pay Commission Pay Matrix (S-1 to S-30)
+         Verified: every level generates exact cells via 3% rounded to
+         nearest ₹100 (capped at official published maximum).
+      --------------------------------------------------------------- */
+      const PAY_LEVELS = [
+        { code: "S-1",  min: 15000,  max: 47600,  hint: "शिपाई / परिचर / सफाईगार (गट ड)" },
+        { code: "S-2",  min: 15300,  max: 48700,  hint: "नाईक / सहाय्यक" },
+        { code: "S-3",  min: 16600,  max: 52400,  hint: "प्रयोगशाळा परिचर / दप्तरी" },
+        { code: "S-4",  min: 17100,  max: 54000,  hint: "कुशल कारागीर" },
+        { code: "S-5",  min: 18000,  max: 56900,  hint: "टंकलेखक / कनिष्ठ सहाय्यक" },
+        { code: "S-6",  min: 19900,  max: 63200,  hint: "कनिष्ठ लिपिक / प्राथमिक शिक्षक (इ.)" },
+        { code: "S-7",  min: 21700,  max: 69100,  hint: "प्रयोगशाळा सहाय्यक / पदवीधर" },
+        { code: "S-8",  min: 25500,  max: 81100,  hint: "वरिष्ठ लिपिक / सहा. शिक्षक (काही)" },
+        { code: "S-9",  min: 26400,  max: 83600,  hint: "वरिष्ठ श्रेणी" },
+        { code: "S-10", min: 29200,  max: 92300,  hint: "उपशिक्षक / मुख्य लिपिक" },
+        { code: "S-11", min: 30100,  max: 95100,  hint: "तांत्रिक पर्यवेक्षक" },
+        { code: "S-12", min: 32000,  max: 101600, hint: "सहा. अभियंता / वरिष्ठ स्तर" },
+        { code: "S-13", min: 35400,  max: 112400, hint: "माध्यमिक शिक्षक / कनिष्ठ पर्यवेक्षक" },
+        { code: "S-14", min: 38600,  max: 122800, hint: "उच्च माध्यमिक शिक्षक / प्राचार्य (जु.)" },
+        { code: "S-15", min: 41800,  max: 132300, hint: "मुख्याध्यापक / अधीक्षक" },
+        { code: "S-16", min: 44900,  max: 142400, hint: "वरिष्ठ वेतनश्रेणी / गट ब" },
+        { code: "S-17", min: 47600,  max: 151100, hint: "उप प्राचार्य / मुख्याध्यापक (मा.)" },
+        { code: "S-18", min: 49100,  max: 155800, hint: "प्राचार्य / कार्यकारी पद" },
+        { code: "S-19", min: 55100,  max: 175100, hint: "उपसंचालक / वरिष्ठ स्तर" },
+        { code: "S-20", min: 56100,  max: 177500, hint: "गट अ / निवडश्रेणी" },
+        { code: "S-21", min: 57100,  max: 180800, hint: "अधीक्षक अभियंता / समकक्ष" },
+        { code: "S-22", min: 60000,  max: 190800, hint: "सहसचिव / अपर पद" },
+        { code: "S-23", min: 67700,  max: 208700, hint: "वरिष्ठ प्रशासकीय" },
+        { code: "S-24", min: 71100,  max: 211900, hint: "मुख्य अभियंता / संचालक" },
+        { code: "S-25", min: 78800,  max: 209200, hint: "उच्च प्रशासकीय संवर्ग" },
+        { code: "S-26", min: 82200,  max: 211500, hint: "उच्च संवर्ग" },
+        { code: "S-27", min: 123100, max: 215900, hint: "प्रधान सचिव स्तर" },
+        { code: "S-28", min: 124800, max: 212400, hint: "अपर मुख्य सचिव स्तर" },
+        { code: "S-29", min: 131100, max: 216600, hint: "मुख्य सचिव स्तर" },
+        { code: "S-30", min: 144200, max: 218200, hint: "सर्वोच्च स्तर" }
+      ];
+
+      function buildCells(min, max) {
+        const cells = [min];
+        while (cells.length < 40) {
+          const prev = cells[cells.length - 1];
+          const inc = Math.floor((prev * 0.03 + 50) / 100) * 100;
+          const next = prev + inc;
+          if (next > max) break;
+          cells.push(next);
+          if (next === max) break;
+        }
+        return cells;
+      }
+
+      const LEVEL_MAP = new Map(
+        PAY_LEVELS.map((l) => [l.code, { ...l, cells: buildCells(l.min, l.max) }])
+      );
+
+      /* ---------------------------------------------------------------
+         State & Storage Keys
+      --------------------------------------------------------------- */
+      const STORAGE_KEY_RECORDS = "vetan_nishchiti_records_v1";
+      const STORAGE_KEY_SETTINGS = "vetan_nishchiti_settings_v1";
+
+      const DEFAULT_STATE = {
+        officeName: "",
+        officePlace: "",
+        formDate: "",
+        headLabel: "मुख्याध्यापक",
+        accountantLabel: "लेखाधिकारी",
+        employeeName: "",
+        designation: "",
+        gender: "M",
+        postStatus: "कायम",
+        postDate: "",
+        effectiveDate: "",
+        payLevel: "S-10",
+        scaleMin: 29200,
+        scaleMax: 92300,
+        oldGrade: "",
+        existingBasic: 0,
+        existingDA: 0,
+        pre2016Basic: 0,
+        fitmentFactor: 2.57,
+        cellIndex: "auto",
+        daPercent: 0,
+        incCycle: "auto",
+        incCount: 3,
+        incManualDate: "",
+        incRemarks: [],
+        item11: "निरंक",
+        item12: "निरंक",
+        item13: "निरंक",
+        item14: "निरंक",
+        item15: "निरंक",
+        grLine1: "शालेय शिक्षण व क्रीडा विभाग शा.नि.क्र. वेतन १२१९/प्र.क्र. १९/१९/टीएनटी-३ दि. २२ फेब्रुवारी २०१९",
+        grLine2: "(शासन परिपत्रक/वित्त विभाग क्र. वेपुर - २०१९/प्र.क्र.८/सेवा-९ मंत्रालय, मुंबई ३२ दि. २० फेब्रुवारी २०१९ चे जोडपत्र)",
+        showLetterhead: false,
+        letterheadGapMm: 45,
+        letterRefNo: "",
+        letterDate: "",
+        recipientLines: "लेखाधिकारीसो,\nलेखा परीक्षण पथक (शिक्षण),",
+        letterSubject: "नियमित वेतन श्रेणी वेतन निश्चिती करून मिळणेबाबत.",
+        probationLabel: "शिक्षण सेवक",
+        probationYears: "३ वर्षांचा",
+        sanctionAuthority: "मा. शिक्षणाधिकारीसो",
+        sanctionOrder: "",
+        letterBodyCustom: "",
+        showEnclosures: false,
+        optionChoice: "1",
+        optionPayRs: ""
+      };
+
+      let numeralMode = "mr"; // "mr" or "en"
+      let fontMode = "sakal"; // "sakal" or "surekh"
+      let activePageView = "all";
+      let state = { ...DEFAULT_STATE };
+
+      /* ---------------------------------------------------------------
+         Utilities: Escaping & Numeral/Date Formatting
+      --------------------------------------------------------------- */
+      const MR_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+
+      function esc(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function toMrDigits(str) {
+        return String(str).replace(/[0-9]/g, (d) => MR_DIGITS[Number(d)]);
+      }
+
+      function toEnDigits(str) {
+        return String(str).replace(/[०-९]/g, (d) => String(MR_DIGITS.indexOf(d)));
+      }
+
+      function fmtNumRaw(value, decimals = 0) {
+        const n = Number(value);
+        if (!Number.isFinite(n)) return numeralMode === "mr" ? "०" : "0";
+        const s = decimals > 0 ? n.toFixed(decimals) : String(Math.round(n));
+        return numeralMode === "mr" ? toMrDigits(s) : s;
+      }
+
+      function fmtIndian(value, decimals = 0) {
+        const n = Number(value);
+        if (!Number.isFinite(n)) return numeralMode === "mr" ? "०" : "0";
+        const fixed = decimals > 0 ? n.toFixed(decimals) : String(Math.round(n));
+        const [intPart, decPart] = fixed.split(".");
+        const formattedInt = Number(intPart).toLocaleString("en-IN");
+        const out = decPart !== undefined ? `${formattedInt}.${decPart}` : formattedInt;
+        return numeralMode === "mr" ? toMrDigits(out) : out;
+      }
+
+      function fmtLevelCode(code) {
+        if (!code) return "";
+        const normalized = String(code).replace("-", " ");
+        return numeralMode === "mr" ? toMrDigits(normalized) : code;
+      }
+
+      function fmtDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+        const [y, m, d] = iso.split("-");
+        const out = `${d}.${m}.${y}`;
+        return numeralMode === "mr" ? toMrDigits(out) : out;
+      }
+
+      function fmtDisplayText(str) {
+        if (!str) return "";
+        return numeralMode === "mr" ? toMrDigits(str) : toEnDigits(str);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      /* ---------------------------------------------------------------
+         Pay Fixation Calculation Engine (MCS Revised Pay Rules, 2019)
+      --------------------------------------------------------------- */
+      function computeNextIncrementDate(effectiveIso, cycle, manualIso) {
+        if (manualIso && /^\d{4}-\d{2}-\d{2}$/.test(manualIso)) {
+          return manualIso;
+        }
+        if (!effectiveIso || !/^\d{4}-\d{2}-\d{2}$/.test(effectiveIso)) {
+          const y = new Date().getFullYear() + 1;
+          return `${y}-01-01`;
+        }
+        const [yStr, mStr, dStr] = effectiveIso.split("-");
+        const y = Number(yStr);
+        const m = Number(mStr);
+        const d = Number(dStr);
+
+        if (cycle === "jan") {
+          return `${y + 1}-01-01`;
+        }
+        if (cycle === "jul") {
+          // If on/before 01 Jan -> same year 01 Jul; else next year 01 Jul
+          return m === 1 && d === 1 ? `${y}-07-01` : `${y + 1}-07-01`;
+        }
+
+        // Auto Rule 10 (Maharashtra 7th Pay):
+        // Qualifying date from 02 Jan to 01 Jul -> next increment on 01 Jan of next year
+        // Qualifying date from 02 Jul to 01 Jan -> next increment on 01 Jul (same year if 01 Jan, else next year)
+        if (m === 1 && d === 1) {
+          return `${y}-07-01`;
+        }
+        if (m < 7 || (m === 7 && d === 1)) {
+          return `${y + 1}-01-01`;
+        }
+        return `${y + 1}-07-01`;
+      }
+
+      function addYearsToIso(iso, years) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return `${y + years}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      }
+
+      function computeFixation(s) {
+        const levelObj = LEVEL_MAP.get(s.payLevel) || LEVEL_MAP.get("S-10");
+        const scaleMin = Number(s.scaleMin) || levelObj.min;
+        const scaleMax = Number(s.scaleMax) || levelObj.max;
+
+        // Build cell list: use official matrix cells when min/max match; otherwise generate from scaleMin
+        const cells =
+          scaleMin === levelObj.min && scaleMax === levelObj.max
+            ? levelObj.cells
+            : buildCells(scaleMin, Math.max(scaleMin, scaleMax));
+
+        const existingBasic = Math.max(0, Number(s.existingBasic) || 0);
+        const existingDA = Math.max(0, Number(s.existingDA) || 0);
+        const existingTotal = existingBasic + existingDA;
+
+        const pre2016Basic = Math.max(0, Number(s.pre2016Basic) || 0);
+        const factor = Number(s.fitmentFactor) || 2.57;
+        const multiplied = pre2016Basic * factor;
+
+        // Determine auto cell index (0-based)
+        let autoIdx = 0;
+        let autoReason = "";
+        if (pre2016Basic <= 0) {
+          autoIdx = 0;
+          autoReason = "अ.क्र. ६ = ० असल्याने स्तर प्रारंभिक सेल १ आपोआप घेतला आहे.";
+        } else {
+          const found = cells.findIndex((c) => c >= multiplied);
+          if (found >= 0) {
+            autoIdx = found;
+            autoReason = `₹ ${fmtIndian(multiplied, 2)} रकमेइतका / त्यापुढील सेल ${fmtNumRaw(found + 1)} (₹ ${fmtIndian(cells[found])}) आपोआप निवडला.`;
+          } else {
+            autoIdx = cells.length - 1;
+            autoReason = "रक्कम मॅट्रिक्सच्या कमाल सेलपेक्षा अधिक असल्याने अंतिम सेल निवडला आहे.";
+          }
+        }
+
+        const cellIdx =
+          s.cellIndex === "auto"
+            ? autoIdx
+            : Math.min(Math.max(0, Number(s.cellIndex) || 0), cells.length - 1);
+
+        const revisedBasic = cells[cellIdx];
+        const daPercent = Math.max(0, Number(s.daPercent) || 0);
+        const daAmount = Math.round((revisedBasic * daPercent) / 100);
+        const revisedTotal = revisedBasic + daAmount;
+
+        // Build Item 17 increment schedule
+        const incCount = Math.min(Math.max(2, Number(s.incCount) || 3), 10);
+        const firstIncIso = computeNextIncrementDate(s.effectiveDate, s.incCycle, s.incManualDate);
+        const schedule = [];
+
+        // Row 1: Effective date (initial fixed basic)
+        schedule.push({
+          sr: 1,
+          dateIso: s.effectiveDate,
+          base: revisedBasic,
+          inc: 0,
+          total: revisedBasic,
+          levelCode: s.payLevel,
+          cellNo: cellIdx + 1,
+          remark: (s.incRemarks && s.incRemarks[0]) || ""
+        });
+
+        let curCellIdx = cellIdx;
+        let curPay = revisedBasic;
+        for (let i = 1; i < incCount; i++) {
+          const dateIso = addYearsToIso(firstIncIso, i - 1);
+          const nextIdx = curCellIdx + 1;
+          let incAmt = 0;
+          let nextPay = curPay;
+          if (nextIdx < cells.length) {
+            nextPay = cells[nextIdx];
+            incAmt = nextPay - curPay;
+            curCellIdx = nextIdx;
+          } else {
+            // Beyond matrix max
+            incAmt = 0;
+            nextPay = curPay;
+          }
+          schedule.push({
+            sr: i + 1,
+            dateIso,
+            base: curPay,
+            inc: incAmt,
+            total: nextPay,
+            levelCode: s.payLevel,
+            cellNo: curCellIdx + 1,
+            remark: (s.incRemarks && s.incRemarks[i]) || ""
+          });
+          curPay = nextPay;
+        }
+
+        return {
+          levelObj,
+          scaleMin,
+          scaleMax,
+          cells,
+          existingBasic,
+          existingDA,
+          existingTotal,
+          pre2016Basic,
+          factor,
+          multiplied,
+          autoIdx,
+          autoReason,
+          cellIdx,
+          revisedBasic,
+          daPercent,
+          daAmount,
+          revisedTotal,
+          firstIncIso,
+          schedule
+        };
+      }
+
+      /* ---------------------------------------------------------------
+         Render All 4 Official A4 Pages
+      --------------------------------------------------------------- */
+      function renderAll() {
+        const calc = computeFixation(state);
+        const isFemale = state.gender === "F";
+
+        // Update Sidebar KPI Summary
+        document.getElementById("sumLevel").textContent =
+          `${fmtLevelCode(state.payLevel)} (${fmtNumRaw(calc.scaleMin)} - ${fmtNumRaw(calc.scaleMax)})`;
+        document.getElementById("sumBasic").textContent = `₹ ${fmtIndian(calc.revisedBasic)}`;
+        document.getElementById("sumDA").textContent =
+          `₹ ${fmtIndian(calc.daAmount)} (${fmtNumRaw(calc.daPercent, 2)}%)`;
+        document.getElementById("sumTotal").textContent =
+          `₹ ${fmtIndian(calc.revisedTotal)} • ${fmtDate(calc.firstIncIso)}`;
+
+        // Populate Cell Dropdown without losing focus unnecessarily
+        const cellSelect = document.getElementById("cellSelect");
+        const autoLabel = `स्वयंचलित - सेल ${fmtNumRaw(calc.autoIdx + 1)} : ₹ ${fmtIndian(calc.cells[calc.autoIdx])}`;
+        const existingOptCount = cellSelect.options.length;
+        const needRebuild =
+          existingOptCount !== calc.cells.length + 1 ||
+          cellSelect.dataset.levelKey !== `${state.payLevel}_${calc.scaleMin}_${calc.scaleMax}_${numeralMode}`;
+        if (needRebuild) {
+          const prevVal = state.cellIndex;
+          cellSelect.innerHTML = "";
+          const optAuto = document.createElement("option");
+          optAuto.value = "auto";
+          optAuto.textContent = autoLabel;
+          cellSelect.appendChild(optAuto);
+          calc.cells.forEach((val, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = `सेल ${fmtNumRaw(idx + 1)} - ₹ ${fmtIndian(val)}`;
+            cellSelect.appendChild(opt);
+          });
+          cellSelect.dataset.levelKey = `${state.payLevel}_${calc.scaleMin}_${calc.scaleMax}_${numeralMode}`;
+          cellSelect.value = String(prevVal);
+        } else {
+          cellSelect.options[0].textContent = autoLabel;
+        }
+        document.getElementById("fitmentInfo").textContent = calc.autoReason;
+
+        // Render remark inputs dynamically if count changed
+        syncRemarkInputs(calc.schedule);
+
+        // Common derived strings
+        const office = state.officeName.trim() || "………………………………";
+        const emp = state.employeeName.trim() || "…………………………";
+        const desig = state.designation.trim() || "………………";
+        const postStatus = state.postStatus || "कायम";
+        const postDateStr = fmtDate(state.postDate) || "…………";
+        const effDateStr = fmtDate(state.effectiveDate) || "…………";
+        const formDateStr = fmtDate(state.formDate);
+        const placeStr = state.officePlace.trim();
+        const scaleMinStr = fmtNumRaw(calc.scaleMin);
+        const scaleMaxStr = fmtNumRaw(calc.scaleMax);
+        const levelStr = fmtLevelCode(state.payLevel);
+
+        const grBlockHtml = `
+          <div class="gr-header">
+            <div class="gr-line1">${esc(fmtDisplayText(state.grLine1))}</div>
+            <div class="gr-line2">${esc(fmtDisplayText(state.grLine2))}</div>
+          </div>
+        `;
+
+        /* ---------- PAGE 1: COVERING LETTER ---------- */
+        const recipientsHtml = (state.recipientLines || "")
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => esc(fmtDisplayText(line)))
+          .join("<br />");
+
+        const defaultLetterBody = buildDefaultLetterBody(state, isFemale, desig, emp);
+        const bodyText = state.letterBodyCustom.trim()
+          ? state.letterBodyCustom.trim()
+          : defaultLetterBody;
+
+        const refHtml =
+          state.letterRefNo.trim() || state.letterDate
+            ? `<div class="letter-ref-row">
+                 <div>जा.क्र.: ${esc(fmtDisplayText(state.letterRefNo.trim())) || "…………"}</div>
+                 <div>दिनांक: ${esc(fmtDate(state.letterDate)) || "…………"}</div>
+               </div>`
+            : "";
+
+        const gapMm = Math.min(Math.max(0, Number(state.letterheadGapMm ?? 45) || 0), 90);
+        const letterheadHtml = state.showLetterhead
+          ? `<div class="letterhead">
+               <div class="lh-school">${esc(office)}</div>
+               ${placeStr ? `<div class="lh-meta">${esc(placeStr)}</div>` : ""}
+             </div>`
+          : gapMm > 0
+            ? `<div class="letterhead-spacer" style="height:${gapMm}mm;">प्री-प्रिंटेड लेटरहेडसाठी राखीव कोरी जागा (${fmtNumRaw(gapMm)} मिमी)</div>`
+            : "";
+
+        document.getElementById("letterheadGapField").style.opacity = state.showLetterhead ? "0.5" : "1";
+
+        const enclosuresHtml = state.showEnclosures
+          ? `<div class="letter-enclosures">
+               <strong>सोबत :-</strong><br />
+               ${fmtNumRaw(1)}) जोडपत्र - एक (वेतन निश्चिती तक्ता)<br />
+               ${fmtNumRaw(2)}) वचनपत्र<br />
+               ${fmtNumRaw(3)}) जोडपत्र - चार (विकल्पाचा नमुना)<br />
+               ${fmtNumRaw(4)}) मान्यता आदेश व संबंधित कागदपत्रांची साक्षांकित प्रत
+             </div>`
+          : "";
+
+        document.getElementById("page1").innerHTML = `
+          <div class="page-tag">पृष्ठ ${fmtNumRaw(1)} / ${fmtNumRaw(4)}</div>
+          <div class="letter-wrapper">
+            ${letterheadHtml}
+            ${refHtml}
+            <div class="letter-to">
+              प्रति,<br />
+              ${recipientsHtml}
+            </div>
+            <div class="letter-subject">
+              विषय : ${esc(fmtDisplayText(state.letterSubject))}
+            </div>
+            <div class="letter-salutation">महोदय,</div>
+            <div class="letter-body">${esc(fmtDisplayText(bodyText))}</div>
+            <div class="letter-close">कळावे.</div>
+            ${enclosuresHtml}
+            <div class="letter-sign">
+              <div class="letter-sign-box">
+                <div>आपला विश्वासू,</div>
+                <div class="letter-sign-gap"></div>
+                <div>${esc(state.headLabel.trim() || "मुख्याध्यापक")}</div>
+                <div style="font-size:10.5pt;font-weight:600;">${esc(office)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        /* ---------- PAGE 2: ANNEXURE - I (अ.क्र. १ ते १४) ---------- */
+        const incRowsHtml = calc.schedule
+          .map(
+            (r) => `
+              <tr>
+                <td>${fmtNumRaw(r.sr)}</td>
+                <td>${esc(fmtDate(r.dateIso))}</td>
+                <td><strong>${fmtNumRaw(r.base)}</strong></td>
+                <td>+</td>
+                <td><strong>${fmtNumRaw(r.inc)}</strong></td>
+                <td><strong>${fmtNumRaw(r.total)}</strong></td>
+                <td><strong>${esc(fmtLevelCode(r.levelCode))}</strong></td>
+                <td><strong>${fmtNumRaw(r.cellNo)}</strong></td>
+                <td style="text-align:left;">${esc(fmtDisplayText(r.remark))}</td>
+              </tr>
+            `
+          )
+          .join("");
+
+        document.getElementById("page2").innerHTML = `
+          <div class="page-tag">पृष्ठ ${fmtNumRaw(2)} / ${fmtNumRaw(4)}</div>
+          ${grBlockHtml}
+          <div class="doc-title-center">जोडपत्र - एक</div>
+
+          <table class="gov-table">
+            <colgroup>
+              <col style="width: 6%;" />
+              <col style="width: 48%;" />
+              <col style="width: 23%;" />
+              <col style="width: 23%;" />
+            </colgroup>
+            <tbody>
+              <tr>
+                <td class="sr">${fmtNumRaw(1)}</td>
+                <td>कार्यालयाचे / आस्थापनेचे नाव</td>
+                <td colspan="2" class="name-cell">${esc(office)}</td>
+              </tr>
+              <tr>
+                <td class="sr">${fmtNumRaw(2)}</td>
+                <td>शासकीय कर्मचाऱ्याचे नाव</td>
+                <td colspan="2" class="name-cell">${esc(emp)}</td>
+              </tr>
+              <tr>
+                <td class="sr" rowspan="2">${fmtNumRaw(3)}</td>
+                <td>अ) दिनांक <strong>${esc(postDateStr)}</strong> रोजी ज्या पदावर वेतन निश्चिती करावयाची आहे ते पदनाम</td>
+                <td colspan="2" class="val">${esc(desig)}</td>
+              </tr>
+              <tr>
+                <td>ब) कायम / स्थानापन्न</td>
+                <td colspan="2" class="val">${esc(postStatus)}</td>
+              </tr>
+              <tr>
+                <td class="sr" rowspan="3">${fmtNumRaw(4)}</td>
+                <td colspan="3">असुधारित वेतन संरचना (वेतनबँड आणि ग्रेड वेतन) किंवा वेतनश्रेणी</td>
+              </tr>
+              <tr>
+                <td class="sub-indent">विद्यमान वेतन ग्रेड</td>
+                <td colspan="2" class="val">${esc(fmtDisplayText(state.oldGrade.trim())) || "&nbsp;"}</td>
+              </tr>
+              <tr>
+                <td class="sub-indent">पदास लागू असलेली वेतनश्रेणी</td>
+                <td class="num">${scaleMinStr}</td>
+                <td class="num">${scaleMaxStr}</td>
+              </tr>
+              <tr>
+                <td class="sr" rowspan="4">${fmtNumRaw(5)}</td>
+                <td colspan="3">दिनांक <strong>${esc(effDateStr)}</strong> रोजी असलेली विद्यमान वित्तलब्धी</td>
+              </tr>
+              <tr>
+                <td class="sub-indent">अ) विद्यमान मूळ वेतन (मूळ वेतन + ग्रेड वेतन)</td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.existingBasic)}</td>
+              </tr>
+              <tr>
+                <td class="sub-indent">ब) दिनांक <strong>${esc(effDateStr)}</strong> रोजी मंजूर महागाई भत्ता</td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.existingDA)}</td>
+              </tr>
+              <tr>
+                <td class="sub-indent">क) एकूण वित्तलब्धी</td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.existingTotal)}</td>
+              </tr>
+              <tr>
+                <td class="sr">${fmtNumRaw(6)}</td>
+                <td>असुधारित वेतन संरचनेतील दि. ${fmtNumRaw("01")} जानेवारी ${fmtNumRaw(2016)} लगतपूर्वीचे मूळ वेतन (वेतनबँड मधील वेतन अधिक ग्रेड वेतन किंवा अनुज्ञेय श्रेणीतील मूळ वेतन)</td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.pre2016Basic)}</td>
+              </tr>
+              <tr>
+                <td class="sr" rowspan="2">${fmtNumRaw(7)}</td>
+                <td rowspan="2">अ.क्र. ${fmtNumRaw(4)} येथील असुधारित वेतन संरचना (वेतनबँड आणि ग्रेड वेतन) किंवा वेतनश्रेणीशी समकक्ष वेतनमॅट्रिक्समधील वेतन स्तर</td>
+                <td colspan="2" class="val">${esc(levelStr)}</td>
+              </tr>
+              <tr>
+                <td class="num">${scaleMinStr}</td>
+                <td class="num">${scaleMaxStr}</td>
+              </tr>
+              <tr>
+                <td class="sr" rowspan="2">${fmtNumRaw(8)}</td>
+                <td colspan="3">अ.क्र. ${fmtNumRaw(6)} येथील मूळ वेतनास <strong>${fmtNumRaw(calc.factor, 2)}</strong> ने गुणून येणारी रक्कम</td>
+              </tr>
+              <tr>
+                <td style="text-align:center;">
+                  <strong>${fmtNumRaw(calc.pre2016Basic)}</strong> &nbsp;×&nbsp; <strong>${fmtNumRaw(calc.factor, 2)}</strong> &nbsp;=&nbsp; <strong>${fmtNumRaw(calc.multiplied, calc.multiplied % 1 === 0 ? 0 : 2)}</strong>
+                </td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.multiplied, calc.multiplied % 1 === 0 ? 0 : 2)}</td>
+              </tr>
+              <tr>
+                <td class="sr">${fmtNumRaw(9)}</td>
+                <td>अनुज्ञेय वेतन स्तराच्या सेलमधील अनुक्रमांक ${fmtNumRaw(8)} येथील रकमेइतकी अथवा त्यापुढील रक्कम</td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.revisedBasic)}</td>
+              </tr>
+              <tr>
+                <td class="sr">${fmtNumRaw(10)}</td>
+                <td>अनुक्रमांक ${fmtNumRaw(9)} नुसार येणारे सुधारित मूळ वेतन</td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.revisedBasic)}</td>
+              </tr>
+              <tr>
+                <td class="sr">${fmtNumRaw(11)}</td>
+                <td>वेतन एकवटण्याच्या परिणामी मंजूर वेतनवाढ (लागू असल्यास) (नियम ${fmtNumRaw(7)} (अ) खालील पहिले परंतुक)</td>
+                <td colspan="2" class="val">${esc(fmtDisplayText(state.item11.trim() || "निरंक"))}</td>
+              </tr>
+              <tr>
+                <td class="sr">${fmtNumRaw(12)}</td>
+                <td>नियम ${fmtNumRaw(7)} (अ) खालील दुसऱ्या परंतुकान्वये कुंठीतेमुळे मंजूर वेतनवाढ (लागू असल्यास)</td>
+                <td colspan="2" class="val">${esc(fmtDisplayText(state.item12.trim() || "निरंक"))}</td>
+              </tr>
+              <tr>
+                <td class="sr">${fmtNumRaw(13)}</td>
+                <td>कनिष्ठ कर्मचाऱ्याइतके उंचावून दिलेले वेतन असल्यास (नियम ${fmtNumRaw(7)} खालील टीप ${fmtNumRaw(5)} व ${fmtNumRaw(8)}) कनिष्ठ कर्मचाऱ्याचे नाव व वेतन स्पष्टपणे दर्शवण्यात यावे</td>
+                <td colspan="2" class="val">${esc(fmtDisplayText(state.item13.trim() || "निरंक"))}</td>
+              </tr>
+              <tr>
+                <td class="sr">${fmtNumRaw(14)}</td>
+                <td>स्थानापन्न पदाचे वेतन कायम पदाच्या वेतनापेक्षा कमी निश्चित होत असेल अशा प्रकरणी कायम पदाच्या अनुषंगाने निश्चिती होणारे सुधारित वेतन असल्यास (नियम ${fmtNumRaw(7)}(${fmtNumRaw(2)}))</td>
+                <td colspan="2" class="val">${esc(fmtDisplayText(state.item14.trim() || "निरंक"))}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <table class="gov-table ann1-part2 print-break-before">
+            <colgroup>
+              <col style="width: 6%;" />
+              <col style="width: 48%;" />
+              <col style="width: 23%;" />
+              <col style="width: 23%;" />
+            </colgroup>
+            <tbody>
+              <tr>
+                <td class="sr">${fmtNumRaw(15)}</td>
+                <td>वैयक्तिक वेतन, असल्यास (नियम ${fmtNumRaw(7)} खालील टीप ${fmtNumRaw(4)} व ${fmtNumRaw(6)})</td>
+                <td colspan="2" class="val">${esc(fmtDisplayText(state.item15.trim() || "निरंक"))}</td>
+              </tr>
+              <tr>
+                <td class="sr" rowspan="4">${fmtNumRaw(16)}</td>
+                <td colspan="3">दिनांक <strong>${esc(effDateStr)}</strong> रोजी सुधारित वित्तलब्धी</td>
+              </tr>
+              <tr>
+                <td class="sub-indent">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span>अ) सुधारित वेतन</span><span>रु.</span>
+                  </div>
+                </td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.revisedBasic)}</td>
+              </tr>
+              <tr>
+                <td class="sub-indent">ब) महागाई भत्ता दि. <strong>${esc(effDateStr)}</strong> रोजी <strong>${fmtNumRaw(calc.daPercent, 2)}%</strong> सुधारित दराने</td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.daAmount)}</td>
+              </tr>
+              <tr>
+                <td class="sub-indent">क) एकूण वित्तलब्धी (अ + ब)</td>
+                <td colspan="2" class="num">${fmtNumRaw(calc.revisedTotal)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:16px;margin-bottom:6px;font-size:9.8pt;font-weight:700;">
+            ${fmtNumRaw(17)}) पुढील वेतनवाढीचा दिनांक म.ना.से. (सु.वे.) नियम, ${fmtNumRaw(2019)} मधील नियम ${fmtNumRaw(10)} आणि वेतनवाढीनंतरचे वेतन :-
+          </div>
+          <table class="inc-table">
+            <thead>
+              <tr>
+                <th style="width:36px;">अ.क्र.</th>
+                <th style="width:94px;">वेतनवाढीचा<br />दिनांक</th>
+                <th style="width:82px;">वेतनश्रेणीमधील<br />वेतन</th>
+                <th style="width:20px;">+</th>
+                <th style="width:66px;">वेतनवाढ<br />${fmtNumRaw(3)}%</th>
+                <th style="width:76px;">एकूण<br />वेतन</th>
+                <th style="width:58px;">वेतन<br />स्तर</th>
+                <th style="width:72px;">वेतन मॅट्रिक्स<br />लेव्हल (सेल)</th>
+                <th>शेरा</th>
+              </tr>
+            </thead>
+            <tbody>${incRowsHtml}</tbody>
+          </table>
+
+          <div class="ann1-sign-row" style="margin-top:56px;">
+            <div class="ann1-sign-box">
+              <div class="ann1-sign-line"></div>
+              <div>${esc(state.accountantLabel.trim() || "लेखाधिकारी")}</div>
+            </div>
+            <div class="ann1-sign-box">
+              <div class="ann1-sign-line"></div>
+              <div>${esc(state.headLabel.trim() || "मुख्याध्यापक")}</div>
+            </div>
+          </div>
+        `;
+
+        /* ---------- PAGE 3: UNDERTAKING (वचनपत्र) ---------- */
+        const verbPromise = isFemale ? "देते" : "देतो";
+        document.getElementById("page3").innerHTML = `
+          <div class="page-tag">पृष्ठ ${fmtNumRaw(3)} / ${fmtNumRaw(4)}</div>
+          ${grBlockHtml}
+          <div class="doc-title-center" style="margin-top:24px;font-size:15pt;text-decoration:underline;">वचनपत्र</div>
+
+          <div class="undertaking-box">
+            <div class="u-name-line">मी, ${esc(emp)}</div>
+            <div class="u-body">
+              असे वचन ${verbPromise} की, चुकीच्या वेतन निश्चितीमुळे किंवा पुढे वेतननिश्चितीमध्ये विसंगती आढळून आल्यामुळे
+              मला अतिप्रदान झाल्याचे निदर्शनास आल्यास ते भविष्यात मला प्रदान करण्यात येणाऱ्या रकमेतून
+              समायोजित करून किंवा इतर प्रकारे मी शासनास परत करेन.
+            </div>
+
+            <div class="u-sign-grid">
+              <div>
+                <div>दिनांक : ${formDateStr ? `<strong>${esc(formDateStr)}</strong>` : `<span class="blank-fill"></span>`}</div>
+                <div>ठिकाण : ${placeStr ? `<strong>${esc(placeStr)}</strong>` : `<span class="blank-fill"></span>`}</div>
+              </div>
+              <div class="u-sign-right">
+                <div class="u-sign-space"></div>
+                <div>सही : <span class="blank-fill wide"></span></div>
+                <div>नाव : <strong>${esc(emp)}</strong></div>
+                <div>पदनाम : <strong>${esc(desig)}</strong></div>
+              </div>
+            </div>
+
+            <div class="u-office-footer">${esc(office)}</div>
+          </div>
+        `;
+
+        /* ---------- PAGE 4: ANNEXURE - IV (विकल्पाचा नमुना) ---------- */
+        const verbChoose = isFemale ? "करते" : "करतो";
+        const opt1Cls =
+          state.optionChoice === "1"
+            ? "opt-choice selected-choice"
+            : state.optionChoice === "2"
+              ? "opt-choice struck-choice"
+              : "opt-choice";
+        const opt2Cls =
+          state.optionChoice === "2"
+            ? "opt-choice selected-choice"
+            : state.optionChoice === "1"
+              ? "opt-choice struck-choice"
+              : "opt-choice";
+
+        document.getElementById("page4").innerHTML = `
+          <div class="page-tag">पृष्ठ ${fmtNumRaw(4)} / ${fmtNumRaw(4)}</div>
+          ${grBlockHtml}
+          <div class="doc-title-center" style="margin-bottom:2px;">जोडपत्र - चार</div>
+          <div class="doc-subtitle-center">विकल्पाचा नमुना</div>
+          <div class="doc-subtitle-center" style="font-size:10pt;margin-bottom:10px;">(पहा नियम ${fmtNumRaw(6)} (${fmtNumRaw(1)}))</div>
+
+          <table class="gov-table">
+            <colgroup>
+              <col style="width: 5%;" />
+              <col style="width: 5%;" />
+              <col style="width: 42%;" />
+              <col style="width: 14%;" />
+              <col style="width: 17%;" />
+              <col style="width: 17%;" />
+            </colgroup>
+            <tbody>
+              <tr>
+                <td class="sr" rowspan="5">${fmtNumRaw(1)}</td>
+                <td class="sr">अ</td>
+                <td>कर्मचाऱ्याचे नाव</td>
+                <td colspan="3" class="name-cell">${esc(emp)}</td>
+              </tr>
+              <tr>
+                <td class="sr">ब</td>
+                <td>धारण केलेले पद</td>
+                <td colspan="3" class="val">${esc(desig)}</td>
+              </tr>
+              <tr>
+                <td class="sr">क</td>
+                <td>विद्यमान वेतनश्रेणी</td>
+                <td class="val">&nbsp;</td>
+                <td class="num">${scaleMinStr}</td>
+                <td class="num">${scaleMaxStr}</td>
+              </tr>
+              <tr>
+                <td class="sr">ड</td>
+                <td>सुधारित वेतन संरचना - वेतन मॅट्रिक्स व वेतनश्रेणी</td>
+                <td class="val">${esc(levelStr)}</td>
+                <td class="num">${scaleMinStr}</td>
+                <td class="num">${scaleMaxStr}</td>
+              </tr>
+              <tr>
+                <td class="sr">इ</td>
+                <td>कार्यालयाचे / आस्थापनेचे नाव</td>
+                <td colspan="3" class="name-cell">${esc(office)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="opt-body">
+            <div class="opt-para">
+              <strong>${fmtNumRaw(2)}.</strong> &nbsp;मी, <strong>${esc(emp)}</strong>, याद्वारे :-
+            </div>
+
+            <div class="${opt1Cls}">
+              ${fmtNumRaw(1)}) दिनांक <strong>${esc(effDateStr)}</strong> पासून सुधारित वेतन संरचनेत येण्याची निवड ${verbChoose}.
+            </div>
+
+            <div class="${opt2Cls}">
+              ${fmtNumRaw(2)}) मी धारण करीत असलेल्या पदाची विद्यमान वेतनश्रेणी पुढीलप्रमाणे चालू ठेवण्याची निवड ${verbChoose} :
+              <ul class="opt-bullets">
+                <li>* माझ्या पुढील वेतनवाढीच्या दिनांकापर्यंत</li>
+                <li>* माझे वेतन रुपये :- ${state.optionPayRs.trim() ? `<strong>${esc(fmtDisplayText(state.optionPayRs.trim()))}</strong>` : `<span class="blank-fill"></span>`}</li>
+                <li>* मी पद रिक्त करेपर्यंत किंवा विद्यमान वेतनश्रेणीत वेतन घेण्याचे बंद करेपर्यंत</li>
+              </ul>
+            </div>
+
+            <div class="opt-para" style="margin-top:8px;">
+              <strong>${fmtNumRaw(3)}.</strong> &nbsp;हा विकल्प अंतिम असून, त्यामध्ये या दिनांकानंतर सुधारणा करण्यात येणार नाही.
+            </div>
+          </div>
+
+          <div class="opt-sign-grid">
+            <div>
+              <div>दिनांक : ${formDateStr ? `<strong>${esc(formDateStr)}</strong>` : `<span class="blank-fill"></span>`}</div>
+              <div>ठिकाण : ${placeStr ? `<strong>${esc(placeStr)}</strong>` : `<span class="blank-fill"></span>`}</div>
+            </div>
+            <div style="min-width:230px;">
+              <div>सही : <span class="blank-fill wide"></span></div>
+              <div>नाव : <strong>${esc(emp)}</strong></div>
+            </div>
+          </div>
+
+          <div class="office-only-box">
+            <div class="office-only-title">केवळ कार्यालयाने भरावयाचे</div>
+            <div>
+              प्रमाणित करण्यात येते की, <strong>${esc(postStatus)}</strong> पद धारण करीत असलेल्या
+              <strong>${esc(emp)}</strong> यांनी हा विकल्प यथोचितरित्या स्वाक्षरीसह व विहित दिनांकापूर्वी
+              मला सादर केला आहे.
+            </div>
+            <div class="office-only-sign">
+              <div>
+                <div>दिनांक : ${formDateStr ? `<strong>${esc(formDateStr)}</strong>` : `<span class="blank-fill"></span>`}</div>
+                <div>ठिकाण : ${placeStr ? `<strong>${esc(placeStr)}</strong>` : `<span class="blank-fill"></span>`}</div>
+              </div>
+              <div style="text-align:center;min-width:190px;">
+                <div style="height:28px;"></div>
+                <div>सही</div>
+                <div>${esc(state.headLabel.trim() || "मुख्याध्यापक")}</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              कार्यालयाचे नाव : <strong>${esc(office)}</strong>
+            </div>
+          </div>
+        `;
+
+        // Sync visibility of A4 pages & dynamic PDF filename title
+        applyPageView();
+        updateDocumentTitle();
+      }
+
+      const DEFAULT_DOC_TITLE = "वेतन निश्चिती स्वयंचलित प्रणाली (७ वा वेतन आयोग - महाराष्ट्र)";
+
+      function sanitizeFilePart(str) {
+        return String(str || "")
+          .replace(/[\\/:*?"<>|]/g, " ")
+          .replace(/[–—]/g, "-")
+          .replace(/\s+/g, " ")
+          .replace(/\.+$/g, "")
+          .trim();
+      }
+
+      function updateDocumentTitle() {
+        const empPart = sanitizeFilePart(state.employeeName);
+        const officePart = sanitizeFilePart(state.officeName);
+        if (empPart && officePart) {
+          document.title = `वेतन निश्चिती - ${empPart} - ${officePart}`;
+        } else if (empPart) {
+          document.title = `वेतन निश्चिती - ${empPart}`;
+        } else if (officePart) {
+          document.title = `वेतन निश्चिती - ${officePart}`;
+        } else {
+          document.title = DEFAULT_DOC_TITLE;
+        }
+      }
+
+      function buildDefaultLetterBody(s, isFemale, desig, emp) {
+        const probLabel = s.probationLabel.trim() || "शिक्षण सेवक";
+        const probYears = s.probationYears.trim() || "३ वर्षांचा";
+        const authority = s.sanctionAuthority.trim() || "मा. शिक्षणाधिकारीसो";
+        const orderTxt = s.sanctionOrder.trim()
+          ? ` (${s.sanctionOrder.trim()})`
+          : "";
+        const poss = isFemale ? "यांची" : "यांचा";
+        const done = isFemale ? "पूर्ण झाली" : "पूर्ण झाला";
+        const pron = isFemale ? "त्या" : "ते";
+        const them = isFemale ? "त्यांना" : "त्यांना";
+        const their = isFemale ? "त्यांची" : "त्यांचे";
+        return `उपरोक्त विषयास अनुसरून आमच्या शाळेतील ${desig} ${emp} ${poss} ${probLabel} ${probYears} कालावधी ${done} असून ${pron} आता नियमित वेतन श्रेणीस पात्र होत आहेत. ${them} ${authority} यांचेकडून नियमित वेतनश्रेणीस मान्यता मिळाली असून${orderTxt} ${their} नियमित वेतन श्रेणी वेतन निश्चिती करून मिळणेबाबत आपणास नम्र विनंती आहे.`;
+      }
+
+      function syncRemarkInputs(schedule) {
+        const wrap = document.getElementById("incRemarksList");
+        if (wrap.childElementCount === schedule.length) {
+          schedule.forEach((r, idx) => {
+            const label = wrap.children[idx].querySelector("span");
+            if (label) label.textContent = `ओळ ${fmtNumRaw(r.sr)} (${fmtDate(r.dateIso)})`;
+          });
+          return;
+        }
+        wrap.innerHTML = "";
+        schedule.forEach((r, idx) => {
+          const row = document.createElement("div");
+          row.className = "inc-remark-row";
+          const lbl = document.createElement("span");
+          lbl.textContent = `ओळ ${fmtNumRaw(r.sr)} (${fmtDate(r.dateIso)})`;
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.placeholder = "शेरा (ऐच्छिक)";
+          inp.value = (state.incRemarks && state.incRemarks[idx]) || "";
+          inp.addEventListener("input", () => {
+            if (!Array.isArray(state.incRemarks)) state.incRemarks = [];
+            state.incRemarks[idx] = inp.value;
+            renderAll();
+          });
+          row.appendChild(lbl);
+          row.appendChild(inp);
+          wrap.appendChild(row);
+        });
+      }
+
+      function applyPageView() {
+        ["page1", "page2", "page3", "page4"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (activePageView === "all" || activePageView === id) {
+            el.classList.remove("hidden-view");
+          } else {
+            el.classList.add("hidden-view");
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         Form <-> State Binding
+      --------------------------------------------------------------- */
+      const TEXT_FIELDS = [
+        "officeName", "officePlace", "formDate", "headLabel", "accountantLabel",
+        "employeeName", "designation", "gender", "postStatus", "postDate",
+        "effectiveDate", "payLevel", "scaleMin", "scaleMax", "oldGrade",
+        "existingBasic", "existingDA", "pre2016Basic", "fitmentFactor",
+        "daPercent", "incCycle", "incCount", "incManualDate",
+        "item11", "item12", "item13", "item14", "item15",
+        "grLine1", "grLine2", "letterheadGapMm", "letterRefNo", "letterDate", "recipientLines",
+        "letterSubject", "probationLabel", "probationYears", "sanctionAuthority",
+        "sanctionOrder", "letterBodyCustom", "optionChoice", "optionPayRs"
+      ];
+
+      function writeStateToForm() {
+        TEXT_FIELDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = state[id] ?? "";
+        });
+        document.getElementById("showLetterhead").checked = Boolean(state.showLetterhead);
+        document.getElementById("showEnclosures").checked = Boolean(state.showEnclosures);
+        document.getElementById("cellSelect").dataset.levelKey = "";
+      }
+
+      function bindFormListeners() {
+        TEXT_FIELDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const evt = el.tagName === "SELECT" || el.type === "date" ? "change" : "input";
+          el.addEventListener(evt, () => {
+            if (id === "payLevel") {
+              state.payLevel = el.value;
+              const lvl = LEVEL_MAP.get(el.value);
+              if (lvl) {
+                state.scaleMin = lvl.min;
+                state.scaleMax = lvl.max;
+                document.getElementById("scaleMin").value = lvl.min;
+                document.getElementById("scaleMax").value = lvl.max;
+                state.cellIndex = "auto";
+              }
+            } else if (id === "pre2016Basic" || id === "fitmentFactor") {
+              state[id] = el.value;
+              state.cellIndex = "auto";
+            } else {
+              state[id] = el.value;
+            }
+            renderAll();
+          });
+        });
+
+        document.getElementById("cellSelect").addEventListener("change", (e) => {
+          state.cellIndex = e.target.value;
+          renderAll();
+        });
+
+        document.getElementById("showLetterhead").addEventListener("change", (e) => {
+          state.showLetterhead = e.target.checked;
+          renderAll();
+        });
+
+        document.getElementById("showEnclosures").addEventListener("change", (e) => {
+          state.showEnclosures = e.target.checked;
+          renderAll();
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         Dakhala Portal Auth & Per-School Scoping
+      --------------------------------------------------------------- */
+      let portalSchoolUser = "";
+      let portalSchoolName = "";
+
+      function getRecordsStorageKey() {
+        const slug = String(portalSchoolUser || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9._-]/g, "");
+        return slug ? `vetan_nishchiti_records_${slug}` : STORAGE_KEY_RECORDS;
+      }
+
+      function applyPortalSchool(username, schoolName, badgeText) {
+        portalSchoolUser = String(username || "").trim();
+        portalSchoolName = String(schoolName || "").trim();
+        const badge = document.getElementById("portalSchoolBadge");
+        if (badge) {
+          badge.textContent = badgeText || (portalSchoolName
+            ? `🏫 शाळा: ${portalSchoolName}${portalSchoolUser ? ` (${portalSchoolUser})` : ""}`
+            : "🏫 दाखला पोर्टल - वेतन निश्चिती");
+        }
+        if (portalSchoolName && !String(state.officeName || "").trim()) {
+          state.officeName = portalSchoolName;
+          const offEl = document.getElementById("officeName");
+          if (offEl) offEl.value = portalSchoolName;
+        }
+        refreshSavedDropdown("");
+        renderAll();
+      }
+
+      function showAuthGate(icon, title, msg, showLoginBtn) {
+        const gate = document.getElementById("authGate");
+        if (!gate) return;
+        document.getElementById("authGateIcon").textContent = icon;
+        document.getElementById("authGateTitle").textContent = title;
+        document.getElementById("authGateMsg").textContent = msg;
+        document.getElementById("authGateBtn").style.display = showLoginBtn ? "inline-flex" : "none";
+        gate.classList.add("open");
+      }
+
+      function hideAuthGate() {
+        const gate = document.getElementById("authGate");
+        if (gate) gate.classList.remove("open");
+      }
+
+      function initDakhalaAuthGate() {
+        const urlP = new URLSearchParams(window.location.search);
+        const paramSchool = String(urlP.get("school") || "").trim();
+        const paramName = String(urlP.get("name") || "").trim();
+        const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+
+        // Local offline file:// mode: keep usable with subtle badge
+        if (!isHttp || typeof firebase === "undefined") {
+          hideAuthGate();
+          applyPortalSchool(
+            paramSchool,
+            paramName,
+            paramName ? `🏫 शाळा: ${paramName} (ऑफलाईन मोड)` : "💾 ऑफलाईन लोकल मोड"
+          );
+          return;
+        }
+
+        // Online mode (GitHub Pages / HTTPS): strictly require Dakhala Firebase Auth login
+        showAuthGate("⏳", "लॉगिन तपासत आहे...", "दाखला पोर्टलचे सुरक्षित लॉगिन सत्र तपासले जात आहे.", false);
+        try {
+          const mCfg = {
+            apiKey: "AIzaSyCN27OjqcwG3Jiv2AnGev2Sq3O5c6ifKGw",
+            authDomain: "schoolportal-da564.firebaseapp.com",
+            projectId: "schoolportal-da564",
+            storageBucket: "schoolportal-da564.firebasestorage.app",
+            messagingSenderId: "133664185292",
+            appId: "1:133664185292:web:9b8a0296ec45ba50c0db69",
+            measurementId: "G-EN95HD2G5P"
+          };
+          if (!firebase.apps.length) firebase.initializeApp(mCfg);
+          const db = firebase.firestore();
+          firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+          firebase.auth().onAuthStateChanged(async (user) => {
+            if (!user) {
+              showAuthGate(
+                "🔐",
+                "शाळा लॉगिन आवश्यक",
+                "वेतन निश्चिती प्रणाली फक्त दाखला पोर्टलमध्ये लॉगिन केल्यानंतरच उपलब्ध आहे. कृपया आधी लॉगिन करा.",
+                true
+              );
+              return;
+            }
+            try {
+              const uSnap = await db.collection("users").doc(user.uid).get();
+              if (!uSnap.exists || uSnap.data().active !== true) {
+                showAuthGate(
+                  "⚠",
+                  "खाते सक्रिय नाही",
+                  "तुमचे शाळा खाते सध्या सक्रिय नाही. कृपया प्रशासकांशी संपर्क साधा किंवा पुन्हा लॉगिन करा.",
+                  true
+                );
+                return;
+              }
+              const ud = uSnap.data();
+              // Security: only master admin can switch target school via URL param
+              let resolvedUser = String(ud.username || "").trim();
+              let resolvedName = String(ud.schoolName || resolvedUser).trim();
+              if (ud.role === "master" && paramSchool) {
+                resolvedUser = paramSchool;
+                resolvedName = paramName || paramSchool;
+              }
+              hideAuthGate();
+              applyPortalSchool(resolvedUser, resolvedName, "");
+            } catch (err) {
+              console.error("Fixation auth check error:", err);
+              showAuthGate(
+                "⚠",
+                "लॉगिन तपासणीत अडचण",
+                "इंटरनेट किंवा सर्व्हर संपर्क तपासा आणि पुन्हा प्रयत्न करा.",
+                true
+              );
+            }
+          });
+        } catch (err) {
+          console.error("Fixation Firebase init error:", err);
+          showAuthGate(
+            "⚠",
+            "लॉगिन सेवा उपलब्ध नाही",
+            "कृपया इंटरनेट तपासून पुन्हा दाखला पोर्टलवरून उघडा.",
+            true
+          );
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         LocalStorage Saved Employees & JSON Backup
+      --------------------------------------------------------------- */
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(getRecordsStorageKey());
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveRecords(list) {
+        try {
+          localStorage.setItem(getRecordsStorageKey(), JSON.stringify(list));
+        } catch {
+          showToast("ब्राउझर स्टोरेज उपलब्ध नाही!");
+        }
+      }
+
+      function refreshSavedDropdown(selectedId = "") {
+        const list = loadRecords();
+        const sel = document.getElementById("savedRecordsSelect");
+        sel.innerHTML = `<option value="">- जतन केलेला कर्मचारी निवडा -</option>`;
+        list.forEach((rec) => {
+          const opt = document.createElement("option");
+          opt.value = rec.id;
+          opt.textContent = `${rec.name} (${rec.designation || ""} • ${rec.payLevel || ""})`;
+          sel.appendChild(opt);
+        });
+        if (selectedId) sel.value = selectedId;
+        document.getElementById("savedCountBadge").textContent = `${fmtNumRaw(list.length)} जतन`;
+      }
+
+      function handleSaveRecord() {
+        const name = (state.employeeName || "").trim();
+        if (!name) {
+          showToast("कृपया आधी कर्मचाऱ्याचे नाव टाका.");
+          document.getElementById("employeeName").focus();
+          return;
+        }
+        const list = loadRecords();
+        const existingIdx = list.findIndex((r) => r.name === name);
+        const rec = {
+          id: existingIdx >= 0 ? list[existingIdx].id : `emp_${Date.now()}`,
+          name,
+          designation: state.designation,
+          payLevel: state.payLevel,
+          savedAt: new Date().toISOString(),
+          data: { ...state }
+        };
+        if (existingIdx >= 0) {
+          list[existingIdx] = rec;
+        } else {
+          list.unshift(rec);
+        }
+        saveRecords(list);
+        refreshSavedDropdown(rec.id);
+        showToast(`"${name}" यांची माहिती जतन झाली!`);
+      }
+
+      /* ---------------------------------------------------------------
+         Init UI Controls
+      --------------------------------------------------------------- */
+      function init() {
+        // Populate Pay Level dropdown
+        const levelSel = document.getElementById("payLevel");
+        PAY_LEVELS.forEach((l) => {
+          const opt = document.createElement("option");
+          opt.value = l.code;
+          opt.textContent = `${l.code} : ₹${l.min.toLocaleString("en-IN")} - ₹${l.max.toLocaleString("en-IN")}  (${l.hint})`;
+          levelSel.appendChild(opt);
+        });
+
+        // Load numeral & font preferences
+        try {
+          const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS) || "{}");
+          if (savedSettings.numeralMode === "en" || savedSettings.numeralMode === "mr") {
+            numeralMode = savedSettings.numeralMode;
+          }
+          if (savedSettings.fontMode === "sakal" || savedSettings.fontMode === "surekh") {
+            fontMode = savedSettings.fontMode;
+          }
+        } catch { /* ignore */ }
+
+        document.body.dataset.font = fontMode;
+        document.getElementById("btnFontSakal").classList.toggle("active", fontMode === "sakal");
+        document.getElementById("btnFontSurekh").classList.toggle("active", fontMode === "surekh");
+        document.getElementById("btnNumMr").classList.toggle("active", numeralMode === "mr");
+        document.getElementById("btnNumEn").classList.toggle("active", numeralMode === "en");
+
+        function persistSettings() {
+          try {
+            localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({ numeralMode, fontMode }));
+          } catch { /* ignore */ }
+        }
+
+        // Tabs (Sidebar)
+        document.querySelectorAll(".form-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".form-tab").forEach((b) => {
+              b.classList.remove("active");
+              b.setAttribute("aria-selected", "false");
+            });
+            document.querySelectorAll(".form-pane").forEach((p) => p.classList.remove("active"));
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+            document.getElementById(btn.dataset.tab).classList.add("active");
+          });
+        });
+
+        // Page Switcher Pills
+        document.querySelectorAll(".page-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".page-pill").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activePageView = btn.dataset.page;
+            applyPageView();
+          });
+        });
+
+        // Font Mode Toggle
+        document.querySelectorAll(".font-toggle button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            fontMode = btn.dataset.font;
+            document.body.dataset.font = fontMode;
+            document.querySelectorAll(".font-toggle button").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            persistSettings();
+            showToast(fontMode === "sakal" ? "फॉन्ट: Sakal Marathi लागू केला." : "फॉन्ट: DVOT-SurekhMR लागू केला.");
+          });
+        });
+
+        // Numeral Mode Toggle
+        document.querySelectorAll(".numeral-toggle:not(.font-toggle) button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            numeralMode = btn.dataset.num;
+            document.querySelectorAll(".numeral-toggle:not(.font-toggle) button").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            persistSettings();
+            refreshSavedDropdown(document.getElementById("savedRecordsSelect").value);
+            renderAll();
+          });
+        });
+
+        // New / Clear Form
+        document.getElementById("btnNewBlank").addEventListener("click", () => {
+          state = {
+            ...DEFAULT_STATE,
+            officeName: portalSchoolName || "",
+            incRemarks: []
+          };
+          writeStateToForm();
+          renderAll();
+          document.getElementById("employeeName").focus();
+          showToast("सर्व माहिती क्लिअर केली - नवीन कोरा फॉर्म तयार!");
+        });
+
+        // Save / Load / Delete
+        document.getElementById("btnSaveRecord").addEventListener("click", handleSaveRecord);
+
+        document.getElementById("savedRecordsSelect").addEventListener("change", (e) => {
+          const id = e.target.value;
+          if (!id) return;
+          const rec = loadRecords().find((r) => r.id === id);
+          if (rec && rec.data) {
+            state = { ...DEFAULT_STATE, ...rec.data };
+            writeStateToForm();
+            renderAll();
+            showToast(`"${rec.name}" यांची माहिती उघडली.`);
+          }
+        });
+
+        document.getElementById("btnDeleteRecord").addEventListener("click", () => {
+          const sel = document.getElementById("savedRecordsSelect");
+          const id = sel.value;
+          if (!id) {
+            showToast("हटवण्यासाठी आधी जतन केलेला कर्मचारी निवडा.");
+            return;
+          }
+          const list = loadRecords();
+          const target = list.find((r) => r.id === id);
+          if (!target) return;
+          if (!confirm(`"${target.name}" यांची जतन केलेली नोंद हटवायची का?`)) return;
+          saveRecords(list.filter((r) => r.id !== id));
+          refreshSavedDropdown("");
+          showToast("नोंद हटवली.");
+        });
+
+        // Print buttons
+        let restoreViewAfterPrint = null;
+        window.addEventListener("afterprint", () => {
+          if (restoreViewAfterPrint !== null) {
+            activePageView = restoreViewAfterPrint;
+            restoreViewAfterPrint = null;
+            applyPageView();
+          }
+        });
+
+        window.addEventListener("beforeprint", updateDocumentTitle);
+
+        document.getElementById("btnPrintAll").addEventListener("click", () => {
+          updateDocumentTitle();
+          restoreViewAfterPrint = activePageView;
+          activePageView = "all";
+          applyPageView();
+          window.print();
+        });
+
+        document.getElementById("btnPrintCurrent").addEventListener("click", () => {
+          updateDocumentTitle();
+          window.print();
+        });
+
+        // JSON Backup Export / Import
+        document.getElementById("btnExportJson").addEventListener("click", () => {
+          const payload = {
+            exportedAt: new Date().toISOString(),
+            current: state,
+            records: loadRecords()
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `vetan-nishchiti-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("JSON बॅकअप डाउनलोड झाला.");
+        });
+
+        document.getElementById("btnImportJson").addEventListener("click", () => {
+          document.getElementById("importFileInput").click();
+        });
+
+        document.getElementById("importFileInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (Array.isArray(parsed.records)) {
+                saveRecords(parsed.records);
+              }
+              if (parsed.current) {
+                state = { ...DEFAULT_STATE, ...parsed.current };
+                writeStateToForm();
+              }
+              refreshSavedDropdown("");
+              renderAll();
+              showToast("बॅकअप यशस्वीरित्या रिस्टोअर झाला!");
+            } catch {
+              showToast("अवैध JSON फाईल!");
+            }
+            e.target.value = "";
+          };
+          reader.readAsText(file);
+        });
+
+        bindFormListeners();
+        writeStateToForm();
+        refreshSavedDropdown("");
+        renderAll();
+        initDakhalaAuthGate();
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
