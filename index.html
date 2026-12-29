@@ -6,6 +6,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d73">
+<link rel="manifest" href="/Dakhala/manifest.webmanifest">
+<link rel="icon" href="/Dakhala/icons/edost-icon.svg" type="image/svg+xml">
     <title>School Management & Certificate Portal - Master & School Admin</title>
     
     <!-- Sakal Marathi: 'fonts' फोल्डरमध्ये SakalMarathi.ttf/.woff2 फाईल अपलोड करा -->
@@ -3421,10 +3424,47 @@ body:not(.app-logged-in):not(.public-teacher-mode)::after{
         const table=document.getElementById('printHistoryTable'); if(!table)return;
         const type=document.getElementById('printReportType')?.value||'सर्व', from=document.getElementById('printReportFrom')?.value||'सुरुवात', to=document.getElementById('printReportTo')?.value||'आजपर्यंत';
         const win=window.open('','_blank'); if(!win){alert('प्रिंट विंडो उघडता आली नाही. पॉप-अप परवानगी तपासा.');return;}
-        win.document.write('<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>प्रिंट हिस्ट्री रिपोर्ट</title>' + (window.SAKAL_FONT_STYLE_HTML || '') + '<style>@page{size:A4 landscape;margin:12mm}body{font-family:"Sakal Marathi","Tiro Devanagari Marathi","Noto Sans Devanagari","Nirmala UI",sans-serif;color:#111}h2,p{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #555;padding:7px;text-align:left}th{background:#eee}</style></head><body><h2>प्रिंट हिस्ट्री रिपोर्ट</h2><p>प्रकार: '+escapePrintReport(type)+' | दिनांक: '+escapePrintReport(from)+' ते '+escapePrintReport(to)+'</p>'+table.outerHTML+'<script>window.onload=function(){window.print();};<\/script></body></html>');
-        win.document.close();
-    }
-    </script>
+        win.document.write('<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><title>प्रिंट हिस्ट्री रिपोर्ट</title>' + (window.SAKAL_FONT_STYLE_HTML || '') + '<style>@page{size:A4 landscape;margin:12mm}body{font-family:"Sakal Marathi","Tiro Devanagari Marathi","Noto Sans Devanagari","Nirmala UI",sans-serif;color:#111}h2,p{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #555;padding:7px;text-align:left}th{background:#eee}</style></head><body><h2>प्रिंट हिस्ट्री रिपोर्ट</h2><p>प्रकार: '+escapePrintReport(type)+' | दिनांक: '+escapePrintReport(from)+' ते '+escapePrintReport(to)+'</p>'+table.outerHTML+'<script>window.onload=function(){window.print();};<\/script>
+<script id="dakhala-pwa-bootstrap">
+(function(){
+  // Small connection/install status; never displays school or student data.
+  var bar=document.createElement('div');
+  bar.id='dakhalaPwaStatus';
+  bar.setAttribute('role','status');
+  bar.style.cssText='position:fixed;z-index:99999;right:10px;bottom:10px;max-width:calc(100vw - 20px);padding:7px 11px;border-radius:20px;background:#123d73;color:#fff;font:600 12px system-ui,sans-serif;box-shadow:0 3px 14px #0002;display:flex;gap:9px;align-items:center';
+  var label=document.createElement('span');
+  var install=document.createElement('button');
+  install.type='button'; install.textContent='Install App';
+  install.style.cssText='display:none;border:0;border-radius:14px;padding:5px 10px;background:#fff;color:#123d73;font-weight:700;cursor:pointer;width:auto';
+  bar.append(label,install);
+  document.addEventListener('DOMContentLoaded',function(){ document.body.appendChild(bar); update(); });
+  function update(){
+    label.textContent=navigator.onLine?'● Online':'● Offline — उपलब्ध जतन केलेला डेटा वापरा';
+    bar.style.background=navigator.onLine?'#123d73':'#8a4b08';
+  }
+  window.addEventListener('online',update);
+  window.addEventListener('offline',update);
+  var installEvent=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); installEvent=e; install.style.display='inline-block';
+  });
+  install.addEventListener('click',async function(){
+    if(!installEvent)return;
+    installEvent.prompt();
+    try{await installEvent.userChoice;}catch(_){}
+    installEvent=null; install.style.display='none';
+  });
+  window.addEventListener('appinstalled',function(){install.style.display='none';});
+  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('/Dakhala/sw.js',{scope:'/Dakhala/'})
+        .then(function(reg){ console.info('Dakhala PWA ready',reg.scope); })
+        .catch(function(err){ console.warn('Dakhala PWA registration failed:',err); });
+    });
+  }
+  update();
+})();
+</script>
 
 <script id="english-leaving-certificate-module">
 (function(){
@@ -4580,6 +4620,19 @@ body:not(.app-logged-in):not(.public-teacher-mode)::after{
 
   firebase.initializeApp(firebaseConfig);
   const db = firebase.firestore();
+  // Dakhala Firestore offline persistence: cached reads + queued writes.
+  // Firestore remains the cloud source of truth; no separate sync database is created.
+  const dakhalaFirestorePersistence = db.enablePersistence({ synchronizeTabs: true })
+    .then(() => { console.info('Dakhala Firestore offline persistence enabled'); return true; })
+    .catch((err) => {
+      console.warn('Dakhala Firestore offline persistence unavailable:', err && err.code, err);
+      return false;
+    });
+  window.addEventListener('online', function(){
+    if (db && typeof db.enableNetwork === 'function') {
+      db.enableNetwork().catch(function(err){ console.warn('Firestore reconnect:', err); });
+    }
+  });
   const auth = firebase.auth();
   auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(e){ console.warn('Auth persistence:', e); });
   const AUTH_EMAIL_DOMAIN = 'schoolportal.local';
